@@ -51,7 +51,7 @@ serve(async (req) => {
       throw new Error('User not authenticated');
     }
 
-    logStep('User authenticated', { userId: user.id, email: user.email });
+    logStep('User authenticated', { userId: user.id });
 
     // Call the soft delete function
     const { data, error } = await supabaseClient.rpc('soft_delete_user_account', {
