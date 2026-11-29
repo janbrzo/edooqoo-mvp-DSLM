@@ -25,7 +25,7 @@ export interface WorkflowProofStep {
 
 export const setupWorkflowSteps: WorkflowProofStep[] = [
   { icon: UserPlus, label: 'Add student' },
-  { icon: Send, label: 'Send Welcome Test' },
+  { icon: Send, label: 'Send Placement Test' },
   { icon: Goal, label: 'Add goals' },
   { icon: Map, label: 'Generate Learning Roadmap', nowrap: true },
 ];
@@ -38,7 +38,7 @@ export const weeklyWorkflowSteps: WorkflowProofStep[] = [
 ];
 
 export const lessonSignalWorkflowSteps: WorkflowProofStep[] = [
-  { icon: BookOpenCheck, label: 'Welcome Test' },
+  { icon: BookOpenCheck, label: 'Placement Test' },
   { icon: StickyNote, label: 'Teacher notes' },
   { icon: ClipboardCheck, label: 'Homework' },
   { icon: Layers, label: 'Flashcards' },
@@ -50,5 +50,5 @@ export const lessonSignalWorkflowCopy = {
   title: 'Capture useful signals during the lesson',
   description: 'During the lesson, Edooqoo can capture useful signals without a separate logging session.',
   supporting:
-    'Welcome Test, teacher notes, homework, flashcards and live worksheet answers help Edooqoo collect signals about the student.',
+    'Placement Test, teacher notes, homework, flashcards and live worksheet answers help Edooqoo collect signals about the student.',
 } as const;

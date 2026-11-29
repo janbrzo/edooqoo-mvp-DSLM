@@ -213,3 +213,10 @@ Reference: `docs/ux/target-teacher-experience.md` (approved 2026-09-02).
 - [ ] Stage 4.2: exercise schema registry, `roleplay` and `audio-prompt` open types, safe fallback renderer
 - [ ] Stage 4.3: roleplay and audio prompt exercise components
 - [ ] Stage 4.4: Pillar 4 baseline, docs and llm-context closeout
+
+## Placement Test GTM & Conversion Transformation
+
+- [x] Phase 1/4: unify public/anonymous landing and marketing copy from "Welcome Test" to "Placement Test" (`FeatureNavPills`, `UnlockFeaturesTicker`, `OneMinutePrepProofSection`, `OneMinutePrepHeroProofSwitcher`, `EcosystemSection`, `HomePostGeneratorNarrative`, `publicFeatureWorkflow`, `oneMinutePrepWorkflowProof`, `anonFeaturesShowcase`, `faqItems`), keeping logged-in teacher workspace and DB internals unchanged.
+- [ ] Phase 2/4: dedicated `/placement-test` landing page with split hero (Quick Send form + interactive question slider), sample diagnostic report preview, comparison table, and FAQ.
+- [ ] Phase 3/4: SEO/GEO routing, manifest, sitemap, JSON-LD schema, and AI resources (`llms.txt` / `knowledge-graph.json`) sync.
+- [ ] Phase 4/4: full regression, Playwright desktop/mobile verification, and final audit.

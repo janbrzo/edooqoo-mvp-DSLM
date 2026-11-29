@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 
 const unlockFeatures = [
-  { icon: BookOpenCheck, label: 'Welcome Test baseline' },
+  { icon: BookOpenCheck, label: 'Adaptive Placement Test' },
   { icon: Goal, label: 'Student goals' },
   { icon: StickyNote, label: 'Teacher notes' },
   { icon: ClipboardCheck, label: 'Homework evidence' },

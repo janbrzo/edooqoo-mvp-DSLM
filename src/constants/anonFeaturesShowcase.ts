@@ -58,7 +58,7 @@ export const ANON_FEATURES: AnonFeature[] = [
   {
     id: 'welcome-test',
     icon: GraduationCap,
-    title: '49-question Welcome Test',
+    title: 'Adaptive Placement Test',
     benefit: 'Multi-skill diagnostic context plus Learning Profile input.',
     ctaHref: '/signup',
     ctaLabel: 'Sign up free →',

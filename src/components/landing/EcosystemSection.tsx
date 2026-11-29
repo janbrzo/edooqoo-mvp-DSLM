@@ -225,9 +225,9 @@ const features = [
   {
     badge: 'AI',
     badgeColor: 'bg-blue-50 text-blue-600 border-blue-200',
-    title: 'Welcome Placement Test',
+    title: 'Placement Test',
     description: 'New student? Send a placement test to initialize level, goals and starting context before lesson one.',
-    image: { src: '/features/welcome-test-profile-ai.png', alt: 'Welcome Test AI analysis and student profile summary', objectPosition: 'center top' },
+    image: { src: '/features/welcome-test-profile-ai.png', alt: 'Placement Test AI analysis and student profile summary', objectPosition: 'center top' },
     link: '/features/placement-test',
     anchorId: 'feature-placement-test',
   },

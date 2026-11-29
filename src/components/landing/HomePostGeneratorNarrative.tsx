@@ -43,7 +43,7 @@ const workflowSteps = [
 ];
 
 const contextSignals = [
-  { label: 'Welcome Test', icon: BookOpenCheck },
+  { label: 'Placement Test', icon: BookOpenCheck },
   { label: 'Goals', icon: Goal },
   { label: 'Teacher notes', icon: StickyNote },
   { label: 'Homework', icon: ClipboardCheck },
@@ -66,10 +66,10 @@ const featureProof = [
   {
     id: 'feature-placement-test',
     phase: 'Setup',
-    title: 'Welcome Test',
+    title: 'Placement Test',
     description: 'Initialize a student profile with level, skill evidence and learning context before recurring prep.',
     image: '/features/welcome-test-profile-ai.png',
-    alt: 'Welcome Test AI profile summary',
+    alt: 'Placement Test AI profile summary',
     link: '/features/placement-test',
   },
   {

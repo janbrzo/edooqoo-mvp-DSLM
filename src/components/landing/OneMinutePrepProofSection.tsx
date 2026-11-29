@@ -33,7 +33,7 @@ interface OneMinutePrepProofSectionProps {
 }
 
 const signalInputs = [
-  'Welcome Test answers',
+  'Placement Test answers',
   'Student goals',
   'Live Session answers',
   'Homework evaluations',

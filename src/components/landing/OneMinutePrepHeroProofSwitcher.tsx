@@ -90,7 +90,7 @@ const SkillBar = ({ label, level, value, attention = false }: { label: string; l
   </div>
 );
 
-const WelcomeTestPreview = ({ onPreviewPlacementTest, onSendPlacement }: { onPreviewPlacementTest: () => void; onSendPlacement: () => void }) => (
+const PlacementTestPreview = ({ onPreviewPlacementTest, onSendPlacement }: { onPreviewPlacementTest: () => void; onSendPlacement: () => void }) => (
   <div className={previewBodyClass}>
     <div className="border-b border-border pb-4">
       <p className="text-xs font-semibold uppercase text-primary">Example placement report</p>
@@ -244,7 +244,7 @@ const OneMinutePrepHeroProofSwitcher: React.FC<OneMinutePrepHeroProofSwitcherPro
       </TabsList>
       <div className="mt-3 min-h-[800px] rounded-3xl border border-border bg-card/90 p-5 shadow-lg sm:min-h-[660px] sm:p-6">
         <TabsContent value="worksheet" className="mt-0"><WorksheetPreview onGenerateWorksheet={onGenerateWorksheet} /></TabsContent>
-        <TabsContent value="test" className="mt-0"><WelcomeTestPreview onPreviewPlacementTest={onPreviewPlacementTest} onSendPlacement={onSendPlacement} /></TabsContent>
+        <TabsContent value="test" className="mt-0"><PlacementTestPreview onPreviewPlacementTest={onPreviewPlacementTest} onSendPlacement={onSendPlacement} /></TabsContent>
         <TabsContent value="homework" className="mt-0"><HomeworkPreview /></TabsContent>
         <TabsContent value="flashcards" className="mt-0"><FlashcardsPreview /></TabsContent>
         <TabsContent value="film" className="mt-0"><FilmPreview /></TabsContent>

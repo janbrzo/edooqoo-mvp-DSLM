@@ -42,7 +42,7 @@ export const PUBLIC_FEATURE_WORKFLOW: PublicFeatureWorkflowItem[] = [
   },
   {
     key: 'placement-test',
-    label: 'Welcome Test',
+    label: 'Placement Test',
     path: '/features/placement-test',
     icon: GraduationCap,
     phase: 'setup',
