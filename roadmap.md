@@ -217,6 +217,7 @@ Reference: `docs/ux/target-teacher-experience.md` (approved 2026-09-02).
 ## Placement Test GTM & Conversion Transformation
 
 - [x] Phase 1/4: unify public/anonymous landing and marketing copy from "Welcome Test" to "Placement Test" (`FeatureNavPills`, `UnlockFeaturesTicker`, `OneMinutePrepProofSection`, `OneMinutePrepHeroProofSwitcher`, `EcosystemSection`, `HomePostGeneratorNarrative`, `publicFeatureWorkflow`, `oneMinutePrepWorkflowProof`, `anonFeaturesShowcase`, `faqItems`), keeping logged-in teacher workspace and DB internals unchanged.
-- [ ] Phase 2/4: dedicated `/placement-test` landing page with split hero (Quick Send form + interactive question slider), sample diagnostic report preview, comparison table, and FAQ.
+- [x] Phase 2.1/4: `/placement-test` route and Split Hero (`QuickSendPlacementForm` with WhatsApp share + interactive `PlacementQuestionSlider` backed by 6 authentic Bank 1/2 questions).
+- [ ] Phase 2.2/4: `/placement-test` below-the-fold sections (Sample Diagnostic Report Preview, Edooqoo vs. standard ABCD comparison table, and GEO/LLM FAQ).
 - [ ] Phase 3/4: SEO/GEO routing, manifest, sitemap, JSON-LD schema, and AI resources (`llms.txt` / `knowledge-graph.json`) sync.
 - [ ] Phase 4/4: full regression, Playwright desktop/mobile verification, and final audit.

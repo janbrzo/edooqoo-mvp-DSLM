@@ -95,6 +95,7 @@ const FeatureFlashcards = lazy(() => import("./pages/features/FeatureFlashcards"
 const FeatureCalendar = lazy(() => import("./pages/features/FeatureCalendar"));
 const FeatureLiveSessions = lazy(() => import("./pages/features/FeatureLiveSessions"));
 const FeaturePlacementTest = lazy(() => import("./pages/features/FeaturePlacementTest"));
+const PlacementTestPage = lazy(() => import("./pages/PlacementTestPage"));
 const FeatureStudentHub = lazy(() => import("./pages/features/FeatureStudentHub"));
 const ExitDemo = lazy(() => import("./pages/ExitDemo"));
 const ToolsIndex = lazy(() => import("./pages/tools/ToolsIndex"));
@@ -220,6 +221,7 @@ const App = () => (
               <Route path="/features/calendar" element={<FeatureCalendar />} />
               <Route path="/features/live-sessions" element={<FeatureLiveSessions />} />
               <Route path="/features/placement-test" element={<FeaturePlacementTest />} />
+              <Route path="/placement-test" element={<PlacementTestPage />} />
               <Route path="/features/student-hub" element={<FeatureStudentHub />} />
               <Route path="/book" element={<BookLandingPage />} />
               <Route path="/book/:token" element={<PublicBookingPage />} />

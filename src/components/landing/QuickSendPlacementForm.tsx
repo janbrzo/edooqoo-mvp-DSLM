@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2, Clipboard, Loader2, Send } from 'lucide-react';
+import { CheckCircle2, Clipboard, Loader2, MessageCircle, Send } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -38,6 +38,9 @@ export function QuickSendPlacementForm({ onBack }: { onBack?: () => void }) {
   };
 
   if (sent) {
+    const whatsappMessage = encodeURIComponent(
+      `Hi ${studentName.trim()}, please complete this short English placement test before our lesson: ${sent.testUrl}`,
+    );
     return (
       <div role="status" className="space-y-4 rounded-3xl border border-success/30 bg-success/10 p-5">
         <div className="flex items-start gap-3">
@@ -53,6 +56,11 @@ export function QuickSendPlacementForm({ onBack }: { onBack?: () => void }) {
           <Input readOnly value={sent.testUrl} aria-label="Placement test link" onFocus={(event) => event.target.select()} className="text-xs" />
           <Button variant="outline" className="shrink-0 rounded-full" onClick={() => { copy(sent.testUrl).then(() => toast.success('Test link copied.'), () => toast.error('Select the link and copy it manually.')); }}>
             <Clipboard className="h-4 w-4" />Copy link
+          </Button>
+          <Button asChild variant="outline" className="shrink-0 rounded-full">
+            <a href={`https://wa.me/?text=${whatsappMessage}`} target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="h-4 w-4" />WhatsApp
+            </a>
           </Button>
         </div>
         <p className="text-xs leading-5 text-muted-foreground">The link is valid for 7 days. No account needed.</p>
