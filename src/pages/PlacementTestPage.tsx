@@ -5,6 +5,8 @@ import PublicWorkflowNav from '@/components/public/PublicWorkflowNav';
 import GlobalFooter from '@/components/GlobalFooter';
 import { QuickSendPlacementForm } from '@/components/landing/QuickSendPlacementForm';
 import { PlacementQuestionSlider } from '@/components/placement/PlacementQuestionSlider';
+import { PlacementReportExample } from '@/components/placement/PlacementReportExample';
+import { PlacementTestDetails } from '@/components/placement/PlacementTestDetails';
 
 const HERO_TRUST_SIGNALS = [
   { icon: ShieldCheck, label: 'No account or card required' },
@@ -26,8 +28,8 @@ const AFTER_SEND_STEPS = [
   },
   {
     step: '3',
-    title: 'Review the report & lesson plan in your inbox',
-    description: 'Get per-skill CEFR scores, hidden vs. declared gaps, 3 first-lesson proposals, and a structured learning path.',
+    title: 'Review the report, then plan lesson one',
+    description: 'Open your emailed report for skill results and AI analysis. Then request 3 lesson proposals and a learning path, ready for your review.',
   },
 ];
 
@@ -40,7 +42,7 @@ const PlacementTestPage: React.FC = () => (
     />
     <PublicWorkflowNav />
     <main>
-      <section className="border-b border-border bg-gradient-to-b from-primary/5 via-background to-background px-4 py-10 sm:py-14">
+      <section id="placement-send" className="scroll-mt-24 border-b border-border bg-gradient-to-b from-primary/5 via-background to-background px-4 py-10 sm:py-14">
         <div className="mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="space-y-6 lg:col-span-6">
             <div className="space-y-4">
@@ -51,7 +53,7 @@ const PlacementTestPage: React.FC = () => (
                 Send a real CEFR placement test before lesson one.
               </h1>
               <p className="text-base leading-7 text-muted-foreground">
-                Enter your student's name and your email. Share the link on WhatsApp or by email, and receive a full 5-skill CEFR report, 3 first-lesson proposals, and a learning path when they finish.
+                Enter your student's name and your email. Share the link on WhatsApp or by email, and review their skill results and AI analysis when they finish. Then generate 3 lesson proposals and a learning path from the report.
               </p>
             </div>
 
@@ -104,6 +106,8 @@ const PlacementTestPage: React.FC = () => (
           </p>
         </div>
       </section>
+      <PlacementReportExample />
+      <PlacementTestDetails />
     </main>
     <GlobalFooter />
   </div>
