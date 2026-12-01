@@ -61,12 +61,12 @@ export const CLUSTER_HUBS: Record<string, ClusterHub> = {
       'Paste any text a student wrote or any material you plan to use, and the vocabulary CEFR checker returns the level distribution of its lexis. It is the fastest sanity check that a task actually matches the level you assigned.',
     definitionHeading: 'What CEFR assessment means for a private tutor',
     citation:
-      'CEFR assessment in 1:1 adult tutoring is a short diagnostic that places a learner between A1 and C2 across separate skills, not one global grade. A tutor tests reading, listening, written production and spoken range, records the weakest skill, and uses that gap to select the first lesson objective. Edooqoo runs this as a 49-question welcome test plus ongoing evidence.',
+      'CEFR assessment in 1:1 adult tutoring is a short diagnostic that places a learner between A1 and C2 across separate skills, not one global grade. A tutor tests reading, listening, written production and spoken range, records the weakest skill, and uses that gap to select the first lesson objective. Edooqoo runs this as a adaptive placement test (65 to 72 questions) plus ongoing evidence.',
     tableHeading: 'Which assessment to run, and when',
     table: [
       {
         situation: 'New adult student, no history',
-        use: '49-question welcome test',
+        use: 'adaptive placement test (65 to 72 questions)',
         why: 'Gives a per-skill profile before lesson one, not a single number.',
         where: 'Placement test',
         whereHref: '/features/placement-test',
@@ -100,12 +100,12 @@ export const CLUSTER_HUBS: Record<string, ClusterHub> = {
     ],
     solutionHeading: 'How Edooqoo handles CEFR assessment',
     solutions: [
-      { title: 'Per-skill placement', body: 'The welcome test returns separate signals for grammar, vocabulary, reading, listening and speaking, so you can teach the gap, not the average.' },
+      { title: 'Per-skill placement', body: 'The placement test returns separate signals for grammar, vocabulary, reading, listening and speaking, so you can teach the gap, not the average.' },
       { title: 'Result feeds the worksheet', body: 'The level and weak skills sit in the student profile and shape the next generated worksheet automatically.' },
       { title: 'Public tools for pre-sales', body: 'Send the free CEFR level test before a trial lesson and arrive already knowing roughly where the student sits.' },
     ],
     spokes: [
-      { label: 'Placement test for adult 1:1 students', href: '/features/placement-test', note: '49-question welcome test with per-skill output and a learning path.' },
+      { label: 'Placement test for adult 1:1 students', href: '/placement-test', note: 'adaptive placement test (65 to 72 questions) with per-skill output and a learning path.' },
       { label: 'Free CEFR level test', href: '/tools/cefr-level-test', note: 'Public test you can send to a prospect before the trial lesson.' },
       { label: 'Vocabulary CEFR checker', href: '/tools/vocab-cefr-checker', note: 'Checks the CEFR band of any text before you put it in front of a student.' },
       { label: 'Diagnostic testing adult English learners in 15 minutes', href: '/blog/diagnostic-testing-english-learners.html', note: 'What to test, what to skip, and how to turn the result into lesson one.' },
@@ -120,7 +120,7 @@ export const CLUSTER_HUBS: Record<string, ClusterHub> = {
       {
         question: "How do I check a student's CEFR level without a full exam?",
         answer:
-          'Use a short per-skill diagnostic: a 10-15 minute written task, a graded listening, and five minutes of unscripted speaking. Score each separately. In Edooqoo the 49-question welcome test does this asynchronously before lesson one, so you spend the paid hour teaching rather than testing.',
+          'Use a short per-skill diagnostic: a 10-15 minute written task, a graded listening, and five minutes of unscripted speaking. Score each separately. In Edooqoo the adaptive placement test (65 to 72 questions) does this asynchronously before lesson one, so you spend the paid hour teaching rather than testing.',
       },
       {
         question: 'What CEFR level should I put an adult professional at?',
@@ -134,7 +134,7 @@ export const CLUSTER_HUBS: Record<string, ClusterHub> = {
       },
     ],
     ctaTitle: 'Turn a CEFR result into next week\'s lesson',
-    ctaBody: 'Run the welcome test, then generate a worksheet that targets the weakest skill it found. Free plan includes 2 worksheets, no credit card required.',
+    ctaBody: 'Send the placement test, then generate a worksheet that targets the weakest skill it found. Free plan includes 2 worksheets, no credit card required.',
   },
 
   pronunciation: {

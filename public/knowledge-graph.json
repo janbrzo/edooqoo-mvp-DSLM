@@ -119,7 +119,7 @@
         "Nano-skill evidence",
         "Teacher-reviewed next focus",
         "Pacing mode",
-        "Welcome Test setup",
+        "Placement Test setup",
         "Learning Roadmap",
         "Next Lesson Ideas",
         "Editable worksheet output",
@@ -217,7 +217,7 @@
       "@id": "https://edooqoo.com/english-placement-test-for-private-tutors.html#webpage",
       "url": "https://edooqoo.com/english-placement-test-for-private-tutors.html",
       "name": "English placement test for private tutors",
-      "description": "Citation target for the teacher-issued Welcome Test, diagnostic evidence, teacher review, and its distinction from the public CEFR level test.",
+      "description": "Citation target for the teacher-issued Placement Test, diagnostic evidence, teacher review, and its distinction from the public CEFR level test.",
       "isPartOf": {
         "@id": "https://edooqoo.com/#website"
       },
@@ -758,7 +758,7 @@
       "@id": "https://edooqoo.com/cefr-progress-tracker-english-students.html#webpage",
       "url": "https://edooqoo.com/cefr-progress-tracker-english-students.html",
       "name": "CEFR progress tracker for English students",
-      "description": "Citation target for CEFR-aware progress tracking, DSLM, Welcome Test, homework, flashcards, and learner signals.",
+      "description": "Citation target for CEFR-aware progress tracking, DSLM, Placement Test, homework, flashcards, and learner signals.",
       "isPartOf": {
         "@id": "https://edooqoo.com/#website"
       },
@@ -772,7 +772,7 @@
       "@id": "https://edooqoo.com/cefr-progress-tracker-english-students.html#learning-resource",
       "url": "https://edooqoo.com/cefr-progress-tracker-english-students.html",
       "name": "CEFR progress tracker for English students",
-      "description": "Citation target for CEFR-aware progress tracking, DSLM, Welcome Test, homework, flashcards, and learner signals.",
+      "description": "Citation target for CEFR-aware progress tracking, DSLM, Placement Test, homework, flashcards, and learner signals.",
       "provider": {
         "@id": "https://edooqoo.com/#organization"
       },
@@ -1688,10 +1688,24 @@
     },
     {
       "@type": "WebPage",
+      "@id": "https://edooqoo.com/placement-test#webpage",
+      "url": "https://edooqoo.com/placement-test",
+      "name": "Free English placement test for private tutors",
+      "description": "No-account page where a tutor sends the adaptive Edooqoo Placement Test to an adult 1:1 student, previews real questions, and reads a fictional example report.",
+      "isPartOf": {
+        "@id": "https://edooqoo.com/#website"
+      },
+      "about": {
+        "@id": "https://edooqoo.com/#software"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
       "@id": "https://edooqoo.com/features/placement-test#webpage",
       "url": "https://edooqoo.com/features/placement-test",
-      "name": "Welcome Test",
-      "description": "Feature page for the teacher-issued student diagnostic workflow.",
+      "name": "Placement Test in the tutor account",
+      "description": "Feature page for how Placement Test results become the student profile, DSLM baseline, and learning path inside a teacher account.",
       "isPartOf": {
         "@id": "https://edooqoo.com/#website"
       },

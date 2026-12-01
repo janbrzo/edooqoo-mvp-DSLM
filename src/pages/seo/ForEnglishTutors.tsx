@@ -42,7 +42,7 @@ const ForEnglishTutors = () => (
       { title: 'Calendly + Stripe + Zoom links', body: 'Replaced by public booking page with embedded payment and auto-generated Google Meet links.', href: '/features/calendar' },
       { title: 'Notion / Apple Notes for student notes', body: 'Supported by DSLM Student Knowledge and teacher-reviewed context classification.', href: '/features/dslm' },
       { title: 'Quizlet for vocabulary', body: 'Replaced by Edooqoo Flashcards with SM-2 spaced repetition.', href: '/features/flashcards' },
-      { title: 'Manual placement testing', body: 'Accelerated by a 49-question Welcome Test with AI-generated Learning Profile input for teacher review.', href: '/features/placement-test' },
+      { title: 'Manual placement testing', body: 'Accelerated by an adaptive Placement Test with AI-generated Learning Profile input for teacher review.', href: '/features/placement-test' },
       { title: 'WhatsApp / email for student materials', body: 'Replaced by Student Hub portal: students access worksheets, homework, flashcards in one place.', href: '/features/student-hub' },
       { title: 'Excel for progress tracking', body: 'Supported by DSLM nano-skill metrics and reviewed learning signals from available activity.', href: '/features/dslm' },
     ]}

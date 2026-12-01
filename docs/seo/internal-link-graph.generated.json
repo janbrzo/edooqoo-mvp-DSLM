@@ -1,7 +1,7 @@
 {
   "generatedBy": "scripts/seo/audit-internal-link-graph.mjs",
   "totals": {
-    "pages": 598,
+    "pages": 599,
     "strategic": 186,
     "orphanStrategic": 0,
     "weakTop40": 0,
@@ -17,21 +17,21 @@
       "route": "/cefr-assessment",
       "type": "spa-route",
       "state": "hold",
-      "incoming": 163,
-      "outgoing": 53
+      "incoming": 164,
+      "outgoing": 54
     },
     {
       "route": "/chatgpt-alternative-for-english-tutors.html",
       "type": "static-landing",
       "state": "hold",
-      "incoming": 98,
+      "incoming": 99,
       "outgoing": 13
     },
     {
       "route": "/edooqoo-vs-chatgpt.html",
       "type": "static-landing",
       "state": "hold",
-      "incoming": 105,
+      "incoming": 106,
       "outgoing": 13
     },
     {
@@ -45,15 +45,15 @@
       "route": "/features/dslm",
       "type": "spa-route",
       "state": "keep",
-      "incoming": 91,
-      "outgoing": 46
+      "incoming": 92,
+      "outgoing": 47
     },
     {
       "route": "/features/homework",
       "type": "spa-route",
       "state": "keep",
-      "incoming": 267,
-      "outgoing": 46
+      "incoming": 268,
+      "outgoing": 48
     },
     {
       "route": "/gallery",
@@ -66,21 +66,21 @@
       "route": "/how-it-works",
       "type": "spa-route",
       "state": "keep",
-      "incoming": 123,
-      "outgoing": 46
+      "incoming": 124,
+      "outgoing": 47
     },
     {
       "route": "/one-minute-prep",
       "type": "spa-route",
       "state": "keep",
-      "incoming": 311,
-      "outgoing": 46
+      "incoming": 312,
+      "outgoing": 47
     },
     {
       "route": "/resources",
       "type": "spa-route",
       "state": "keep",
-      "incoming": 142,
+      "incoming": 143,
       "outgoing": 85
     },
     {
@@ -108,14 +108,14 @@
       "route": "/edooqoo-vs-busyteacher.html",
       "type": "static-landing",
       "state": "hold",
-      "incoming": 93,
+      "incoming": 94,
       "outgoing": 13
     },
     {
       "route": "/edooqoo-vs-twee.html",
       "type": "static-landing",
       "state": "hold",
-      "incoming": 89,
+      "incoming": 90,
       "outgoing": 13
     },
     {
@@ -269,7 +269,7 @@
       "route": "/ai-grading-tool-for-english-homework.html",
       "type": "static-landing",
       "state": "keep",
-      "incoming": 27,
+      "incoming": 28,
       "outgoing": 20
     },
     {
@@ -283,7 +283,7 @@
       "route": "/ai-tools-for-private-english-tutors.html",
       "type": "static-landing",
       "state": "keep",
-      "incoming": 102,
+      "incoming": 103,
       "outgoing": 13
     },
     {
@@ -655,7 +655,7 @@
       "type": "blog",
       "state": "hold",
       "incoming": 5,
-      "outgoing": 45
+      "outgoing": 46
     },
     {
       "route": "/blog/teacher-burnout-prevention-esl.html",

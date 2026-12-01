@@ -37,7 +37,7 @@ const steps = [
     number: 3,
     phase: 'setup',
     icon: Send,
-    title: "Send the Welcome Test, optional",
+    title: "Send the Placement Test, optional",
     description: "Send a placement test when you need a stronger baseline. The test covers grammar, vocabulary, reading, listening and speaking, then updates the student profile.",
     benefits: ["adaptive assessment of about 65 questions", "Speaking analysis included", "Initial DSLM profile data"],
   },
@@ -84,10 +84,10 @@ const steps = [
 ];
 
 const faqItems = [
-  { q: "Is first setup the same as 1-Minute Prep?", a: "No. First setup is separate. You create the account, add a student, add known context or send the Welcome Test, then build the signal base that moves recurring weekly prep toward 1 minute per student." },
+  { q: "Is first setup the same as 1-Minute Prep?", a: "No. First setup is separate. You create the account, add a student, add known context or send the Placement Test, then build the signal base that moves recurring weekly prep toward 1 minute per student." },
   { q: "What emails will I receive after signing up?", a: "Two emails. First, a confirmation email from Supabase (no-reply) with an activation link, click it to activate your account. After confirming, you'll receive a branded welcome email from hello@edooqoo.com with quick-start guidance and a link to your dashboard." },
   { q: "Do students need to create accounts?", a: "No. Students access everything via links or the Student Hub portal using just their email. No account creation, no password, no app installation needed." },
-  { q: "Can I skip the Welcome Test?", a: "Yes. The Welcome Test is optional. You can start generating worksheets immediately by manually setting the student's CEFR level. The test is recommended for new students where you want a detailed skill assessment." },
+  { q: "Can I skip the Placement Test?", a: "Yes. The Placement Test is optional. You can start generating worksheets immediately by manually setting the student's CEFR level. The test is recommended for new students where you want a detailed skill assessment." },
   { q: "How many worksheets can I generate?", a: "Free plan: 2 worksheets. Side-Gig ($9/mo): 15 worksheets/month. Full-Time (from $19/mo): 30-90 worksheets/month. Each worksheet can contain up to 12 exercises." },
   { q: "Is there a limit on students?", a: "No. You can add unlimited students on any plan, including the free plan. Student management is always free." },
 ];

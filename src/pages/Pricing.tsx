@@ -360,7 +360,7 @@ const Pricing = () => {
           </div>
           <div className="grid gap-3 md:grid-cols-4">
             {[
-              'Student profile, goals, and Welcome Test baseline',
+              'Student profile, goals, and Placement Test baseline',
               'DSLM nano-skill evidence and Learning Roadmap context',
               'Lesson-time signals from shared worksheets and notes',
               'Homework, flashcard retention, booking, and Hub activity',

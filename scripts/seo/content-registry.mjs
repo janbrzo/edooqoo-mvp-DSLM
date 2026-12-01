@@ -681,6 +681,7 @@ const CORE_KEEP_ROUTES = new Set([
   '/glossary',
   '/how-it-works',
   '/one-minute-prep',
+  '/placement-test',
   '/pricing',
   '/resources',
   '/tools',

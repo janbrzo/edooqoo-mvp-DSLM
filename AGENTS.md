@@ -13,6 +13,8 @@ Subdirectories `src/` and `supabase/` have their own `AGENTS.md`; read them befo
 
 ## Protected Systems
 
+- Placement intent has three owners: `/placement-test` (no-account send page, metadata and JSON-LD only from `src/constants/placementTestSeo.ts`), `/english-placement-test-for-private-tutors.html` (citation reference) and `/features/placement-test` (in-account workflow); public copy and generators say "Placement Test" with 65-72 questions, and "Welcome Test" appears publicly only as the single alias in AI resources and `alternateName`, because mixed names and question counts split the entity for search and AI answers and overlapping titles cannibalize each other.
+
 - `/placement-test` report examples use fixed fictional content from `placementTestPageContent.ts` and browser-only tabs, never token-backed diagnostic views or learner queries, because acquisition previews must not expose private evidence or trigger AI jobs.
 
 - Public placement lesson proposals and learning paths use teacher-token-only, service-reserved cached jobs and isolated Lovable Responses roles (`placement-next-steps`, `placement-learning-path`); persist proposals in `future_worksheet_suggestions` and 3-5 contiguous phases in `dslm_curriculum_phases` for ownership transfer, and hand off only manual form prefills with no unclaimed learner ID or auto-generation flags, because public planning must not expose account history, duplicate billed work or modify the protected worksheet engine.

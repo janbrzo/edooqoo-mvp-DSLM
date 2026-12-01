@@ -29,7 +29,7 @@ const BASE_URL = 'https://edooqoo.com';
 const loopStages = [
   {
     title: 'Student context',
-    description: 'Profile, goals, CEFR level, Welcome Test data, lesson notes, and teacher observations.',
+    description: 'Profile, goals, CEFR level, Placement Test data, lesson notes, and teacher observations.',
     icon: Brain,
   },
   {
@@ -57,7 +57,7 @@ const loopStages = [
 const evidenceStackItems = [
   {
     title: 'Nano-skill evidence',
-    description: 'Welcome Test items and worksheet exercises carry atomic labels such as grammar, vocabulary, writing, speaking, listening, and reading subskills.',
+    description: 'Placement Test items and worksheet exercises carry atomic labels such as grammar, vocabulary, writing, speaking, listening, and reading subskills.',
     icon: BarChart2,
   },
   {
@@ -90,7 +90,7 @@ const evidenceStackItems = [
 const bestFitItems = [
   'Recurring 1:1 adult English students',
   'Saved student goals, profile, or lesson notes',
-  'Welcome Test results or a manual CEFR baseline',
+  'Placement Test results or a manual CEFR baseline',
   'Homework, flashcards, live-session, or worksheet signals',
   'Teacher review before teaching or assigning materials',
 ];
@@ -144,7 +144,7 @@ const softwareLd = {
   featureList: [
     '1-Minute Prep workflow',
     'DSLM student context loop',
-    'Welcome Test setup',
+    'Placement Test setup',
     'Learning Roadmap',
     'Next Lesson Ideas',
     'Editable worksheet output',
@@ -296,7 +296,7 @@ const OneMinutePrep: React.FC = () => {
                 <CardContent className="p-5">
                   <h3 className="font-semibold text-foreground">First setup</h3>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                    Add the student, level, goals, profile notes, or Welcome Test results. This builds the starting context.
+                    Add the student, level, goals, profile notes, or Placement Test results. This builds the starting context.
                   </p>
                 </CardContent>
               </Card>

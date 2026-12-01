@@ -41,7 +41,7 @@ const TeachEnglishOnlineGuide = () => (
       { title: 'Set your hourly rate', body: '2026 benchmarks: $25-40 General English, $40-80 Business English, $50-100 IELTS prep. Independent tutors charge 2-3x platform rates.' },
       { title: 'Choose video lesson platform', body: 'Zoom (paid, $14/mo, best stability) or Google Meet (free, integrated with Edooqoo calendar).' },
       { title: 'Set up a booking + payment page', body: 'Use Edooqoo public booking page or Calendly + Stripe. Avoid WhatsApp-only scheduling.' },
-      { title: 'Create a placement test workflow', body: 'Send every new student a placement test before lesson 1. Edooqoo Welcome Test takes 20-30 minutes and generates a Learning Profile automatically.', href: '/features/placement-test' },
+      { title: 'Create a placement test workflow', body: 'Send every new student a placement test before lesson 1. The Edooqoo version takes 20-30 minutes and generates a Learning Profile automatically.', href: '/features/placement-test' },
       { title: 'Build a worksheet generation routine', body: 'Generate the worksheet 24 hours before each lesson. Share the link with the student. Use it on screen-share during the live session.', href: '/esl-worksheets' },
       { title: 'Assign homework after every lesson', body: 'Pick 2-4 exercises from the lesson worksheet, set a 5-day deadline. Use objective auto-checking and AI-assisted review where supported.', href: '/features/homework' },
       { title: 'Track progress with DSLM', body: 'Available exercise results, profile context, and teacher notes can support DSLM next-step suggestions before each lesson.', href: '/features/dslm' },

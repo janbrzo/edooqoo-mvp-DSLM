@@ -63,7 +63,7 @@ const CONTENT = [
     related: [
       ['/what-to-teach-next', 'What Should I Teach Next? hub'],
       ['/blog/what-to-teach-next-private-english-student.html', 'Next-lesson decision framework'],
-      ['/english-placement-test-for-private-tutors.html', 'Welcome Test reference'],
+      ['/english-placement-test-for-private-tutors.html', 'Placement Test reference'],
     ],
   },
   {
@@ -169,7 +169,7 @@ const CONTENT = [
     directAnswer: 'An adult English placement test should combine goals, speaking, listening, reading, writing, focused language sampling, uncertainty signals, and teacher review so the result can guide the first lessons.',
     teachingDecision: 'Select no more than two initial priorities from the diagnostic and verify both through live performance before treating them as stable needs.',
     related: [
-      ['/english-placement-test-for-private-tutors.html', 'Welcome Test reference'],
+      ['/english-placement-test-for-private-tutors.html', 'Placement Test reference'],
       ['/tools/cefr-level-test', 'Public CEFR level test'],
     ],
   },

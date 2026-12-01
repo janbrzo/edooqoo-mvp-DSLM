@@ -100,8 +100,8 @@ const faqItems = [
 
 const FeaturePlacementTest: React.FC = () => (
   <FeaturePageLayout
-    title="AI English Placement Test: About 65 Questions, CEFR Assessment | Edooqoo"
-    metaDescription="Send a link, student completes about 65 questions (grammar, vocabulary, reading, listening, speaking). AI generates a detailed CEFR profile with learning path recommendation."
+    title="Placement Test in Your Tutor Account: Baseline and DSLM | Edooqoo"
+    metaDescription="How the Edooqoo Placement Test works inside a tutor account: results become the student profile, DSLM baseline and learning path for teacher review."
   >
     <FeatureHero
       badge="About 65 Questions"
@@ -112,8 +112,8 @@ const FeaturePlacementTest: React.FC = () => (
       <div className="grid gap-4 p-4 md:grid-cols-2">
         <FeatureScreenshotFrame
           src="/features/welcome-test.png"
-          alt="Welcome Test question screen with sections and progress"
-          caption="Student view: a structured Welcome Test creates the baseline before recurring prep."
+          alt="Placement Test question screen with sections and progress"
+          caption="Student view: a structured Placement Test creates the baseline before recurring prep."
           imageClassName="h-72"
           objectPosition="center top"
           loading="eager"
@@ -138,7 +138,13 @@ const FeaturePlacementTest: React.FC = () => (
     <FeatureReferenceLink
       href="/english-placement-test-for-private-tutors.html"
       title="Full guide: English placement test for private tutors"
-      description="What the Welcome Test measures, how teachers review the results, and how it differs from the public CEFR level test."
+      description="What the Placement Test measures, how teachers review the results, and how it differs from the public CEFR level test."
+    />
+    <FeatureReferenceLink
+      href="/placement-test"
+      title="No account yet? Send a free placement test"
+      description="Preview real questions, see an example report and send the test link to your student in under a minute."
+      cta="Open the placement test page"
     />
     <FeatureCTA headline="Know your students before you teach them" subheadline="Free placement test with AI analysis. Send it without an account, then sign up to keep the results in the student's profile." />
     <RelatedFeatures currentPath="/features/placement-test" />

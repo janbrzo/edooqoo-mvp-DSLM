@@ -33,7 +33,7 @@ export const CLUSTER_HUBS = [
       'a2-elementary-english-worksheets.html',
       'blog/ielts-preparation-worksheets-guide.html',
     ],
-    routeSpokes: ['/features/placement-test', '/tools/cefr-level-test', '/tools/vocab-cefr-checker'],
+    routeSpokes: ['/placement-test', '/features/placement-test', '/tools/cefr-level-test', '/tools/vocab-cefr-checker'],
   },
   {
     id: 'pronunciation',

@@ -1703,7 +1703,7 @@ After the test, select no more than two initial priorities. One should support t
 
 Repeat selected tasks later with changed content rather than administering the complete test frequently. Progress is better demonstrated when the learner handles a similar performance with less support, greater range, or higher accuracy.
 
-Edooqoo distinguishes its teacher-issued Welcome Test from its public browser-only CEFR level utility. The Welcome Test is tied to a specific student workflow and provides diagnostic context that the tutor reviews before using it for planning.
+Edooqoo distinguishes its teacher-issued Placement Test from its public browser-only CEFR level utility. The Placement Test is tied to a specific student workflow and provides diagnostic context that the tutor reviews before using it for planning.
 
 ## FAQ
 

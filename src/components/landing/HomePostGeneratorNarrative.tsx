@@ -70,7 +70,7 @@ const featureProof = [
     description: 'Initialize a student profile with level, skill evidence and learning context before recurring prep.',
     image: '/features/welcome-test-profile-ai.png',
     alt: 'Placement Test AI profile summary',
-    link: '/features/placement-test',
+    link: '/placement-test',
   },
   {
     id: 'feature-dslm',

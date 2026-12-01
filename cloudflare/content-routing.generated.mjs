@@ -191,6 +191,7 @@ export const PUBLIC_ROUTES = new Set([
   "/passive-voice-worksheets-esl.html",
   "/past-simple-worksheets.html",
   "/phrasal-verbs-worksheets-esl.html",
+  "/placement-test",
   "/prepositions-worksheets-english.html",
   "/present-perfect-worksheets.html",
   "/present-simple-worksheets.html",

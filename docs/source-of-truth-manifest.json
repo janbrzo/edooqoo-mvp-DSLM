@@ -15,16 +15,16 @@
     "databaseTypeSource": "src/integrations/supabase/types.ts"
   },
   "counts": {
-    "routes": 95,
-    "pageModules": 89,
-    "componentModules": 424,
-    "hookModules": 111,
+    "routes": 96,
+    "pageModules": 90,
+    "componentModules": 432,
+    "hookModules": 112,
     "contextModules": 1,
     "serviceModules": 19,
     "edgeFunctions": 81,
     "typedTables": 95,
-    "typedRpcs": 144,
-    "migrationIndexes": 34
+    "typedRpcs": 149,
+    "migrationIndexes": 39
   },
   "routes": [
     {
@@ -924,12 +924,14 @@
         "useEffect",
         "useNavigate",
         "useParams",
+        "useQueryClient",
         "useRef",
         "useSearchParams",
         "useState"
       ],
       "userActions": [],
       "navigateTargets": [
+        "/#worksheet-form",
         "/login",
         "/signup"
       ]
@@ -2212,6 +2214,27 @@
       "navigateTargets": []
     },
     {
+      "path": "/placement-test",
+      "element": "PlacementTestPage",
+      "source": "src/pages/PlacementTestPage.tsx",
+      "type": "public-functional-or-auth",
+      "redirectTo": null,
+      "crawl": {
+        "robotsBlocked": false,
+        "sitemapMatches": 1,
+        "status": "indexable-sitemap"
+      },
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "hooks": [],
+      "userActions": [],
+      "navigateTargets": []
+    },
+    {
       "path": "/features/student-hub",
       "element": "FeatureStudentHub",
       "source": "src/pages/features/FeatureStudentHub.tsx",
@@ -2789,7 +2812,7 @@
         "BusyTeacher",
         "Describe Picture, Multiple Choice (Picture), True/False (Picture), Answer Questions (Picture). Images are AI-generated to match the lesson topic.",
         "Edooqoo",
-        "Edooqoo is a 1-Minute Prep system built for 1:1 English teachers. It helps teachers move recurring weekly prep toward one focused minute per student by combining student profile, goals, Welcome Test context, homework, flashcard progress, live lesson signals, calendar rhythm, and DSLM nano-skill evidence.",
+        "Edooqoo is a 1-Minute Prep system built for 1:1 English teachers. It helps teachers move recurring weekly prep toward one focused minute per student by combining student profile, goals, Placement Test context, homework, flashcard progress, live lesson signals, calendar rhythm, and DSLM nano-skill evidence.",
         "Edooqoo is used by private English tutors, ESL/EFL instructors, Business English coaches, language-school teachers, online English teachers, and corporate language trainers. It works in the browser and keeps teacher review, editing, and lesson decisions in the teacher's hands.",
         "Edooqoo vs Alternatives",
         "Edooqoo: 1-Minute Prep for 1:1 English Teachers",
@@ -5114,7 +5137,7 @@
         "1-Minute Prep for 1:1 English Teachers | Edooqoo",
         "1-Minute Prep for 1:1 English teachers",
         "1-Minute Prep is Edooqoo's workflow target for recurring students: move weekly prep toward one focused minute after student profile, goals, and learning signals exist. The worksheet generator is the output layer.",
-        "Add the student, level, goals, profile notes, or Welcome Test results. This builds the starting context.",
+        "Add the student, level, goals, profile notes, or Placement Test results. This builds the starting context.",
         "Boundaries",
         "Canonical workflow",
         "DSLM is not a single model file. It is a student-specific signal graph built from stored learner evidence. The value is not that Edooqoo makes a generic worksheet faster; the value is that each recurring prep cycle starts from goals, nano-skill evidence, pacing, roadmap context, and recent activity before the worksheet is generated.",
@@ -5247,6 +5270,26 @@
           "initial": "false"
         },
         {
+          "value": "generatingLessons",
+          "setter": "setGeneratingLessons",
+          "initial": "false"
+        },
+        {
+          "value": "lessonError",
+          "setter": "setLessonError",
+          "initial": "null"
+        },
+        {
+          "value": "generatingPath",
+          "setter": "setGeneratingPath",
+          "initial": "false"
+        },
+        {
+          "value": "pathError",
+          "setter": "setPathError",
+          "initial": "null"
+        },
+        {
           "value": "forwardEmail",
           "setter": "setForwardEmail",
           "initial": "''"
@@ -5269,12 +5312,14 @@
         "useEffect",
         "useNavigate",
         "useParams",
+        "useQueryClient",
         "useRef",
         "useSearchParams",
         "useState"
       ],
       "actions": [],
       "navigateTargets": [
+        "/#worksheet-form",
         "/login",
         "/signup"
       ],
@@ -5287,7 +5332,6 @@
       "storage": [],
       "userFacingText": [
         "Add",
-        "Create a free Edooqoo account and",
         "Create free account and add",
         "I already have an account",
         "Placement report | Edooqoo",
@@ -5298,19 +5342,59 @@
         "Take the placement test",
         "Teacher's email",
         "Your teacher received the full report. Tell them about Edooqoo: they can turn this profile into lessons and homework built around your goals, prepared in about a minute.",
-        "is added to your students with this profile, ready for a personalised first lesson prepared in about a minute.",
         "teacher@example.com",
-        "to my students"
+        "to my students",
+        "to your Edooqoo account with this full placement profile and generate a personalised first lesson in about a minute."
       ],
       "userFacingBehavior": {
         "actionHandlers": [],
         "navigationTargets": [
+          "/#worksheet-form",
           "/login",
           "/signup"
         ]
       },
       "routes": [
         "/placement-report/:token"
+      ]
+    },
+    {
+      "path": "src/pages/PlacementTestPage.tsx",
+      "domain": "page",
+      "purpose": "Implements Placement Test Page behavior in the page domain.",
+      "exports": [
+        "PlacementTestPage"
+      ],
+      "props": [],
+      "state": [],
+      "hooks": [],
+      "actions": [],
+      "navigateTargets": [],
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "storage": [],
+      "userFacingText": [
+        "Already have an Edooqoo account? Send tests from any student profile or claim any completed report in one click.",
+        "Enter your student's name and your email. Share the link on WhatsApp or by email, and review their skill results and AI analysis when they finish. Then generate 3 lesson proposals and a learning path from the report.",
+        "Free AI Placement Test for 1:1 Adult Tutors",
+        "Free · 7-day link",
+        "From first inquiry to a ready lesson 1 plan",
+        "How it works",
+        "Keep reading about placement and level checks",
+        "Placement test highlights",
+        "Send a real CEFR placement test before lesson one.",
+        "Send placement test to your student"
+      ],
+      "userFacingBehavior": {
+        "actionHandlers": [],
+        "navigationTargets": []
+      },
+      "routes": [
+        "/placement-test"
       ]
     },
     {
@@ -8222,18 +8306,19 @@
       "storage": [],
       "userFacingText": [
         ", focus on listening skills while maintaining C1 areas.",
-        "AI English Placement Test: About 65 Questions, CEFR Assessment | Edooqoo",
         "AI Summary:",
         "Anna Chen · Completed Apr 12, 2026",
         "Enter your student's first name and your email. You get a test link to share, and the full CEFR report arrives in your inbox when your student finishes.",
         "Free, no account needed",
         "Full guide: English placement test for private tutors",
         "Guided",
+        "No account yet? Send a free placement test",
         "Placement Test Results",
+        "Placement Test in Your Tutor Account: Baseline and DSLM | Edooqoo",
         "Placement Test profile summary with level assessment, skill scores, and preferences",
+        "Placement Test question screen with sections and progress",
         "Send the placement test to your student now",
-        "Strong overall C1 profile with particular strength in reading comprehension. Listening is the weakest area (B2 level). Recommended path:",
-        "Welcome Test question screen with sections and progress"
+        "Strong overall C1 profile with particular strength in reading comprehension. Listening is the weakest area (B2 level). Recommended path:"
       ],
       "userFacingBehavior": {
         "actionHandlers": [],
@@ -8520,7 +8605,7 @@
         "Small group (2-6): generate one worksheet at the groups average CEFR level. Run live exercises during the lesson. Assign homework individually (each learner gets the same worksheet but progress tracking stays per-student). DSLM continues to track each learner separately.",
         "The internet has thousands of free ESL PDFs but no system to assemble them into a coherent class. The teacher ends up gluing PDFs together in Google Docs, manually tracking which student saw which exercise, manually reviewing homework over WhatsApp, and rebuilding flashcards in Quizlet. By month 3 the system collapses and the teacher reverts to ad-hoc lesson prep.",
         "Toolkit for 1-on-1 vs small groups (2-6 learners)",
-        "Week 0: send Welcome Test, review Learning Profile. Week 1 lesson: generate worksheet targeting a teacher-approved priority from the profile. Live: work through 4-6 exercises on screen-share. End of lesson: assign 2-3 unused exercises as homework, 5-day deadline. Day +1: review supported homework evaluation and add teacher feedback. Week 2 lesson: review DSLM context, choose the next focus, and generate the next worksheet. Loop.",
+        "Week 0: send the Placement Test, review Learning Profile. Week 1 lesson: generate worksheet targeting a teacher-approved priority from the profile. Live: work through 4-6 exercises on screen-share. End of lesson: assign 2-3 unused exercises as homework, 5-day deadline. Day +1: review supported homework evaluation and add teacher feedback. Week 2 lesson: review DSLM context, choose the next focus, and generate the next worksheet. Loop.",
         "Why most ESL class toolkits fail",
         "complete How-It-Works guide"
       ],
@@ -8598,13 +8683,13 @@
         "Choose the objective before the worksheet",
         "DSLM",
         "Edooqoo's worksheet generator takes the student profile, their job, their goals, their identified weak skills from the placement test, and produces a worksheet that references their actual world. A banker drilling the present perfect gets sentences about quarterly reports and client onboarding. A software engineer drilling the same grammar point gets sentences about deployments and code reviews. The grammar focus is identical; the content is theirs.",
-        "Every worksheet generation can use four data points: CEFR level, lesson topic, grammar focus, and the student's Learning Profile. The Learning Profile is built from the 49-question",
+        "Every worksheet generation can use four data points: CEFR level, lesson topic, grammar focus, and the student's Learning Profile. The Learning Profile is built from the adaptive",
         "How the AI personalization layer works",
         "Next Lesson Decision Tool",
+        "Placement Test",
         "Pricing for ESL worksheet generation",
         "The Free plan includes 2 worksheets and unlimited students, enough to test the generator with one student. Side-Gig ($9/month) gives 15 worksheets per month, suitable for a tutor with 5-10 weekly students. Full-Time (from $19/month) gives 30-90 worksheets per month for full-time teachers. Every plan includes all 28 exercise types, AI-assisted homework review, flashcards with SM-2 spaced repetition, and the Student Hub portal. See full",
         "Use the",
-        "Welcome Test",
         "Why generic ESL worksheets fail adult learners",
         "pricing",
         "to choose Repair, Continue or Advance from observed teaching evidence. Then select the exercise format and review the material before sharing it."
@@ -21783,6 +21868,11 @@
               "name": "description",
               "type": "string",
               "optional": false
+            },
+            {
+              "name": "cta",
+              "type": "string",
+              "optional": true
             }
           ]
         }
@@ -21798,9 +21888,7 @@
         "fetchTargets": []
       },
       "storage": [],
-      "userFacingText": [
-        "Read the full guide"
-      ],
+      "userFacingText": [],
       "userFacingBehavior": {
         "actionHandlers": [],
         "navigationTargets": []
@@ -26023,6 +26111,7 @@
         "Student's email (optional)",
         "Student's first name",
         "The link is valid for 7 days. No account needed.",
+        "WhatsApp",
         "Your email (results arrive here)",
         "Your name (shown to the student)",
         "finishes, the full teaching profile arrives at",
@@ -26720,6 +26809,210 @@
         "actionHandlers": [
           "onKey"
         ],
+        "navigationTargets": []
+      }
+    },
+    {
+      "path": "src/components/placement/PlacementQuestionSlider.tsx",
+      "domain": "placement",
+      "purpose": "Implements Placement Question Slider behavior in the placement domain.",
+      "exports": [
+        "PlacementQuestionSlider"
+      ],
+      "props": [],
+      "state": [
+        {
+          "value": "index",
+          "setter": "setIndex",
+          "initial": "0"
+        },
+        {
+          "value": "selectedBySlide",
+          "setter": "setSelectedBySlide",
+          "initial": "{}"
+        },
+        {
+          "value": "showTranscript",
+          "setter": "setShowTranscript",
+          "initial": "false"
+        },
+        {
+          "value": "isPlaying",
+          "setter": "setIsPlaying",
+          "initial": "false"
+        },
+        {
+          "value": "audioProgress",
+          "setter": "setAudioProgress",
+          "initial": "0"
+        }
+      ],
+      "hooks": [
+        "useEffect",
+        "useRef",
+        "useState"
+      ],
+      "actions": [],
+      "navigateTargets": [],
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "storage": [],
+      "userFacingText": [
+        "B2 audio clip",
+        "In-browser voice recorder (up to",
+        "Interactive placement test question preview",
+        "Live question preview",
+        "Next",
+        "Next question",
+        "No app download needed. Students record on phone or laptop, and your report includes transcript and AI speaking feedback.",
+        "Prev",
+        "Previous question",
+        "Question preview categories",
+        "Real items from the adult 1:1 test bank (browser-only preview)",
+        "Try full test as student",
+        "What you learn:",
+        "Workplace conversation"
+      ],
+      "userFacingBehavior": {
+        "actionHandlers": [],
+        "navigationTargets": []
+      }
+    },
+    {
+      "path": "src/components/placement/PlacementReportExample.tsx",
+      "domain": "placement",
+      "purpose": "Implements Placement Report Example behavior in the placement domain.",
+      "exports": [
+        "PlacementReportExample"
+      ],
+      "props": [],
+      "state": [],
+      "hooks": [],
+      "actions": [],
+      "navigateTargets": [],
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "storage": [],
+      "userFacingText": [
+        "% ·",
+        "3 lesson ideas",
+        "AI analysis",
+        "After the test",
+        "All scores, analysis and plans above are fixed examples. No private learner records are loaded and no AI is called.",
+        "An English level result you can teach from",
+        "An illustrative sequence, not a promised timeline or guaranteed level gain. Review and adapt the plan to the learner.",
+        "Choose and review a proposal in your real report before preparing a worksheet. This sample does not generate materials.",
+        "Example AI analysis",
+        "Example four-phase learning path",
+        "Example proposals after requesting a plan",
+        "Example starting point",
+        "Example task scores, not CEFR percentages or evidence about a real learner.",
+        "Fictional placement report example",
+        "Illustrative report · Fictional learner",
+        "In this example, reading provides a useful foundation for spoken project updates. A teacher would verify the speaking priority in conversation.",
+        "LESSON",
+        "Learning path",
+        "Placement Test ·",
+        "Review skill gaps and learner goals, then request lesson proposals and a learning path from the completed report."
+      ],
+      "userFacingBehavior": {
+        "actionHandlers": [],
+        "navigationTargets": []
+      }
+    },
+    {
+      "path": "src/components/placement/PlacementTestDetails.tsx",
+      "domain": "placement",
+      "purpose": "Implements Placement Test Details behavior in the placement domain.",
+      "exports": [
+        "PlacementTestDetails"
+      ],
+      "props": [],
+      "state": [],
+      "hooks": [],
+      "actions": [],
+      "navigateTargets": [],
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "storage": [],
+      "userFacingText": [
+        "A short multiple-choice test can be enough for a quick screening. For an adult 1:1 lesson, spoken responses and learner goals can help you decide what to teach next.",
+        "Before you send",
+        "Choosing a diagnostic",
+        "Comparison of a fixed multiple-choice-only diagnostic with Edooqoo’s placement workflow",
+        "Edooqoo Placement Test",
+        "Edooqoo vs. a multiple-choice-only placement test",
+        "English placement test questions",
+        "Fixed multiple-choice-only test",
+        "Placement test format comparison",
+        "Read the placement-test guide for private tutors",
+        "Send from my teacher account",
+        "Send placement test",
+        "Send the placement test without an account. Review the result, then choose the next lesson.",
+        "Start with your student’s English, not a guess",
+        "This compares formats, not named providers. Other placement tests may include additional skills, adaptive questions or teacher reports.",
+        "What to consider"
+      ],
+      "userFacingBehavior": {
+        "actionHandlers": [],
+        "navigationTargets": []
+      }
+    },
+    {
+      "path": "src/components/placement/__tests__/placementQuestionSlider.test.tsx",
+      "domain": "placement",
+      "purpose": "Implements placement Question Slider behavior in the placement domain.",
+      "exports": [],
+      "props": [],
+      "state": [],
+      "hooks": [],
+      "actions": [],
+      "navigateTargets": [],
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "storage": [],
+      "userFacingText": [],
+      "userFacingBehavior": {
+        "actionHandlers": [],
+        "navigationTargets": []
+      }
+    },
+    {
+      "path": "src/components/placement/__tests__/placementReportExample.test.tsx",
+      "domain": "placement",
+      "purpose": "Implements placement Report Example behavior in the placement domain.",
+      "exports": [],
+      "props": [],
+      "state": [],
+      "hooks": [],
+      "actions": [],
+      "navigateTargets": [],
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "storage": [],
+      "userFacingText": [],
+      "userFacingBehavior": {
+        "actionHandlers": [],
         "navigationTargets": []
       }
     },
@@ -34269,6 +34562,171 @@
       }
     },
     {
+      "path": "src/components/welcome-test/PlacementLearningPathSection.tsx",
+      "domain": "welcome-test",
+      "purpose": "Implements Placement Learning Path Section behavior in the welcome test domain.",
+      "exports": [
+        "PlacementLearningPathSection"
+      ],
+      "props": [
+        {
+          "name": "Props",
+          "fields": [
+            {
+              "name": "state",
+              "type": "PlacementLearningPathState",
+              "optional": false
+            },
+            {
+              "name": "studentName",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "generating",
+              "type": "boolean",
+              "optional": false
+            },
+            {
+              "name": "available",
+              "type": "boolean",
+              "optional": false
+            },
+            {
+              "name": "claimed",
+              "type": "boolean",
+              "optional": false
+            },
+            {
+              "name": "registered",
+              "type": "boolean",
+              "optional": false
+            },
+            {
+              "name": "error",
+              "type": "string | null",
+              "optional": false
+            },
+            {
+              "name": "onGenerate",
+              "type": "() => void",
+              "optional": false
+            },
+            {
+              "name": "onOpenAccount",
+              "type": "() => void",
+              "optional": false
+            }
+          ]
+        }
+      ],
+      "state": [],
+      "hooks": [],
+      "actions": [],
+      "navigateTargets": [],
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "storage": [],
+      "userFacingText": [
+        "&apos;s placement gaps and goals.",
+        "A multi-week macro roadmap built from",
+        "Building learning path...",
+        "Learning path",
+        "Learning path phases",
+        "The learning path will be available when the placement analysis is complete.",
+        "Weeks"
+      ],
+      "userFacingBehavior": {
+        "actionHandlers": [],
+        "navigationTargets": []
+      }
+    },
+    {
+      "path": "src/components/welcome-test/PlacementNextStepsSection.tsx",
+      "domain": "welcome-test",
+      "purpose": "Implements Placement Next Steps Section behavior in the welcome test domain.",
+      "exports": [
+        "PlacementNextStepsSection"
+      ],
+      "props": [
+        {
+          "name": "Props",
+          "fields": [
+            {
+              "name": "state",
+              "type": "PlacementNextStepsState",
+              "optional": false
+            },
+            {
+              "name": "generating",
+              "type": "boolean",
+              "optional": false
+            },
+            {
+              "name": "available",
+              "type": "boolean",
+              "optional": false
+            },
+            {
+              "name": "claimed",
+              "type": "boolean",
+              "optional": false
+            },
+            {
+              "name": "registered",
+              "type": "boolean",
+              "optional": false
+            },
+            {
+              "name": "error",
+              "type": "string | null",
+              "optional": false
+            },
+            {
+              "name": "onGenerate",
+              "type": "() => void",
+              "optional": false
+            },
+            {
+              "name": "onPrepare",
+              "type": "(lesson: PlacementLessonProposal) => void",
+              "optional": false
+            },
+            {
+              "name": "onSave",
+              "type": "(lesson: PlacementLessonProposal) => void",
+              "optional": false
+            }
+          ]
+        }
+      ],
+      "state": [],
+      "hooks": [],
+      "actions": [],
+      "navigateTargets": [],
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "storage": [],
+      "userFacingText": [
+        "First lesson proposals",
+        "Lesson proposals will be available when the placement analysis is complete.",
+        "Prepare worksheet",
+        "Preparing lesson proposals..."
+      ],
+      "userFacingBehavior": {
+        "actionHandlers": [],
+        "navigationTargets": []
+      }
+    },
+    {
       "path": "src/components/welcome-test/PlacementReportBody.tsx",
       "domain": "welcome-test",
       "purpose": "Implements LEVEL IN PRACTICE behavior in the welcome test domain.",
@@ -34327,6 +34785,11 @@
               "name": "result",
               "type": "PublicPlacementResultData | null",
               "optional": false
+            },
+            {
+              "name": "answers",
+              "type": "Record<string, unknown>",
+              "optional": true
             },
             {
               "name": "shareStatus",
@@ -34433,57 +34896,11 @@
         "Send report to my teacher",
         "Sending your results to your teacher...",
         "Teacher's email",
-        "The report contains this summary only, never your written answers or recordings. It is valid for 7 days after the test.",
         "Try Placement Test",
         "Try again",
         "Want to message your teacher too? Copy your results link for WhatsApp or Messenger.",
-        "We could not send your results automatically."
-      ],
-      "userFacingBehavior": {
-        "actionHandlers": [],
-        "navigationTargets": []
-      }
-    },
-    {
-      "path": "src/components/welcome-test/SampleTeacherAccountPreview.tsx",
-      "domain": "welcome-test",
-      "purpose": "Implements Sample Teacher Account Preview behavior in the welcome test domain.",
-      "exports": [
-        "SampleTeacherAccountPreview"
-      ],
-      "props": [],
-      "state": [],
-      "hooks": [],
-      "actions": [],
-      "navigateTargets": [],
-      "dataDependencies": {
-        "tables": [],
-        "rpcs": [],
-        "edgeFunctions": [],
-        "fetchTargets": []
-      },
-      "storage": [],
-      "userFacingText": [
-        "'s actual result is the report above.",
-        "'s profile, lesson pacing suggestions, homework and flashcards that update the learning model.",
-        "'s real analysis",
-        "'s result.",
-        ", generated in about a minute.",
-        "AI Analysis",
-        "Apply",
-        "Create free account and see",
-        "Example summary: \"The learner handles familiar topics with confidence but loses accuracy under time pressure. Self-assessment matches the measured level, a good basis for goal-setting.\"",
-        "Gaps between declared goals and what the scenarios revealed.",
-        "It shows how the full analysis looks in your account. The real AI analysis for",
-        "Keep",
-        "Key Observations (example)",
-        "Patterns across grammar items, for example recurring tense or article errors.",
-        "Preview: inside your Edooqoo teacher account",
-        "Range and register in the open writing answer.",
-        "Recommendations (example)",
-        "Sample teacher account view",
-        "Sample view",
-        "Sample view for illustration. Also in your account:"
+        "We could not send your results automatically.",
+        "Your answers are stored for 7 days so your teacher can view the full analysis in their account; voice recordings stay on your device."
       ],
       "userFacingBehavior": {
         "actionHandlers": [],
@@ -34591,6 +35008,88 @@
         "Stop (",
         "left)",
         "seconds."
+      ],
+      "userFacingBehavior": {
+        "actionHandlers": [],
+        "navigationTargets": []
+      }
+    },
+    {
+      "path": "src/components/welcome-test/TeacherPlacementDiagnosticView.tsx",
+      "domain": "welcome-test",
+      "purpose": "Implements Teacher Placement Diagnostic View behavior in the welcome test domain.",
+      "exports": [
+        "TeacherPlacementDiagnosticView"
+      ],
+      "props": [],
+      "state": [],
+      "hooks": [],
+      "actions": [],
+      "navigateTargets": [],
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "storage": [],
+      "userFacingText": [
+        "AI Analysis",
+        "Answered",
+        "Confidence Self-Assessment (1-5)",
+        "Full AI analysis and learner profile appear here automatically as soon as processing finishes.",
+        "Interest Topics",
+        "Key Observations",
+        "Learner Profile",
+        "Level Assessment",
+        "Preferred Activities",
+        "Profile Questions",
+        "Recommendations",
+        "Skill Questions Correct",
+        "Skill Score (keyed items)",
+        "Skill Scores",
+        "Skill score",
+        "Strongest:",
+        "Suggested Learning Goals",
+        "Weakest:",
+        "Welcome Test -",
+        "Writing Quality:"
+      ],
+      "userFacingBehavior": {
+        "actionHandlers": [],
+        "navigationTargets": []
+      }
+    },
+    {
+      "path": "src/components/welcome-test/TeacherPlacementQuestionsCard.tsx",
+      "domain": "welcome-test",
+      "purpose": "Implements Teacher Placement Questions Card behavior in the welcome test domain.",
+      "exports": [
+        "TeacherPlacementQuestionsCard"
+      ],
+      "props": [],
+      "state": [],
+      "hooks": [],
+      "actions": [],
+      "navigateTargets": [],
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "storage": [],
+      "userFacingText": [
+        "&ldquo;",
+        "&rdquo;",
+        "Correct answer",
+        "Correct answer:",
+        "Incorrect answer",
+        "Needs review",
+        "Not answered",
+        "Questions (",
+        "Speaking recording stayed on the student&apos;s device.",
+        "Student&apos;s answer:"
       ],
       "userFacingBehavior": {
         "actionHandlers": [],
@@ -41176,6 +41675,31 @@
         }
       },
       {
+        "path": "src/hooks/__tests__/useStudentsPlacementVisibility.test.tsx",
+        "domain": "__tests__",
+        "purpose": "Implements use Students Placement Visibility behavior in the tests domain.",
+        "exports": [],
+        "props": [],
+        "state": [],
+        "hooks": [
+          "useStudents"
+        ],
+        "actions": [],
+        "navigateTargets": [],
+        "dataDependencies": {
+          "tables": [],
+          "rpcs": [],
+          "edgeFunctions": [],
+          "fetchTargets": []
+        },
+        "storage": [],
+        "userFacingText": [],
+        "userFacingBehavior": {
+          "actionHandlers": [],
+          "navigationTargets": []
+        }
+      },
+      {
         "path": "src/hooks/__tests__/useTokenSystem.consumeToken.test.tsx",
         "domain": "__tests__",
         "purpose": "Implements use Token System.consume Token behavior in the tests domain.",
@@ -44190,10 +44714,13 @@
         "hooks": [
           "useEffect",
           "useNavigate",
+          "useQueryClient",
           "useRef"
         ],
         "actions": [],
-        "navigateTargets": [],
+        "navigateTargets": [
+          "/#worksheet-form"
+        ],
         "dataDependencies": {
           "tables": [],
           "rpcs": [],
@@ -44204,7 +44731,9 @@
         "userFacingText": [],
         "userFacingBehavior": {
           "actionHandlers": [],
-          "navigationTargets": []
+          "navigationTargets": [
+            "/#worksheet-form"
+          ]
         }
       },
       {
@@ -46952,6 +47481,18 @@
       },
       {
         "storage": "localStorage",
+        "key": "PENDING_LESSON_KEY",
+        "operations": [
+          "getItem",
+          "removeItem",
+          "setItem"
+        ],
+        "files": [
+          "src/lib/welcomeTest/placementLessonPrefill.ts"
+        ]
+      },
+      {
+        "storage": "localStorage",
         "key": "PENDING_PLACEMENT_CLAIM_KEY",
         "operations": [
           "getItem",
@@ -46997,6 +47538,8 @@
         ],
         "files": [
           "src/components/GoogleSignInButton.tsx",
+          "src/lib/welcomeTest/__tests__/placementReportApi.test.ts",
+          "src/lib/welcomeTest/placementReportApi.ts",
           "src/pages/Index.tsx",
           "src/pages/Signup.tsx"
         ]
@@ -47190,6 +47733,7 @@
         "files": [
           "src/components/WorksheetForm/index.tsx",
           "src/hooks/useWorksheetFormPersistence.ts",
+          "src/lib/welcomeTest/__tests__/placementLessonPrefill.test.ts",
           "src/lib/worksheet/autoGenerateBootstrap.ts"
         ]
       },
@@ -47203,6 +47747,7 @@
         ],
         "files": [
           "src/components/WorksheetForm/index.tsx",
+          "src/lib/welcomeTest/__tests__/placementLessonPrefill.test.ts",
           "src/lib/worksheet/autoGenerateBootstrap.ts"
         ]
       },
@@ -47345,6 +47890,7 @@
           "src/components/worksheet/WorksheetHeader.tsx",
           "src/hooks/useWorksheetState.tsx",
           "src/lib/__tests__/pillar2RuntimeBaseline.test.tsx",
+          "src/lib/welcomeTest/placementLessonPrefill.ts",
           "src/lib/worksheet/autoGenerateBootstrap.ts",
           "src/pages/AllStudentsPage.tsx",
           "src/pages/Dashboard.tsx",
@@ -47357,10 +47903,12 @@
         "storage": "sessionStorage",
         "key": "key",
         "operations": [
-          "getItem"
+          "getItem",
+          "removeItem"
         ],
         "files": [
-          "src/components/WorksheetForm/index.tsx"
+          "src/components/WorksheetForm/index.tsx",
+          "src/lib/welcomeTest/placementLessonPrefill.ts"
         ]
       },
       {
@@ -47407,6 +47955,7 @@
         ],
         "files": [
           "src/components/WorksheetForm/index.tsx",
+          "src/lib/welcomeTest/placementLessonPrefill.ts",
           "src/lib/worksheet/autoGenerateBootstrap.ts",
           "src/pages/StudentPage.tsx"
         ]
@@ -47422,6 +47971,8 @@
         "files": [
           "src/components/WorksheetForm/index.tsx",
           "src/hooks/useWorksheetFormPersistence.ts",
+          "src/lib/welcomeTest/__tests__/placementLessonPrefill.test.ts",
+          "src/lib/welcomeTest/placementLessonPrefill.ts",
           "src/lib/worksheet/autoGenerateBootstrap.ts",
           "src/pages/StudentPage.tsx"
         ]
@@ -47436,6 +47987,7 @@
         ],
         "files": [
           "src/components/WorksheetForm/index.tsx",
+          "src/lib/welcomeTest/placementLessonPrefill.ts",
           "src/lib/worksheet/autoGenerateBootstrap.ts",
           "src/pages/StudentPage.tsx"
         ]
@@ -47453,6 +48005,8 @@
           "src/components/dslm/CompetencyRadarView.tsx",
           "src/hooks/useWorksheetGeneration.tsx",
           "src/lib/__tests__/pillar2RuntimeBaseline.test.tsx",
+          "src/lib/welcomeTest/__tests__/placementLessonPrefill.test.ts",
+          "src/lib/welcomeTest/placementLessonPrefill.ts",
           "src/lib/worksheet/autoGenerateBootstrap.ts",
           "src/pages/StudentPage.tsx"
         ]
@@ -47470,6 +48024,8 @@
           "src/components/dslm/CompetencyRadarView.tsx",
           "src/hooks/useWorksheetFormPersistence.ts",
           "src/lib/__tests__/pillar2RuntimeBaseline.test.tsx",
+          "src/lib/welcomeTest/__tests__/placementLessonPrefill.test.ts",
+          "src/lib/welcomeTest/placementLessonPrefill.ts",
           "src/lib/worksheet/autoGenerateBootstrap.ts",
           "src/pages/StudentPage.tsx"
         ]
@@ -47484,6 +48040,8 @@
         ],
         "files": [
           "src/components/WorksheetForm/index.tsx",
+          "src/lib/welcomeTest/__tests__/placementLessonPrefill.test.ts",
+          "src/lib/welcomeTest/placementLessonPrefill.ts",
           "src/pages/Index.tsx",
           "src/pages/StudentPage.tsx"
         ]
@@ -47795,6 +48353,7 @@
           "CRON_SECRET",
           "GEMINI_API_KEY",
           "GEMINI_VERTEX_API_KEY",
+          "LOVABLE_API_KEY",
           "MODEL_ADVISOR_MODEL",
           "OPENAI_API_KEY",
           "SUPABASE_SERVICE_ROLE_KEY",
@@ -48082,7 +48641,8 @@
         ],
         "dataDependencies": {
           "tables": [
-            "export_payments"
+            "export_payments",
+            "worksheets"
           ],
           "rpcs": [],
           "edgeFunctions": [],
@@ -49355,6 +49915,7 @@
           "nano_skill_ratings",
           "reviewed_at",
           "share_token",
+          "skip_emails",
           "student_id",
           "teacher_id"
         ],
@@ -49431,6 +49992,7 @@
         ],
         "requestFields": [
           "action",
+          "answers",
           "completed_at",
           "expires_at",
           "inviteToken",
@@ -49442,22 +50004,38 @@
           "token"
         ],
         "visibleResponseFields": [
+          "evidence",
           "from",
+          "goals",
           "html",
+          "profile",
+          "scores",
           "subject",
           "to"
         ],
         "dataDependencies": {
           "tables": [
+            "dslm_curriculum_phases",
+            "future_worksheet_suggestions",
+            "profiles",
             "public_placement_invites",
             "public_placement_reports",
             "student_learning_profiles",
             "student_progress_goals",
+            "student_test_questions",
             "student_tests",
-            "students"
+            "students",
+            "test_skill_results"
           ],
-          "rpcs": [],
+          "rpcs": [
+            "claim_unclaimed_placement_student",
+            "finish_placement_learning_path",
+            "finish_placement_next_steps",
+            "reserve_placement_learning_path",
+            "reserve_placement_next_steps"
+          ],
           "edgeFunctions": [
+            "process-welcome-test",
             "recalculate-pacing"
           ],
           "fetchTargets": [
@@ -53781,7 +54359,8 @@
           ],
           "edgeFunctions": [
             "generate-curriculum-phases",
-            "generate-timeline"
+            "generate-timeline",
+            "public-placement-report"
           ]
         }
       },
@@ -54794,7 +55373,8 @@
           ],
           "edgeFunctions": [
             "generate-curriculum-phases",
-            "generate-timeline"
+            "generate-timeline",
+            "public-placement-report"
           ]
         }
       },
@@ -56350,6 +56930,7 @@
             "get-student-hub-data",
             "loop-token-economy",
             "process-welcome-test",
+            "public-placement-report",
             "repair-subscriptions",
             "send-calendar-notification-email",
             "send-flashcard-email",
@@ -56401,6 +56982,11 @@
             "optional": false
           },
           {
+            "name": "student_id",
+            "type": "string | null",
+            "optional": false
+          },
+          {
             "name": "student_name",
             "type": "string",
             "optional": false
@@ -56409,9 +56995,26 @@
             "name": "teacher_email",
             "type": "string",
             "optional": false
+          },
+          {
+            "name": "teacher_id",
+            "type": "string | null",
+            "optional": false
           }
         ],
-        "relationships": [],
+        "relationships": [
+          {
+            "foreignKeyName": "public_placement_invites_student_id_fkey",
+            "columns": [
+              "student_id"
+            ],
+            "isOneToOne": false,
+            "referencedRelation": "students",
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ],
         "featureOwnership": {
           "clientFiles": [],
           "edgeFunctions": [
@@ -56422,6 +57025,11 @@
       {
         "name": "public_placement_reports",
         "fields": [
+          {
+            "name": "answers",
+            "type": "Json | null",
+            "optional": false
+          },
           {
             "name": "claimed_at",
             "type": "string | null",
@@ -56463,6 +57071,16 @@
             "optional": false
           },
           {
+            "name": "placement_learning_path",
+            "type": "Json | null",
+            "optional": false
+          },
+          {
+            "name": "placement_next_steps",
+            "type": "Json | null",
+            "optional": false
+          },
+          {
             "name": "report_token",
             "type": "string",
             "optional": false
@@ -56491,9 +57109,47 @@
             "name": "teacher_email",
             "type": "string",
             "optional": false
+          },
+          {
+            "name": "unclaimed_student_id",
+            "type": "string | null",
+            "optional": false
+          },
+          {
+            "name": "unclaimed_test_id",
+            "type": "string | null",
+            "optional": false
+          },
+          {
+            "name": "updated_at",
+            "type": "string",
+            "optional": false
           }
         ],
-        "relationships": [],
+        "relationships": [
+          {
+            "foreignKeyName": "public_placement_reports_unclaimed_student_id_fkey",
+            "columns": [
+              "unclaimed_student_id"
+            ],
+            "isOneToOne": false,
+            "referencedRelation": "students",
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "foreignKeyName": "public_placement_reports_unclaimed_test_id_fkey",
+            "columns": [
+              "unclaimed_test_id"
+            ],
+            "isOneToOne": false,
+            "referencedRelation": "student_tests",
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ],
         "featureOwnership": {
           "clientFiles": [],
           "edgeFunctions": [
@@ -58306,7 +58962,8 @@
             "src/lib/welcomeTest/ensureWelcomeTest.ts"
           ],
           "edgeFunctions": [
-            "process-welcome-test"
+            "process-welcome-test",
+            "public-placement-report"
           ]
         }
       },
@@ -58606,6 +59263,11 @@
           },
           {
             "name": "native_language",
+            "type": "string | null",
+            "optional": false
+          },
+          {
+            "name": "placement_pending_at",
             "type": "string | null",
             "optional": false
           },
@@ -59200,7 +59862,8 @@
             "src/hooks/useStudentTests.tsx"
           ],
           "edgeFunctions": [
-            "process-welcome-test"
+            "process-welcome-test",
+            "public-placement-report"
           ]
         }
       },
@@ -59764,6 +60427,7 @@
             "bulk-publish-worksheets",
             "calendar-export-csv",
             "claim-anonymous-worksheets",
+            "create-export-payment",
             "generate-curriculum-phases",
             "generate-media-exercises",
             "generate-timeline",
@@ -60175,6 +60839,27 @@
         "returns": "{ answers: Json attempts: number context: Json | null created_at: string english_level: string | null error_message: string | null exercise_index: number exercise_type: string id: string locked_at: string | null processed_at: string | null status: string student_email: string worksheet_id: string }[]"
       },
       {
+        "name": "claim_unclaimed_placement_student",
+        "args": [
+          {
+            "name": "p_new_teacher_id",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "p_student_id",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "p_teacher_email",
+            "type": "string",
+            "optional": true
+          }
+        ],
+        "returns": "boolean"
+      },
+      {
         "name": "clean_old_geolocation_cache",
         "args": [],
         "returns": "undefined"
@@ -60458,6 +61143,78 @@
           }
         ],
         "returns": "{ id: string name: string }[]"
+      },
+      {
+        "name": "finish_placement_learning_path",
+        "args": [
+          {
+            "name": "p_context",
+            "type": "Json",
+            "optional": true
+          },
+          {
+            "name": "p_error",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "p_lease",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "p_phases",
+            "type": "Json",
+            "optional": false
+          },
+          {
+            "name": "p_terminal",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "p_token",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "Json"
+      },
+      {
+        "name": "finish_placement_next_steps",
+        "args": [
+          {
+            "name": "p_context",
+            "type": "Json",
+            "optional": true
+          },
+          {
+            "name": "p_error",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "p_lease",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "p_suggestions",
+            "type": "Json",
+            "optional": false
+          },
+          {
+            "name": "p_terminal",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "p_token",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "Json"
       },
       {
         "name": "generate_flashcard_share_token",
@@ -61777,6 +62534,28 @@
         "returns": "Json"
       },
       {
+        "name": "reserve_placement_learning_path",
+        "args": [
+          {
+            "name": "p_token",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "Json"
+      },
+      {
+        "name": "reserve_placement_next_steps",
+        "args": [
+          {
+            "name": "p_token",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "Json"
+      },
+      {
         "name": "revoke_mcp_token",
         "args": [
           {
@@ -62895,6 +63674,36 @@
         "table": "public_placement_reports",
         "unique": true,
         "migration": "supabase/migrations/20261112213450_82b084bc-ccde-4baa-bf34-59c9c1f98c54.sql"
+      },
+      {
+        "name": "students_teacher_placement_pending_idx",
+        "table": "students",
+        "unique": false,
+        "migration": "supabase/migrations/20261121131032_04e68571-38a4-4ebb-b3ed-b63fe38f0ea2.sql"
+      },
+      {
+        "name": "public_placement_invites_teacher_id_idx",
+        "table": "public_placement_invites",
+        "unique": false,
+        "migration": "supabase/migrations/20261121131032_04e68571-38a4-4ebb-b3ed-b63fe38f0ea2.sql"
+      },
+      {
+        "name": "public_placement_invites_student_id_idx",
+        "table": "public_placement_invites",
+        "unique": false,
+        "migration": "supabase/migrations/20261121131032_04e68571-38a4-4ebb-b3ed-b63fe38f0ea2.sql"
+      },
+      {
+        "name": "idx_public_placement_reports_unclaimed_student_id",
+        "table": "public_placement_reports",
+        "unique": false,
+        "migration": "supabase/migrations/20261123191828_711345e9-93cc-4acb-8864-d342eb3d070c.sql"
+      },
+      {
+        "name": "idx_public_placement_reports_unclaimed_test_id",
+        "table": "public_placement_reports",
+        "unique": false,
+        "migration": "supabase/migrations/20261123191841_07a72780-c165-416f-9a5f-2010a39046ac.sql"
       }
     ],
     "migrationFunctions": [
@@ -62971,6 +63780,10 @@
         "migration": "supabase/migrations/20261012140000_ai_evaluation_queue_v2.sql"
       },
       {
+        "name": "claim_unclaimed_placement_student",
+        "migration": "supabase/migrations/20261123191828_711345e9-93cc-4acb-8864-d342eb3d070c.sql"
+      },
+      {
         "name": "cleanup_engine_rate_limits",
         "migration": "supabase/migrations/20261029100000_engine_rate_limits.sql"
       },
@@ -63031,6 +63844,10 @@
         "migration": "supabase/migrations/20261015090200_mark_done_and_homework_mastery_fixes.sql"
       },
       {
+        "name": "delete_mark_done_evaluation",
+        "migration": "supabase/migrations/20261122132305_c1c06595-124d-49bd-a619-56acc571ee53.sql"
+      },
+      {
         "name": "dslm_effective_mastery",
         "migration": "supabase/migrations/20261017134759_4942ac57-81e4-47df-a362-f032f608f5f0.sql"
       },
@@ -63077,6 +63894,14 @@
       {
         "name": "find_student_by_email",
         "migration": "supabase/migrations/20261114132034_adcf4323-9cec-4504-aef0-9c17aa8a62b5.sql"
+      },
+      {
+        "name": "finish_placement_learning_path",
+        "migration": "supabase/migrations/20261127072802_59868d11-ed6f-41b6-ac24-e32558fdc566.sql"
+      },
+      {
+        "name": "finish_placement_next_steps",
+        "migration": "supabase/migrations/20261125065507_6c6e96ed-2102-4a87-85f5-cbfd0466b49d.sql"
       },
       {
         "name": "generate_flashcard_share_token",
@@ -63223,12 +64048,20 @@
         "migration": "supabase/migrations/20260804200705_0c128cfa-b83a-47b2-8d69-90962554c973.sql"
       },
       {
+        "name": "get_test_context_by_share_token",
+        "migration": "supabase/migrations/20261122132305_c1c06595-124d-49bd-a619-56acc571ee53.sql"
+      },
+      {
         "name": "get_test_questions_by_share_token",
         "migration": "supabase/migrations/20260804200705_0c128cfa-b83a-47b2-8d69-90962554c973.sql"
       },
       {
         "name": "get_test_questions_by_share_token",
         "migration": "supabase/migrations/20261017100000_welcome_test_server_authority.sql"
+      },
+      {
+        "name": "get_test_questions_by_share_token",
+        "migration": "supabase/migrations/20261122132305_c1c06595-124d-49bd-a619-56acc571ee53.sql"
       },
       {
         "name": "get_token_balance",
@@ -63483,6 +64316,14 @@
         "migration": "supabase/migrations/20261028160000_homework_redo_settles_notification.sql"
       },
       {
+        "name": "reserve_placement_learning_path",
+        "migration": "supabase/migrations/20261127072802_59868d11-ed6f-41b6-ac24-e32558fdc566.sql"
+      },
+      {
+        "name": "reserve_placement_next_steps",
+        "migration": "supabase/migrations/20261125065507_6c6e96ed-2102-4a87-85f5-cbfd0466b49d.sql"
+      },
+      {
         "name": "revoke_mcp_token",
         "migration": "supabase/migrations/20260725124453_86489a73-813a-457d-aff2-4f7037b4d6c5.sql"
       },
@@ -63587,6 +64428,10 @@
         "migration": "supabase/migrations/20260804200705_0c128cfa-b83a-47b2-8d69-90962554c973.sql"
       },
       {
+        "name": "set_test_answered_count_by_share_token",
+        "migration": "supabase/migrations/20261128165158_0f150a69-dcd5-452a-93ff-9c63cedb5baf.sql"
+      },
+      {
         "name": "settle_exercise_credit_token",
         "migration": "supabase/migrations/20261028101200_exercise_credit.sql"
       },
@@ -63601,6 +64446,10 @@
       {
         "name": "start_test_by_share_token",
         "migration": "supabase/migrations/20260804200705_0c128cfa-b83a-47b2-8d69-90962554c973.sql"
+      },
+      {
+        "name": "start_test_by_share_token",
+        "migration": "supabase/migrations/20261128165158_0f150a69-dcd5-452a-93ff-9c63cedb5baf.sql"
       },
       {
         "name": "student_add_flashcard_v2",
@@ -63657,6 +64506,10 @@
       {
         "name": "touch_homework_mistake_timestamp",
         "migration": "supabase/migrations/20261031095842_ed971ab3-ea0c-4c16-9361-52bac49f436d.sql"
+      },
+      {
+        "name": "touch_placement_report_updated_at",
+        "migration": "supabase/migrations/20261125065528_54ef01d0-a7e1-4ce8-aa7b-d0f4ad80f829.sql"
       },
       {
         "name": "try_parse_jsonb",
@@ -63737,6 +64590,14 @@
           "src/components/student-hub/HubGoogleSignInButton.tsx",
           "supabase/functions/gcal-auth-start/index.ts",
           "supabase/functions/student-gcal-auth-start/index.ts"
+        ]
+      },
+      {
+        "host": "ai.gateway.lovable.dev",
+        "callsites": [
+          "supabase/functions/audit-llm-models/index.ts",
+          "supabase/functions/public-placement-report/learningPath.ts",
+          "supabase/functions/public-placement-report/nextSteps.ts"
         ]
       },
       {
@@ -64062,6 +64923,7 @@
           "src/components/seo/ClusterHubPage.tsx",
           "src/components/seo/PageSeo.tsx",
           "src/components/seo/ProgrammaticSeoLayout.tsx",
+          "src/constants/placementTestSeo.ts",
           "src/pages/Blog.tsx",
           "src/pages/CookiePolicy.tsx",
           "src/pages/HowItWorks.tsx",
@@ -64112,6 +64974,12 @@
         "host": "user",
         "callsites": [
           "src/lib/answers/__tests__/audioFetchGuard.test.ts"
+        ]
+      },
+      {
+        "host": "wa.me",
+        "callsites": [
+          "src/components/landing/QuickSendPlacementForm.tsx"
         ]
       },
       {
@@ -64263,6 +65131,12 @@
           "supabase/functions/gcal-sync/index.ts",
           "supabase/functions/student-gcal-auth-callback/index.ts",
           "supabase/functions/student-gcal-sync/index.ts"
+        ]
+      },
+      {
+        "name": "LOVABLE_API_KEY",
+        "callsites": [
+          "supabase/functions/audit-llm-models/index.ts"
         ]
       },
       {

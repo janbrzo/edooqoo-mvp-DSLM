@@ -25,7 +25,7 @@ export interface FeaturePillItem {
 
 export const FEATURE_PILLS: FeaturePillItem[] = [
   { label: '1-Minute Prep', icon: Brain, anchorId: 'feature-one-minute-prep', path: '/one-minute-prep' },
-  { label: 'Placement Test', icon: GraduationCap, anchorId: 'feature-placement-test', path: '/features/placement-test' },
+  { label: 'Placement Test', icon: GraduationCap, anchorId: 'feature-placement-test', path: '/placement-test' },
   { label: 'DSLM', icon: BrainCircuit, anchorId: 'feature-dslm', path: '/features/dslm' },
   { label: 'Homework', icon: ClipboardCheck, anchorId: 'feature-homework', path: '/features/homework' },
   { label: 'Flashcards', icon: Layers, anchorId: 'feature-flashcards', path: '/features/flashcards' },

@@ -684,7 +684,7 @@ export const STRATEGIC_BOILERPLATE_REWRITES = {
     ],
     mechanics: [
       'The tutor reviews the profile fields regularly and deletes those no longer used.',
-      'Edooqoo stores student details, goals and teacher notes, along with Welcome Test results and skill records; older skill results are shown as fading so they are not mistaken for current evidence.',
+      'Edooqoo stores student details, goals and teacher notes, along with Placement Test results and skill records; older skill results are shown as fading so they are not mistaken for current evidence.',
       'The profile is private to the teacher account and is used when the tutor attaches the student to a worksheet.',
     ],
     works: [

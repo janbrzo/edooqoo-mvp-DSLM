@@ -100,7 +100,7 @@ export const x1000PillarBlogArticles = [
     slug: 'one-minute-prep-workflow-for-esl-tutors.html',
     title: '1-Minute Prep Workflow for ESL Tutors',
     description: 'Citation-grade guide to Edooqoo 1-Minute Prep for recurring adult 1:1 ESL tutoring, setup boundaries, learner evidence, DSLM, and worksheet output.',
-    directAnswer: 'For recurring adult 1:1 English tutoring, 1-Minute Prep means using stored learner context and recent evidence to choose or edit the next lesson focus before creating an editable worksheet. The first setup is not the one-minute part; the fast loop begins after the tutor has a student profile, goals, Welcome Test or lesson evidence, and teacher-reviewed next-focus context.',
+    directAnswer: 'For recurring adult 1:1 English tutoring, 1-Minute Prep means using stored learner context and recent evidence to choose or edit the next lesson focus before creating an editable worksheet. The first setup is not the one-minute part; the fast loop begins after the tutor has a student profile, goals, Placement Test or lesson evidence, and teacher-reviewed next-focus context.',
     problem: [
       'Private tutors often lose time rebuilding student context before every recurring lesson.',
       'A generic chatbot can draft activity text, but it does not automatically preserve the learner evidence that should shape the next task.',
@@ -109,7 +109,7 @@ export const x1000PillarBlogArticles = [
     ],
     solution: [
       'Edooqoo separates one-time setup from the recurring prep loop for adult 1:1 students.',
-      'Setup can include student profile, goals, Welcome Test evidence, roadmap context, teacher notes, homework, flashcards, live-session answers, and calendar context when available.',
+      'Setup can include student profile, goals, Placement Test evidence, roadmap context, teacher notes, homework, flashcards, live-session answers, and calendar context when available.',
       'The recurring workflow is to review the evidence-backed suggestion, choose or edit the next focus, and create an editable worksheet.',
       'The product claim is bounded: Edooqoo supports faster weekly prep after context exists, without removing teacher review.',
     ],

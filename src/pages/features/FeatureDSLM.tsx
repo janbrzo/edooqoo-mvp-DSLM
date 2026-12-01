@@ -89,7 +89,7 @@ const NanoSkillsMockup = () => {
 
 const LayersDiagram = () => {
   const layers = [
-    { letter: 'A', name: 'Signal Log', desc: 'Welcome Test answers, worksheet events, homework evaluations, teacher notes, goals, and available activity context', color: 'bg-blue-100 border-blue-300 text-blue-800' },
+    { letter: 'A', name: 'Signal Log', desc: 'Placement Test answers, worksheet events, homework evaluations, teacher notes, goals, and available activity context', color: 'bg-blue-100 border-blue-300 text-blue-800' },
     { letter: 'B', name: 'Nano-skill Metrics', desc: 'Atomic labels, mastery values, trend indicators, event counts, and last-activity timestamps', color: 'bg-green-100 border-green-300 text-green-800' },
     { letter: 'C', name: 'Learner Profile', desc: 'CEFR baseline, profile traits, self-profile notes, goals, deadlines, and pacing mode', color: 'bg-amber-100 border-amber-300 text-amber-800' },
     { letter: 'D', name: 'Decision Support', desc: 'Roadmap phases and next-step worksheet suggestions for teacher review before worksheet output', color: 'bg-violet-100 border-violet-300 text-violet-800' },
@@ -205,7 +205,7 @@ const TrackingTable = () => {
 
 const faqItems = [
   { question: 'What is DSLM?', answer: 'DSLM (Dynamic Student Learning Model) is Edooqoo\'s student-specific signal graph and decision-support layer. It organizes stored profile, goal, nano-skill, activity, pacing, roadmap, and teacher-observation evidence so teachers can make clearer next-step decisions before generating a worksheet.' },
-  { question: 'Do I need to set up DSLM manually?', answer: 'DSLM needs student context. The guided setup starts with a student profile, goals, optional Welcome Test data, and supported learning signals. Teachers can also add manual observations through the Student Knowledge system.' },
+  { question: 'Do I need to set up DSLM manually?', answer: 'DSLM needs student context. The guided setup starts with a student profile, goals, optional Placement Test data, and supported learning signals. Teachers can also add manual observations through the Student Knowledge system.' },
   { question: 'What are nano-skills?', answer: 'Nano-skills are atomic grammar, vocabulary, reading, writing, speaking, listening, or communication labels. Examples in Edooqoo include ns.grammar.present_perfect_continuous, ns.writing.formal_narrative, and ns.listening.detail_extraction. They are more useful than broad labels like "Grammar" because each signal can point to a concrete next lesson focus.' },
   { question: 'How does trend detection work?', answer: 'DSLM can compare available mastery and activity signals over time. Improving, stable, or declining indicators help teachers decide whether to review, maintain, or push a skill further.' },
   { question: 'Can DSLM suggest what to teach next?', answer: 'Yes. DSLM can generate next-step suggestions from available student context and recent signals. The teacher still chooses, edits, and approves the lesson direction before using the worksheet output.' },
@@ -220,7 +220,7 @@ const benefits = [
 ];
 
 const steps = [
-  { number: 1, title: 'Student context is created', description: 'Profile, goals, Welcome Test results, homework, flashcards, live work, or teacher observations provide the starting signals.', mockup: undefined },
+  { number: 1, title: 'Student context is created', description: 'Profile, goals, Placement Test results, homework, flashcards, live work, or teacher observations provide the starting signals.', mockup: undefined },
   { number: 2, title: 'DSLM organizes available signals', description: 'The system turns raw activity and teacher context into profile, nano-skill mastery, trend, pacing, and planning information.' },
   { number: 3, title: 'You review the next-step view', description: 'Open the student profile to see nano-skill signals, trend indicators, confidence context, and suggested worksheet directions.' },
   { number: 4, title: 'Teach with teacher control', description: 'Use DSLM next-focus suggestions to generate the next worksheet, or choose your own focus: then review and edit before use.' },

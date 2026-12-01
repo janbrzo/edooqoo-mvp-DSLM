@@ -56,6 +56,7 @@ const ROOT_NOSCRIPT_REQUIRED_LINKS = [
 const ROOT_NOSCRIPT_MIN_WORDS = 250;
 
 const REQUIRED_PRERENDER_ROUTES = [
+  '/placement-test',
   '/esl-worksheets',
   '/for-english-tutors',
   '/resources/esl-class-toolkit',
@@ -98,6 +99,7 @@ const EVIDENCE_ONLY_CITABLE_PAGES = new Set([
 ]);
 
 const FEATURE_AND_TOOL_PAGES = [
+  '/placement-test',
   '/features/dslm',
   '/features/homework',
   '/features/flashcards',

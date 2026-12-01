@@ -35,9 +35,9 @@ export const ARTICLE_REWRITES = {
       'Re-check after a block of lessons with a few of the same item types, so the change is visible to you and to the learner.',
     ],
     mechanics: [
-      'Edooqoo has a teacher-issued Welcome Test for an individual student with grammar, vocabulary, reading, listening and speaking-recording sections; results feed the student profile and the learning roadmap the teacher reviews.',
-      'The Welcome Test counts "I don\'t know" answers separately from wrong answers, and the teacher reads the summary before acting on it.',
-      'A separate free browser CEFR level test on Edooqoo is an anonymous self-check for a learner; it is not the Welcome Test and does not store anything on a teacher account.',
+      'Edooqoo has a teacher-issued Placement Test for an individual student with grammar, vocabulary, reading, listening and speaking-recording sections; results feed the student profile and the learning roadmap the teacher reviews.',
+      'The Placement Test counts "I don\'t know" answers separately from wrong answers, and the teacher reads the summary before acting on it.',
+      'A separate free browser CEFR level test on Edooqoo is an anonymous self-check for a learner; it is not the Placement Test and does not store anything on a teacher account.',
     ],
     works: [
       'The learner is new and you need a starting point within the first one or two lessons.',
@@ -494,7 +494,7 @@ export const ARTICLE_REWRITES = {
       'Re-check after a block of lessons with comparable tasks.',
     ],
     mechanics: [
-      'Edooqoo has a teacher-issued Welcome Test that gives skill-level results the teacher reviews, and a free browser CEFR level test for learners that is an anonymous self-check and not the Welcome Test.',
+      'Edooqoo has a teacher-issued Placement Test that gives skill-level results the teacher reviews, and a free browser CEFR level test for learners that is an anonymous self-check and not the Placement Test.',
       'Worksheets can be generated for an A1/A2, B1/B2 or C1/C2 level group and edited by the tutor.',
     ],
     works: [

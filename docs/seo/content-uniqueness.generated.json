@@ -44,10 +44,10 @@
     {
       "route": "/about",
       "section": "/ (root pages)",
-      "words": 2341,
+      "words": 2344,
       "inSitemap": true,
       "maxContainment": 0.007,
-      "uniqueShare": 0.975,
+      "uniqueShare": 0.976,
       "nearest": "/ai-worksheet-generator-for-english-teachers.html"
     },
     {
@@ -1151,10 +1151,10 @@
     {
       "route": "/cefr-assessment",
       "section": "/ (root pages)",
-      "words": 792,
+      "words": 807,
       "inSitemap": true,
-      "maxContainment": 0.072,
-      "uniqueShare": 0.927,
+      "maxContainment": 0.071,
+      "uniqueShare": 0.928,
       "nearest": "/tutor-operations"
     },
     {
@@ -1277,10 +1277,10 @@
     {
       "route": "/english-placement-test-for-private-tutors.html",
       "section": "/ (root pages)",
-      "words": 1318,
+      "words": 1330,
       "inSitemap": true,
-      "maxContainment": 0.278,
-      "uniqueShare": 0.72,
+      "maxContainment": 0.277,
+      "uniqueShare": 0.721,
       "nearest": "/cefr-progress-tracker-english-students.html"
     },
     {
@@ -1385,7 +1385,7 @@
     {
       "route": "/esl-worksheets",
       "section": "/ (root pages)",
-      "words": 875,
+      "words": 874,
       "inSitemap": true,
       "maxContainment": 0.006,
       "uniqueShare": 0.988,
@@ -1439,7 +1439,7 @@
     {
       "route": "/exercise-types",
       "section": "/ (root pages)",
-      "words": 1095,
+      "words": 1059,
       "inSitemap": true,
       "maxContainment": 0,
       "uniqueShare": 1,
@@ -1493,10 +1493,10 @@
     {
       "route": "/features/placement-test",
       "section": "/features",
-      "words": 369,
+      "words": 469,
       "inSitemap": true,
-      "maxContainment": 0.102,
-      "uniqueShare": 0.878,
+      "maxContainment": 0.08,
+      "uniqueShare": 0.842,
       "nearest": "/features/live-sessions"
     },
     {
@@ -1529,7 +1529,7 @@
     {
       "route": "/for-english-tutors",
       "section": "/ (root pages)",
-      "words": 615,
+      "words": 614,
       "inSitemap": true,
       "maxContainment": 0.003,
       "uniqueShare": 0.995,
@@ -1565,7 +1565,7 @@
     {
       "route": "/glossary",
       "section": "/ (root pages)",
-      "words": 1242,
+      "words": 1215,
       "inSitemap": true,
       "maxContainment": 0,
       "uniqueShare": 1,
@@ -1601,7 +1601,7 @@
     {
       "route": "/how-to-create-english-worksheets-with-ai.html",
       "section": "/ (root pages)",
-      "words": 1944,
+      "words": 1947,
       "inSitemap": true,
       "maxContainment": 0.155,
       "uniqueShare": 0.83,
@@ -1664,10 +1664,10 @@
     {
       "route": "/one-minute-prep",
       "section": "/ (root pages)",
-      "words": 1161,
+      "words": 1176,
       "inSitemap": true,
-      "maxContainment": 0.241,
-      "uniqueShare": 0.724,
+      "maxContainment": 0.238,
+      "uniqueShare": 0.728,
       "nearest": "/how-it-works"
     },
     {
@@ -1732,6 +1732,15 @@
       "maxContainment": 0.163,
       "uniqueShare": 0.825,
       "nearest": "/speaking-activities-esl-worksheets.html"
+    },
+    {
+      "route": "/placement-test",
+      "section": "/ (root pages)",
+      "words": 824,
+      "inSitemap": true,
+      "maxContainment": 0.037,
+      "uniqueShare": 0.963,
+      "nearest": "/features/placement-test"
     },
     {
       "route": "/prepositions-worksheets-english.html",
@@ -1853,10 +1862,10 @@
     {
       "route": "/resources/esl-class-toolkit",
       "section": "/resources",
-      "words": 742,
+      "words": 745,
       "inSitemap": true,
-      "maxContainment": 0.01,
-      "uniqueShare": 0.99,
+      "maxContainment": 0.009,
+      "uniqueShare": 0.991,
       "nearest": "/blog/esl-games-for-teachers"
     },
     {

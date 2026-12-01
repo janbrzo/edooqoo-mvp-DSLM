@@ -27,14 +27,14 @@ const EslClassToolkit = () => (
     ]}
     solutionHeading="Five components every ESL class needs"
     solutions={[
-      { title: 'Placement test', body: '49-question Welcome Test producing CEFR estimation, skill radar, and personalized Learning Path.' },
+      { title: 'Placement test', body: 'Adaptive 65 to 72 question diagnostic producing CEFR estimation, skill radar, and personalized Learning Path.' },
       { title: 'Worksheets', body: '28 exercise types generated from teacher inputs and learner profile context.' },
       { title: 'Homework review', body: 'Assign exercises with deadlines. Objective answers can be checked automatically and open answers can use AI-assisted evaluation.' },
     ]}
     listHeading="The complete ESL class toolkit"
     listIntro="Each component links to its dedicated page. Start with the placement test, generate the first worksheet, assign homework, track DSLM metrics."
     list={[
-      { title: 'Welcome Test (49-question placement)', body: 'Grammar, vocabulary, reading, listening, speaking. Whisper TTS for audio sections. Outputs a Learning Profile with CEFR estimation and identified weaknesses.', href: '/features/placement-test' },
+      { title: 'Adaptive Placement Test', body: 'Grammar, vocabulary, reading, listening, speaking. Whisper TTS for audio sections. Outputs a Learning Profile with CEFR estimation and identified weaknesses.', href: '/features/placement-test' },
       { title: 'Worksheet generator (28 exercise types)', body: '19 basic + 5 audio + 4 picture exercises. CEFR A1-C2 labels with student-context personalization.', href: '/exercise-types' },
       { title: 'Lesson plan templates', body: 'Use Edooqoo worksheets as the lesson plan. Each worksheet doubles as material + structure for a 60-90 minute class.', href: '/blog/english-games-for-learners' },
       { title: 'ESL games for adult lessons', body: 'Choose a speaking game around a practical communication goal, then check whether the learner can use the target language independently.', href: '/blog/esl-games-for-teachers' },
@@ -54,7 +54,7 @@ const EslClassToolkit = () => (
         <p>1-on-1: full personalization. Every worksheet targets the individual Learning Profile. Homework review and DSLM tracking work per-student. This is the optimal use case.</p>
         <p>Small group (2-6): generate one worksheet at the groups average CEFR level. Run live exercises during the lesson. Assign homework individually (each learner gets the same worksheet but progress tracking stays per-student). DSLM continues to track each learner separately.</p>
         <h2 className="text-xl font-bold text-foreground">How to run a class start to finish</h2>
-        <p>Week 0: send Welcome Test, review Learning Profile. Week 1 lesson: generate worksheet targeting a teacher-approved priority from the profile. Live: work through 4-6 exercises on screen-share. End of lesson: assign 2-3 unused exercises as homework, 5-day deadline. Day +1: review supported homework evaluation and add teacher feedback. Week 2 lesson: review DSLM context, choose the next focus, and generate the next worksheet. Loop.</p>
+        <p>Week 0: send the Placement Test, review Learning Profile. Week 1 lesson: generate worksheet targeting a teacher-approved priority from the profile. Live: work through 4-6 exercises on screen-share. End of lesson: assign 2-3 unused exercises as homework, 5-day deadline. Day +1: review supported homework evaluation and add teacher feedback. Week 2 lesson: review DSLM context, choose the next focus, and generate the next worksheet. Loop.</p>
         <p>For deeper background see our <Link to="/glossary" className="text-primary hover:underline">ELT glossary</Link>, the <Link to="/how-it-works" className="text-primary hover:underline">complete How-It-Works guide</Link>, and the <Link to="/esl-worksheets" className="text-primary hover:underline">ESL worksheets landing page</Link>.</p>
       </>
     }

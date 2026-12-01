@@ -1,5 +1,6 @@
 import React from 'react';
-import { CheckCircle2, Clock, Headphones, MailCheck, Send, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, CheckCircle2, Clock, Headphones, MailCheck, Send, ShieldCheck } from 'lucide-react';
 import { PageSeo } from '@/components/seo/PageSeo';
 import PublicWorkflowNav from '@/components/public/PublicWorkflowNav';
 import GlobalFooter from '@/components/GlobalFooter';
@@ -7,6 +8,7 @@ import { QuickSendPlacementForm } from '@/components/landing/QuickSendPlacementF
 import { PlacementQuestionSlider } from '@/components/placement/PlacementQuestionSlider';
 import { PlacementReportExample } from '@/components/placement/PlacementReportExample';
 import { PlacementTestDetails } from '@/components/placement/PlacementTestDetails';
+import { PLACEMENT_TEST_JSON_LD, PLACEMENT_TEST_RELATED_LINKS, PLACEMENT_TEST_SEO } from '@/constants/placementTestSeo';
 
 const HERO_TRUST_SIGNALS = [
   { icon: ShieldCheck, label: 'No account or card required' },
@@ -36,9 +38,10 @@ const AFTER_SEND_STEPS = [
 const PlacementTestPage: React.FC = () => (
   <div className="min-h-screen bg-background">
     <PageSeo
-      title="Free AI English Placement Test for Private Tutors (CEFR A1-C2) | Edooqoo"
-      description="Send an adaptive adult English placement test to your 1:1 student with no account needed. Covers grammar, vocabulary, reading, listening, and speaking with a full CEFR report and lesson proposals."
-      path="/placement-test"
+      title={PLACEMENT_TEST_SEO.title}
+      description={PLACEMENT_TEST_SEO.description}
+      path={PLACEMENT_TEST_SEO.path}
+      jsonLd={PLACEMENT_TEST_JSON_LD}
     />
     <PublicWorkflowNav />
     <main>
@@ -108,6 +111,30 @@ const PlacementTestPage: React.FC = () => (
       </section>
       <PlacementReportExample />
       <PlacementTestDetails />
+      <section className="border-t border-border px-4 py-12" aria-labelledby="placement-related-heading">
+        <div className="mx-auto max-w-6xl">
+          <h2 id="placement-related-heading" className="text-xl font-bold text-foreground sm:text-2xl">
+            Keep reading about placement and level checks
+          </h2>
+          <ul className="mt-6 grid gap-4 md:grid-cols-2">
+            {PLACEMENT_TEST_RELATED_LINKS.map((item) => (
+              <li key={item.href}>
+                {item.spa ? (
+                  <Link to={item.href} className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/40">
+                    <span className="flex items-center gap-1 text-sm font-semibold text-foreground group-hover:text-primary">{item.label}<ArrowRight className="h-3.5 w-3.5" /></span>
+                    <span className="mt-1 text-sm leading-6 text-muted-foreground">{item.note}</span>
+                  </Link>
+                ) : (
+                  <a href={item.href} className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/40">
+                    <span className="flex items-center gap-1 text-sm font-semibold text-foreground group-hover:text-primary">{item.label}<ArrowRight className="h-3.5 w-3.5" /></span>
+                    <span className="mt-1 text-sm leading-6 text-muted-foreground">{item.note}</span>
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
     </main>
     <GlobalFooter />
   </div>

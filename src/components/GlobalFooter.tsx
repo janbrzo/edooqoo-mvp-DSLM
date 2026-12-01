@@ -57,7 +57,7 @@ const GlobalFooter = () => {
               <li><Link to="/features/flashcards" className="text-muted-foreground hover:text-primary transition-colors">Smart Flashcards</Link></li>
               <li><Link to="/features/calendar" className="text-muted-foreground hover:text-primary transition-colors">Lesson Calendar</Link></li>
               <li><Link to="/features/live-sessions" className="text-muted-foreground hover:text-primary transition-colors">Live Sessions</Link></li>
-              <li><Link to="/features/placement-test" className="text-muted-foreground hover:text-primary transition-colors">Placement Test</Link></li>
+              <li><Link to="/placement-test" className="text-muted-foreground hover:text-primary transition-colors">Placement Test</Link></li>
               <li><Link to="/features/student-hub" className="text-muted-foreground hover:text-primary transition-colors">Student Hub</Link></li>
             </ul>
           </div>

@@ -6,7 +6,7 @@ import { CEFR_TEST_QUESTIONS, scoreCefr, type CefrTestLevel } from '@/data/cefrL
 const FAQS = [
   { question: 'How long does the test take?', answer: 'About five minutes. There are 25 multiple-choice questions and your result is calculated instantly in your browser.' },
   { question: 'Is the test free?', answer: 'Yes. No sign-up, no email, no payment. Your answers never leave your device.' },
-  { question: 'How accurate is the CEFR result?', answer: 'It is a quick estimate based on grammar and vocabulary across A1–C2. For placement decisions, follow up with the Edooqoo Welcome Test, which includes speaking and listening sections.' },
+  { question: 'How accurate is the CEFR result?', answer: 'It is a quick estimate based on grammar and vocabulary across A1–C2. For placement decisions, follow up with the Edooqoo Placement Test, which includes speaking and listening sections.' },
   { question: 'Can I use the result with students?', answer: 'Yes. Share the page link with students before a trial lesson, then use the level to generate a personalized worksheet in Edooqoo.' },
 ];
 

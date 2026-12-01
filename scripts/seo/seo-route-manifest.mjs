@@ -24,6 +24,7 @@ export const CORE_SEO_ROUTES = [
   '/features/calendar',
   '/features/live-sessions',
   '/features/placement-test',
+  '/placement-test',
   '/features/student-hub',
   '/esl-worksheets',
   '/for-english-tutors',

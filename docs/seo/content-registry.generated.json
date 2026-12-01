@@ -25,10 +25,10 @@
     ]
   },
   "counts": {
-    "total": 1988,
-    "indexable": 239,
+    "total": 1989,
+    "indexable": 240,
     "byState": {
-      "keep": 89,
+      "keep": 90,
       "improve": 0,
       "merge": 187,
       "retire": 0,
@@ -7679,7 +7679,7 @@
       "source": "public/cefr-progress-tracker-english-students.html",
       "sourceName": "cefr-progress-tracker-english-students.html",
       "title": "CEFR Progress Tracker for English Students",
-      "description": "Reference for Edooqoo progress tracking: DSLM, learner profile, Welcome Test, skill metrics, homework, flashcards, worksheet signals, and CEFR-aware next steps.",
+      "description": "Reference for Edooqoo progress tracking: DSLM, learner profile, Placement Test, skill metrics, homework, flashcards, worksheet signals, and CEFR-aware next steps.",
       "datePublished": "",
       "dateModified": "",
       "author": "",
@@ -8679,12 +8679,12 @@
       "source": "public/english-placement-test-for-private-tutors.html",
       "sourceName": "english-placement-test-for-private-tutors.html",
       "title": "English Placement Test for Private Tutors",
-      "description": "Factual reference for the teacher-issued Edooqoo Welcome Test, its diagnostic evidence, teacher review boundary, and distinction from the public CEFR level test.",
+      "description": "Factual reference for the teacher-issued Edooqoo Placement Test, its diagnostic evidence, teacher review boundary, and distinction from the public CEFR level test.",
       "datePublished": "",
       "dateModified": "",
       "author": "",
       "reviewer": "",
-      "wordCount": 1023,
+      "wordCount": 1042,
       "hasEncodingIssue": false
     },
     {
@@ -11734,7 +11734,7 @@
       "dateModified": "",
       "author": "",
       "reviewer": "",
-      "wordCount": 1271,
+      "wordCount": 1274,
       "hasEncodingIssue": false
     },
     {
@@ -11804,7 +11804,7 @@
       "dateModified": "",
       "author": "",
       "reviewer": "",
-      "wordCount": 633,
+      "wordCount": 637,
       "hasEncodingIssue": false
     },
     {
@@ -11824,7 +11824,7 @@
       "dateModified": "",
       "author": "",
       "reviewer": "",
-      "wordCount": 1977,
+      "wordCount": 1981,
       "hasEncodingIssue": false
     },
     {
@@ -12436,6 +12436,16 @@
       "reviewer": "",
       "wordCount": 1144,
       "hasEncodingIssue": false
+    },
+    {
+      "route": "/placement-test",
+      "canonical": "https://edooqoo.com/placement-test",
+      "type": "spa-route",
+      "state": "keep",
+      "indexable": true,
+      "cluster": "Student Evidence and Progress",
+      "redirectTo": null,
+      "reason": "Strategic product, workflow, evidence, or public resource URL."
     },
     {
       "route": "/prepositions-worksheets-english.html",

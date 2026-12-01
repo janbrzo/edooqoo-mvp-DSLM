@@ -939,7 +939,7 @@ export const LANDING_PAGES: LandingPageMeta[] = [
   },
   {
     "title": "CEFR Progress Tracker for English Students",
-    "description": "Reference for Edooqoo progress tracking: DSLM, learner profile, Welcome Test, skill metrics, homework, flashcards, worksheet signals, and CEFR-aware next steps.",
+    "description": "Reference for Edooqoo progress tracking: DSLM, learner profile, Placement Test, skill metrics, homework, flashcards, worksheet signals, and CEFR-aware next steps.",
     "url": "/cefr-progress-tracker-english-students.html",
     "state": "keep"
   },
@@ -993,7 +993,7 @@ export const LANDING_PAGES: LandingPageMeta[] = [
   },
   {
     "title": "English Placement Test for Private Tutors",
-    "description": "Factual reference for the teacher-issued Edooqoo Welcome Test, its diagnostic evidence, teacher review boundary, and distinction from the public CEFR level test.",
+    "description": "Factual reference for the teacher-issued Edooqoo Placement Test, its diagnostic evidence, teacher review boundary, and distinction from the public CEFR level test.",
     "url": "/english-placement-test-for-private-tutors.html",
     "state": "keep"
   },
