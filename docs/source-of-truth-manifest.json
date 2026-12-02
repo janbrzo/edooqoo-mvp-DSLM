@@ -52821,7 +52821,7 @@
           },
           {
             "name": "detail",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -52911,7 +52911,7 @@
           },
           {
             "name": "console_errors",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -54108,7 +54108,7 @@
           },
           {
             "name": "payload",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -54389,7 +54389,7 @@
           },
           {
             "name": "payload",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -54474,7 +54474,7 @@
           },
           {
             "name": "value",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -54588,7 +54588,7 @@
           },
           {
             "name": "context",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -55481,7 +55481,7 @@
           },
           {
             "name": "selected_exercises",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -55592,7 +55592,7 @@
         "fields": [
           {
             "name": "answers",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -55607,7 +55607,7 @@
           },
           {
             "name": "comments",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -55967,7 +55967,7 @@
           },
           {
             "name": "answers",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -56142,7 +56142,7 @@
         "fields": [
           {
             "name": "corrections",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -56287,7 +56287,7 @@
           },
           {
             "name": "lifecycle",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -56297,17 +56297,17 @@
           },
           {
             "name": "probes",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
             "name": "summary",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
             "name": "unregistered",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           }
         ],
@@ -56539,7 +56539,7 @@
           },
           {
             "name": "reasoning",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -56587,7 +56587,7 @@
         "fields": [
           {
             "name": "answers",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -56696,7 +56696,7 @@
           },
           {
             "name": "evidence",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -57087,7 +57087,7 @@
           },
           {
             "name": "result",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -57597,7 +57597,7 @@
           },
           {
             "name": "event_payload",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -57857,7 +57857,7 @@
         "fields": [
           {
             "name": "applied_student_updates",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -57882,7 +57882,7 @@
           },
           {
             "name": "extracted_json",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -57897,7 +57897,7 @@
           },
           {
             "name": "pre_update_snapshot",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -58227,7 +58227,7 @@
           },
           {
             "name": "snapshot",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -58578,7 +58578,7 @@
           },
           {
             "name": "metadata",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -58867,7 +58867,7 @@
           },
           {
             "name": "correct_answer",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -59682,7 +59682,7 @@
           },
           {
             "name": "payload",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -59737,7 +59737,7 @@
           },
           {
             "name": "row_data",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -60018,7 +60018,7 @@
           },
           {
             "name": "drawing_data",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -60074,7 +60074,7 @@
           },
           {
             "name": "answers",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -60235,7 +60235,7 @@
           },
           {
             "name": "form_data",
-            "type": "Json",
+            "type": "NonNullable<Json>",
             "optional": false
           },
           {
@@ -60836,7 +60836,7 @@
             "optional": true
           }
         ],
-        "returns": "{ answers: Json attempts: number context: Json | null created_at: string english_level: string | null error_message: string | null exercise_index: number exercise_type: string id: string locked_at: string | null processed_at: string | null status: string student_email: string worksheet_id: string }[]"
+        "returns": "{ answers: NonNullable<Json> attempts: number context: Json | null created_at: string english_level: string | null error_message: string | null exercise_index: number exercise_type: string id: string locked_at: string | null processed_at: string | null status: string student_email: string worksheet_id: string }[]"
       },
       {
         "name": "claim_unclaimed_placement_student",
@@ -61633,7 +61633,7 @@
             "optional": false
           }
         ],
-        "returns": "{ ai_feedback: string | null answered_at: string | null correct_answer: Json created_at: string | null difficulty_level: number | null element_type: string | null explanation: string | null id: string is_correct: boolean | null question_data: Json | null question_index: number question_text: string question_type: string skill_tags: string[] | null student_answer: Json | null test_id: string time_spent_seconds: number | null }[]"
+        "returns": "{ ai_feedback: string | null answered_at: string | null correct_answer: NonNullable<Json> created_at: string | null difficulty_level: number | null element_type: string | null explanation: string | null id: string is_correct: boolean | null question_data: Json | null question_index: number question_text: string question_type: string skill_tags: string[] | null student_answer: Json | null test_id: string time_spent_seconds: number | null }[]"
       },
       {
         "name": "get_test_status_by_share_token",

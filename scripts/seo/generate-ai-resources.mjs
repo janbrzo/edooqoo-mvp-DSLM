@@ -906,7 +906,7 @@ const productionFeatures = [
   },
   {
     name: 'WELCOME_TEST_AND_PLACEMENT_DIAGNOSTICS',
-    behavior: 'Teachers send an adaptive Placement Test of 65 to 72 questions, with or without an account, and students complete multi-section diagnostics with resume behavior, audio/speaking support, a teacher report, and post-test profile updates. Inside the teacher account the same diagnostic is labelled Welcome Test.',
+    behavior: 'Teachers send an adaptive Placement Test of 63 to 72 questions, with or without an account, and students complete multi-section diagnostics with resume behavior, audio/speaking support, a teacher report, and post-test profile updates. Inside the teacher account the same diagnostic is labelled Welcome Test.',
     intents: ['English placement test for tutors', 'free placement test for adult English students', 'placement test for English students', 'CEFR level test English', 'English skill diagnostics', 'welcome test ESL', 'student learning profile'],
     ref: 'llm-context.md#welcome-test-and-placement-diagnostics',
     canonical: `${BASE_URL}/placement-test`,
@@ -1148,7 +1148,7 @@ const keyFacts = [
   ['DSLM (Dynamic Student Learning Model) is a student-specific signal graph and decision-support layer built from nano-skill evidence, goals, homework results, flashcard retention, and lesson-time answers.', `${BASE_URL}/features/dslm`],
   ['Worksheet generation is the output layer of the workflow: worksheets are generated from stored student context and remain editable and reviewable by the teacher before use.', `${BASE_URL}/ai-worksheet-generator-for-english-teachers.html`],
   ['The Placement Test is a teacher-issued diagnostic for an individual student and is distinct from the public browser-only CEFR level test utility.', `${BASE_URL}/english-placement-test-for-private-tutors.html`],
-  ['The Edooqoo Placement Test is adaptive, has 65 to 72 questions across grammar, vocabulary, reading, listening, writing and speaking, and gives a suggested CEFR starting point (A1-C2) for teacher review, not an official certificate. A tutor can send it without an account; inside the teacher account the same diagnostic is labelled Welcome Test.', `${BASE_URL}/placement-test`],
+  ['The Edooqoo Placement Test is adaptive, has 63 to 72 questions across grammar, vocabulary, reading, listening, writing and speaking, and gives a suggested CEFR starting point (A1-C2) for teacher review, not an official certificate. A tutor can send it without an account; inside the teacher account the same diagnostic is labelled Welcome Test.', `${BASE_URL}/placement-test`],
   ['AI-assisted homework review produces evaluation signals that the teacher reviews; Edooqoo does not claim autonomous teaching decisions or unreviewed grading.', `${BASE_URL}/ai-grading-tool-for-english-homework.html`],
   ['Edooqoo does not expose a public worksheet-generation API.', `${BASE_URL}/llms.txt`],
 ];

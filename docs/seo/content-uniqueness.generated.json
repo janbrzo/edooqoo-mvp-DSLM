@@ -47,7 +47,7 @@
       "words": 2344,
       "inSitemap": true,
       "maxContainment": 0.007,
-      "uniqueShare": 0.976,
+      "uniqueShare": 0.974,
       "nearest": "/ai-worksheet-generator-for-english-teachers.html"
     },
     {
@@ -1493,10 +1493,10 @@
     {
       "route": "/features/placement-test",
       "section": "/features",
-      "words": 469,
+      "words": 472,
       "inSitemap": true,
       "maxContainment": 0.08,
-      "uniqueShare": 0.842,
+      "uniqueShare": 0.834,
       "nearest": "/features/live-sessions"
     },
     {
@@ -1592,9 +1592,9 @@
     {
       "route": "/how-it-works",
       "section": "/ (root pages)",
-      "words": 1054,
+      "words": 1055,
       "inSitemap": true,
-      "maxContainment": 0.264,
+      "maxContainment": 0.263,
       "uniqueShare": 0.733,
       "nearest": "/one-minute-prep"
     },

@@ -12,7 +12,7 @@ import { PLACEMENT_TEST_JSON_LD, PLACEMENT_TEST_RELATED_LINKS, PLACEMENT_TEST_SE
 
 const HERO_TRUST_SIGNALS = [
   { icon: ShieldCheck, label: 'No account or card required' },
-  { icon: Clock, label: 'Adaptive 65-72 questions (20-30 min)' },
+  { icon: Clock, label: 'Adaptive 63-72 questions (20-30 min)' },
   { icon: Headphones, label: 'Includes audio listening & speaking' },
   { icon: MailCheck, label: 'Full CEFR report sent to your email' },
 ];

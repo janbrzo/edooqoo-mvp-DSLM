@@ -28,7 +28,7 @@ export const PLACEMENT_TEST_JSON_LD: Record<string, unknown>[] = [
     alternateName: ['Edooqoo Adaptive English Placement Test', 'Edooqoo Welcome Test'],
     url: PAGE_URL,
     description:
-      'Adaptive English placement test of 65 to 72 questions that a private tutor sends to an adult 1:1 student. It covers grammar, vocabulary, reading, listening, writing and speaking and gives a suggested CEFR starting point (A1-C2) for teacher review. It is not an official certificate.',
+      'Adaptive English placement test of 63 to 72 questions that a private tutor sends to an adult 1:1 student. It covers grammar, vocabulary, reading, listening, writing and speaking and gives a suggested CEFR starting point (A1-C2) for teacher review. It is not an official certificate.',
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Web',
     inLanguage: 'en',

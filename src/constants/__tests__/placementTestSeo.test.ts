@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { PLACEMENT_TEST_JSON_LD, PLACEMENT_TEST_RELATED_LINKS, PLACEMENT_TEST_SEO } from '../placementTestSeo';
+import { sectionsFor } from '@/lib/welcomeTest/flow';
+import { WELCOME_TEST_BANK_SIZES } from '../../../supabase/functions/_shared/welcomeTestBank';
 
 const read = (file: string) => readFileSync(resolve(process.cwd(), file), 'utf8');
 
@@ -34,5 +36,16 @@ describe('/placement-test SEO contract', () => {
       '/cefr-assessment',
       '/tools/cefr-level-test',
     ]);
+  });
+
+  it('states the question range the adaptive test really shows (63 before adaptive blocks, 72 in the full bank)', () => {
+    const shownAtStart = sectionsFor(2, 'A', {}).reduce((sum, section) => sum + section.questions.length, 0);
+    expect(shownAtStart).toBe(63);
+    expect(WELCOME_TEST_BANK_SIZES[2]).toBe(72);
+    expect(JSON.stringify(PLACEMENT_TEST_JSON_LD)).toContain('63 to 72 questions');
+    expect(read('src/pages/PlacementTestPage.tsx')).toContain('Adaptive 63-72 questions');
+    for (const file of ['src/pages/features/FeaturePlacementTest.tsx', 'src/pages/HowItWorks.tsx', 'scripts/seo/generate-ai-resources.mjs']) {
+      expect(read(file)).not.toMatch(/65 to 72|65-72|about 65 questions/);
+    }
   });
 });

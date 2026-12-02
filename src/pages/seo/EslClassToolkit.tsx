@@ -27,7 +27,7 @@ const EslClassToolkit = () => (
     ]}
     solutionHeading="Five components every ESL class needs"
     solutions={[
-      { title: 'Placement test', body: 'Adaptive 65 to 72 question diagnostic producing CEFR estimation, skill radar, and personalized Learning Path.' },
+      { title: 'Placement test', body: 'Adaptive 63 to 72 question diagnostic producing CEFR estimation, skill radar, and personalized Learning Path.' },
       { title: 'Worksheets', body: '28 exercise types generated from teacher inputs and learner profile context.' },
       { title: 'Homework review', body: 'Assign exercises with deadlines. Objective answers can be checked automatically and open answers can use AI-assisted evaluation.' },
     ]}

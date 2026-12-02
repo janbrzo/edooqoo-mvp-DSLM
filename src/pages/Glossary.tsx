@@ -36,7 +36,7 @@ const glossaryTerms = [
   { term: "Describe Picture", definition: "Writing about an image, describing what you see and inferring meaning. An AI-assisted picture exercise in Edooqoo with teacher review." },
   { term: "Formative Assessment", definition: "Ongoing evaluation during learning to provide feedback and adjust instruction. Edooqoo's homework and live session features support formative assessment." },
   { term: "Summative Assessment", definition: "Evaluation at the end of a learning period to measure achievement. Edooqoo's progress tracking and Placement Test provide summative data." },
-  { term: "Placement Test", definition: "An assessment to determine a student's current language level. Edooqoo's adaptive version has 65 to 72 questions across grammar, vocabulary, reading, listening and speaking." },
+  { term: "Placement Test", definition: "An assessment to determine a student's current language level. Edooqoo's adaptive version has 63 to 72 questions across grammar, vocabulary, reading, listening and speaking." },
   { term: "Learning Roadmap", definition: "A structured sequence of next learning steps based on student goals, skill evidence, pacing context, and teacher review." },
   { term: "Exponential Decay", definition: "A mathematical model where recent data is weighted more heavily than older data. Edooqoo's DSLM uses exponential decay to ensure mastery scores reflect current ability." },
   { term: "Productive Skills", definition: "Speaking and writing: skills where students produce language. Edooqoo exercises like paraphrasing, discussion questions, and describe picture develop productive skills." },
