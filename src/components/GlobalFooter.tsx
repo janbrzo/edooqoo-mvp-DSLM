@@ -18,9 +18,14 @@ const FooterLink: React.FC<{ href: string; children: React.ReactNode }> = ({ hre
   );
 };
 
+export const isEmbeddedPlacementPreview = (pathname: string, search: string): boolean =>
+  pathname === '/welcome-test/demo' && new URLSearchParams(search).get('embed') === '1';
+
 const GlobalFooter = () => {
   const location = useLocation();
   const fromState = { from: location.pathname + location.search };
+  // The framed placement preview is a module inside another page, which already has its own footer.
+  if (isEmbeddedPlacementPreview(location.pathname, location.search)) return null;
   return (
     <footer className="relative z-0 border-t bg-background/95 backdrop-blur-sm">
       <div className="container mx-auto px-4 py-10">

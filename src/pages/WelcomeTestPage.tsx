@@ -660,10 +660,15 @@ export default function WelcomeTestPage() {
   const isSkillQuestion = !!currentQuestion.correct_answer;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-secondary/20 px-2 sm:px-3 py-1">
+    <div
+      className={isEmbeddedDemo
+        ? "flex h-screen flex-col overflow-hidden bg-card px-3 py-2"
+        : "min-h-screen bg-gradient-to-br from-background to-secondary/20 px-2 sm:px-3 py-1"}
+      data-testid={isEmbeddedDemo ? "placement-embed-module" : undefined}
+    >
       {isPublicPreview && <Helmet><title>Interactive Placement Test | Edooqoo</title><meta name="robots" content="noindex,follow" /></Helmet>}
-      <div className="max-w-2xl mx-auto">
-        {isPublicPreview && (
+      <div className={isEmbeddedDemo ? "mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col" : "max-w-2xl mx-auto"}>
+        {isPublicPreview && !isEmbeddedDemo && (
           <div className="sticky top-0 z-50 -mx-3 sm:-mx-4 mb-3 px-3 sm:px-4 py-2 bg-card text-card-foreground border border-border shadow-sm flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-center rounded-b-2xl">
             <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
             <span>Interactive preview: answers and recordings stay on this device for 7 days.</span>
@@ -814,6 +819,8 @@ export default function WelcomeTestPage() {
           })}
         </div>
 
+        {/* Embedded module: only the question area scrolls, navigation stays pinned */}
+        <div className={isEmbeddedDemo ? "min-h-0 flex-1 overflow-y-auto overflow-x-hidden" : "contents"}>
         {/* Section header - single line (v6.9.49 inline subtitle) */}
         <div className="mb-1 flex items-baseline gap-2 flex-wrap">
           <div className="flex items-center gap-1.5">
@@ -937,8 +944,10 @@ export default function WelcomeTestPage() {
           </div>
         )}
 
+        </div>
+
         {/* Navigation - sticky bottom (v6.9.49) */}
-        <div className="sticky bottom-0 z-10 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/70 -mx-2 px-2 py-1 flex items-center justify-between gap-2">
+        <div className={`sticky bottom-0 z-10 py-1 flex items-center justify-between gap-2 ${isEmbeddedDemo ? "shrink-0 border-t border-border bg-card pt-2" : "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/70 -mx-2 px-2"}`}>
           <Button
             variant="outline"
             size="sm"
@@ -1016,7 +1025,7 @@ export default function WelcomeTestPage() {
         </div>
 
         {/* Question progress - desktop dots only (mobile redundant with header X% badge) */}
-        <div className="mt-2 hidden sm:block">
+        <div className={isEmbeddedDemo ? "hidden" : "mt-2 hidden sm:block"}>
           <div className="flex flex-wrap gap-1.5 justify-center">
             {currentSection.questions.map((q, idx) => (
               <button

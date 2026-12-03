@@ -29,7 +29,7 @@ export const PlacementLiveTestEmbed: React.FC = () => (
       title="Interactive placement test, student view"
       loading="lazy"
       allow="microphone; autoplay"
-      className="h-[640px] w-full border-0 bg-background lg:h-[700px]"
+      className="h-[700px] w-full border-0 bg-card lg:h-[590px]"
     />
   </section>
 );
