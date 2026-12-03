@@ -102,9 +102,9 @@ async function fixture(run: (call: (body: unknown, token?: string, method?: stri
     } else if (path === "/emails") { value = { id: "mail-id" }; if (options.failEmail) status = 500; }
     else if (path === "/auth/v1/user") {
       if (options.unauthorized) { status = 401; value = { message: "Invalid token" }; }
-      else value = { id: options.differentTeacher ? "other-owner-id" : "owner-id", email: "teacher@example.test", is_anonymous: options.anonymous ?? false };
+      else value = { id: options.differentTeacher ? "other-owner-id" : "owner-id", email: "teacher@example.test", email_confirmed_at: req.headers.get("authorization") === "Bearer unconfirmed-user" ? null : now.toISOString(), is_anonymous: options.anonymous ?? false };
     } else if (path === "/rest/v1/profiles") {
-      value = options.registeredTeacher ? { id: "owner-id" } : null;
+      value = options.registeredTeacher && (!url.searchParams.has("id") || url.searchParams.get("id") === "eq.owner-id") ? { id: "owner-id" } : null;
     } else if (path === "/rest/v1/students" && req.method === "GET") {
       value = options.pendingStudent
         ? { id: "student-id", placement_pending_at: now.toISOString(), english_level: null }
@@ -152,7 +152,7 @@ async function fixture(run: (call: (body: unknown, token?: string, method?: stri
     return new Response(JSON.stringify(value), { status, headers: { "Content-Type": "application/json" } });
   });
   const call = (body: unknown, token = "synthetic-user", method = "POST") => handleRequest(new Request("https://fixture.example.test/functions/v1/public-placement-report", {
-    method, headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    method, headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), "Content-Type": "application/json" },
     ...(method === "POST" ? { body: typeof body === "string" ? body : JSON.stringify(body) } : {}),
   }));
   try { await run(call, calls); }
@@ -196,6 +196,35 @@ Deno.test("HTTP registered teacher invite reuses an existing learner without hid
     const invite = calls.find(c => c.path.endsWith("/public_placement_invites") && c.method === "POST")?.body;
     assertEquals(invite?.student_id, "student-id");
   }, { registeredTeacher: true, existingStudent: true });
+});
+for (const authCase of [
+  { label: "no token", token: "", options: {} },
+  { label: "invalid token", token: "invalid", options: { unauthorized: true } },
+  { label: "anonymous session", token: "synthetic-user", options: { anonymous: true } },
+  { label: "unconfirmed email", token: "unconfirmed-user", options: {} },
+  { label: "another account", token: "synthetic-user", options: { differentTeacher: true } },
+]) {
+  Deno.test(`HTTP invite with ${authCase.label} cannot add a learner to a typed teacher email`, async () => {
+    await fixture(async (call, calls) => {
+      const res = await call({ action: "invite", teacherEmail: "teacher@example.test", studentName: "Marta", studentEmail: "student@example.test" }, authCase.token);
+      assertEquals(res.status, 200);
+      const data = await res.json();
+      assertEquals(data.studentSent, true);
+      assertEquals(calls.some(c => c.path.endsWith("/students")), false);
+      const invite = calls.find(c => c.path.endsWith("/public_placement_invites") && c.method === "POST")?.body;
+      assertEquals(invite?.teacher_id, null);
+      assertEquals(invite?.student_id, null);
+    }, { registeredTeacher: true, ...authCase.options });
+  });
+}
+Deno.test("HTTP invite cannot select an account using a different email than the authenticated user", async () => {
+  await fixture(async (call, calls) => {
+    const res = await call({ action: "invite", teacherEmail: "other@example.test", studentName: "Marta" });
+    assertEquals(res.status, 200); await res.text();
+    assertEquals(calls.some(c => c.path.endsWith("/profiles") || c.path.endsWith("/students")), false);
+    const invite = calls.find(c => c.path.endsWith("/public_placement_invites") && c.method === "POST")?.body;
+    assertEquals(invite?.teacher_id, null);
+  }, { registeredTeacher: true });
 });
 Deno.test("HTTP invited completion routes both emails using server addresses and distinct tokens", async () => {
   await fixture(async (call, calls) => {

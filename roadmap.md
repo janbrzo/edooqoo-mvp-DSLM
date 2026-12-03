@@ -2,6 +2,16 @@
 
 Lean task list. Details live in `docs/` and `.lovable/plan/`.
 
+## Selected security findings (49, December 2026)
+
+- [x] Public placement invite ownership: a confirmed, non-anonymous user must match both profile ID and email before an invitation can attach a learner to an account. Public delivery remains available and unassigned. Deployed, 67 Deno cases passed; real signed-out invite delivery accepted, persisted teacher/student IDs remained null and no learner was created. Authenticated hosted verification still requires an external teacher session.
+- [ ] Restore five mistakenly ignored selected warnings in the Security tab: test email recipients, both worksheet email recipient warnings, calendar teacher notes and public flashcard translation. The agent cannot reverse an ignore. No other findings were managed.
+- [ ] Nine protected worksheet-engine findings: require the literal authorization "update the Worksheet Generation Engine" before changing prompts, logging or anonymous/credit gating.
+- [ ] Twenty-five Student Hub/calendar/profile findings: require approval of mandatory learner identity verification, including initial password setup and calendar access; blocking existing email-only access changes user-facing behavior.
+- [ ] Three public placement delivery/forward findings: require approval of verified recipients while retaining the no-account send workflow.
+- [ ] Three Stripe return fulfillment findings: require approval of webhook-only fulfillment and the pending-payment recovery behavior before removing the current return-page fallback.
+- [ ] Anonymous worksheet claims and two learner-score findings: require approval of ownership proof for legacy unowned worksheets and server-authoritative score behavior, including self-rated flashcard reviews.
+
 ## SEO/GEO podlanding hubs
 
 - [x] Step 1: safe canonical consolidation and feature-to-reference links.

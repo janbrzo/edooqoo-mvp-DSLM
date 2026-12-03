@@ -6,7 +6,7 @@
  *            Teacher and student links use separate tokens; the role comes from the token.
  *  - get:    returns a report by token (never returns email addresses).
  *  - claim:  signed-in teacher creates/reuses a student + learning profile, once.
- *  - invite: Quick Send creates a 7-day link; registered teachers get automatic claim.
+ *  - invite: Quick Send creates a 7-day link; authenticated teachers get automatic claim.
  *  - invite_get: returns the invited student's name only (teacher email stays server-side).
  */
 import { isLocalRecordingMarker, resolveStudentEmail } from "./claimSeed.ts";
@@ -225,9 +225,22 @@ export async function handleRequest(req: Request): Promise<Response> {
       const token = newToken();
       const studentEmail = body.studentEmail ? body.studentEmail.toLowerCase() : null;
       const teacherName = body.teacherName ? body.teacherName : null;
-      const { data: teacherProfile, error: teacherProfileError } = await admin.from("profiles")
-        .select("id").eq("email", teacherEmail).is("deleted_at", null).limit(1).maybeSingle();
-      if (teacherProfileError) throw teacherProfileError;
+      // A typed email is a delivery address, never authority over an account.
+      // Public invites stay unassigned until the teacher signs in to claim them.
+      let teacherProfile: { id: string } | null = null;
+      const jwt = req.headers.get("Authorization")?.match(/^Bearer\s+(.+)$/i)?.[1];
+      if (jwt) {
+        const { data: authData, error: authError } = await admin.auth.getUser(jwt);
+        const user = authData?.user;
+        if (!authError && user && !user.is_anonymous && user.email_confirmed_at
+          && user.email?.trim().toLowerCase() === teacherEmail) {
+          const { data, error: profileError } = await admin.from("profiles")
+            .select("id").eq("id", user.id).eq("email", teacherEmail)
+            .is("deleted_at", null).maybeSingle();
+          if (profileError) throw profileError;
+          teacherProfile = data;
+        }
+      }
       let linkedStudentId: string | null = null;
       let createdPendingStudent = false;
       if (teacherProfile && studentEmail) {
