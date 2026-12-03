@@ -5,7 +5,7 @@ import { PageSeo } from '@/components/seo/PageSeo';
 import PublicWorkflowNav from '@/components/public/PublicWorkflowNav';
 import GlobalFooter from '@/components/GlobalFooter';
 import { QuickSendPlacementForm } from '@/components/landing/QuickSendPlacementForm';
-import { PlacementQuestionSlider } from '@/components/placement/PlacementQuestionSlider';
+import { PlacementLiveTestEmbed } from '@/components/placement/PlacementLiveTestEmbed';
 import { PlacementReportExample } from '@/components/placement/PlacementReportExample';
 import { PlacementTestDetails } from '@/components/placement/PlacementTestDetails';
 import { PLACEMENT_TEST_JSON_LD, PLACEMENT_TEST_RELATED_LINKS, PLACEMENT_TEST_SEO } from '@/constants/placementTestSeo';
@@ -65,7 +65,7 @@ const PlacementTestPage: React.FC = () => (
                 <h2 className="text-base font-semibold text-foreground">Send placement test to your student</h2>
                 <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">Free · 7-day link</span>
               </div>
-              <QuickSendPlacementForm />
+              <QuickSendPlacementForm showTryFullTest />
             </div>
 
             <ul className="grid gap-2.5 sm:grid-cols-2" aria-label="Placement test highlights">
@@ -79,7 +79,7 @@ const PlacementTestPage: React.FC = () => (
           </div>
 
           <div className="lg:col-span-6">
-            <PlacementQuestionSlider />
+            <PlacementLiveTestEmbed />
           </div>
         </div>
       </section>

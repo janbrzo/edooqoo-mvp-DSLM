@@ -31,6 +31,8 @@ const CookieBanner = () => {
   // Pill is visible immediately on mount unless the user already chose.
   const [shouldRender, setShouldRender] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
+    // The framed demo test on /placement-test leaves consent to the page around it.
+    if (window.location.pathname === '/welcome-test/demo' && new URLSearchParams(window.location.search).get('embed') === '1') return false;
     return !localStorage.getItem('cookie-consent');
   });
   const [expanded, setExpanded] = useState(false);

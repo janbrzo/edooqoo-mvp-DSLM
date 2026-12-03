@@ -9558,7 +9558,7 @@
         {
           "value": "shouldRender",
           "setter": "setShouldRender",
-          "initial": "() => { if (typeof window === 'undefined') return false; return !localStorage.getItem('cookie-consent'); }"
+          "initial": "() => { if (typeof window === 'undefined') return false; // The framed demo test on /placement-test leaves consent to the page around it. if (window.location.pathname === '/welcome-test/demo' && new URLSearchParams(window.location.search).get('embed') === '1') return false; return !localStorage.getItem('cookie-consent'); }"
         },
         {
           "value": "expanded",
@@ -26111,6 +26111,7 @@
         "Student's email (optional)",
         "Student's first name",
         "The link is valid for 7 days. No account needed.",
+        "Try full test as student",
         "WhatsApp",
         "Your email (results arrive here)",
         "Your name (shown to the student)",
@@ -26813,45 +26814,16 @@
       }
     },
     {
-      "path": "src/components/placement/PlacementQuestionSlider.tsx",
+      "path": "src/components/placement/PlacementLiveTestEmbed.tsx",
       "domain": "placement",
-      "purpose": "Implements Placement Question Slider behavior in the placement domain.",
+      "purpose": "Implements PLACEMENT LIVE TEST EMBED SRC behavior in the placement domain.",
       "exports": [
-        "PlacementQuestionSlider"
+        "PLACEMENT_LIVE_TEST_EMBED_SRC",
+        "PlacementLiveTestEmbed"
       ],
       "props": [],
-      "state": [
-        {
-          "value": "index",
-          "setter": "setIndex",
-          "initial": "0"
-        },
-        {
-          "value": "selectedBySlide",
-          "setter": "setSelectedBySlide",
-          "initial": "{}"
-        },
-        {
-          "value": "showTranscript",
-          "setter": "setShowTranscript",
-          "initial": "false"
-        },
-        {
-          "value": "isPlaying",
-          "setter": "setIsPlaying",
-          "initial": "false"
-        },
-        {
-          "value": "audioProgress",
-          "setter": "setAudioProgress",
-          "initial": "0"
-        }
-      ],
-      "hooks": [
-        "useEffect",
-        "useRef",
-        "useState"
-      ],
+      "state": [],
+      "hooks": [],
       "actions": [],
       "navigateTargets": [],
       "dataDependencies": {
@@ -26862,20 +26834,11 @@
       },
       "storage": [],
       "userFacingText": [
-        "B2 audio clip",
-        "In-browser voice recorder (up to",
-        "Interactive placement test question preview",
-        "Live question preview",
-        "Next",
-        "Next question",
-        "No app download needed. Students record on phone or laptop, and your report includes transcript and AI speaking feedback.",
-        "Prev",
-        "Previous question",
-        "Question preview categories",
-        "Real items from the adult 1:1 test bank (browser-only preview)",
-        "Try full test as student",
-        "What you learn:",
-        "Workplace conversation"
+        "Interactive placement test, student view",
+        "Live placement test preview",
+        "Live test preview",
+        "Open full screen",
+        "The real student test. Click through it right here."
       ],
       "userFacingBehavior": {
         "actionHandlers": [],
@@ -26971,9 +26934,9 @@
       }
     },
     {
-      "path": "src/components/placement/__tests__/placementQuestionSlider.test.tsx",
+      "path": "src/components/placement/__tests__/placementLiveTestEmbed.test.tsx",
       "domain": "placement",
-      "purpose": "Implements placement Question Slider behavior in the placement domain.",
+      "purpose": "Implements placement Live Test Embed behavior in the placement domain.",
       "exports": [],
       "props": [],
       "state": [],

@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { CheckCircle2, Clipboard, Loader2, MessageCircle, Send } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Clipboard, Loader2, MessageCircle, Send } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { sendPlacementInvite } from '@/lib/welcomeTest/placementReportApi';
+import { PUBLIC_PLACEMENT_TEST_PATH } from '@/lib/welcomeTest/publicPlacementTest';
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -13,7 +14,7 @@ async function copy(value: string) {
 }
 
 /** Lets a teacher without an account send the placement test; results come back by email. */
-export function QuickSendPlacementForm({ onBack }: { onBack?: () => void }) {
+export function QuickSendPlacementForm({ onBack, showTryFullTest = false }: { onBack?: () => void; showTryFullTest?: boolean }) {
   const [studentName, setStudentName] = useState('');
   const [studentEmail, setStudentEmail] = useState('');
   const [teacherEmail, setTeacherEmail] = useState('');
@@ -95,6 +96,11 @@ export function QuickSendPlacementForm({ onBack }: { onBack?: () => void }) {
           {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}Send test and copy link
         </Button>
         {onBack && <Button size="lg" variant="ghost" className="h-auto min-h-11 rounded-full" onClick={onBack}>Back</Button>}
+        {showTryFullTest && (
+          <Button asChild size="lg" variant="outline" className="h-auto min-h-11 rounded-full">
+            <a href={PUBLIC_PLACEMENT_TEST_PATH} target="_blank" rel="noreferrer">Try full test as student<ArrowUpRight className="h-4 w-4" /></a>
+          </Button>
+        )}
       </div>
       <p className="text-xs leading-5 text-muted-foreground">No account needed. We use your email only to send you the results.</p>
     </div>

@@ -93,6 +93,8 @@ export default function WelcomeTestPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const isPreviewParam = searchParams.get("preview") === "1";
+  // Framed on /placement-test: the public demo opens straight on the questions.
+  const isEmbeddedDemo = token === PUBLIC_PLACEMENT_TEST_TOKEN && searchParams.get("embed") === "1";
   const publicInviteToken = useMemo(() => (token === PUBLIC_PLACEMENT_TEST_TOKEN ? resolvePlacementInviteToken(window.location.search) : null), [token]);
   const {
     loading,
@@ -330,7 +332,7 @@ export default function WelcomeTestPage() {
     if (!isPublicPreview && !verifiedEmail && !isTeacherMode) return "email";
     if (completed) return "completed";
     if (paused) return "paused";
-    if (showInstructions) return "instructions";
+    if (showInstructions && !isEmbeddedDemo) return "instructions";
     if (sectionCelebration) return "section_celebration";
     return "test";
   };

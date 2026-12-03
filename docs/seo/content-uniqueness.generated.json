@@ -1736,10 +1736,10 @@
     {
       "route": "/placement-test",
       "section": "/ (root pages)",
-      "words": 824,
+      "words": 764,
       "inSitemap": true,
-      "maxContainment": 0.037,
-      "uniqueShare": 0.963,
+      "maxContainment": 0.04,
+      "uniqueShare": 0.96,
       "nearest": "/features/placement-test"
     },
     {
