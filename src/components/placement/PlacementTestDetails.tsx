@@ -1,11 +1,28 @@
 import { ArrowUp, ExternalLink, Send, UserPlus } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
-import { PLACEMENT_TEST_COMPARISON, PLACEMENT_TEST_FAQS } from '@/constants/placementTestPageContent';
+import { PLACEMENT_TEST_COMPARISON, PLACEMENT_TEST_FAQS, PLACEMENT_TEST_SECTION_OVERVIEW } from '@/constants/placementTestPageContent';
 
 export function PlacementTestDetails() {
   return (
     <>
+      <section className="border-t border-border px-4 py-12 sm:py-16" aria-labelledby="placement-coverage-heading">
+        <div className="mx-auto max-w-6xl">
+          <h2 id="placement-coverage-heading" className="max-w-3xl text-2xl font-bold text-foreground sm:text-3xl">What is in the English placement test?</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">The adaptive 63-72-question diagnostic has eight sections for adult 1:1 learners. Grammar, vocabulary, reading, listening, writing and speaking provide language evidence; goals and preferences provide teaching context, not proficiency scores.</p>
+          <dl className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+            {PLACEMENT_TEST_SECTION_OVERVIEW.map(section => (
+              <div key={section.id}>
+                <dt className="text-sm font-semibold text-foreground">{section.title}</dt>
+                <dd className="mt-2 text-sm leading-6 text-muted-foreground">{section.description}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-8 max-w-3xl text-sm leading-6 text-muted-foreground">For example, a learner describes where they use English, completes a grammar gap, answers questions about a short text or audio, and records a spoken response. The suggested CEFR starting point (A1-C2) is for teacher review, not an official certificate. Unattempted tasks do not establish a measured skill.</p>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">The student preview gives a browser-calculated result without AI grading. A submitted teacher report includes AI assessment of writing and speaking once processing is complete. Lesson proposals and a learning path are separate actions requested from that report.</p>
+        </div>
+      </section>
+
       <section className="px-4 py-12 sm:py-16" aria-labelledby="placement-comparison-heading">
         <div className="mx-auto max-w-6xl">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary">Choosing a diagnostic</p>

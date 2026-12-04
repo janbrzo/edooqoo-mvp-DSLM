@@ -30,6 +30,18 @@ export const PLACEMENT_REPORT_EXAMPLE = {
   ],
 } as const;
 
+// Human-readable coverage outside the iframe, not a second question bank.
+export const PLACEMENT_TEST_SECTION_OVERVIEW = [
+  { id: 'about_you', title: 'About You', description: 'Current confidence, reasons for learning English and situations where the learner wants to use it.' },
+  { id: 'experience', title: 'Your English Experience', description: 'Previous learning experiences, study habits and barriers to using English.' },
+  { id: 'scenarios', title: 'Real-Life Scenarios', description: 'Responses to practical situations, with language tasks and questions about learning behaviour.' },
+  { id: 'grammar', title: 'Grammar Check', description: 'Selected-answer and gap-fill tasks, with adaptive follow-up questions based on earlier answers.' },
+  { id: 'vocabulary', title: 'Vocabulary & Expressions', description: 'Word choice, expressions and gap-fill tasks across everyday and professional contexts.' },
+  { id: 'receptive', title: 'Reading & Listening', description: 'Comprehension questions about short texts and audio recordings that the learner can replay.' },
+  { id: 'communication', title: 'Communication Style', description: 'Written and recorded spoken responses, alongside questions about communication preferences.' },
+  { id: 'goals', title: 'Your Goals & Preferences', description: 'Learning priorities, feedback preferences and practical goals for future lessons.' },
+] as const;
+
 export const PLACEMENT_TEST_COMPARISON = [
   { aspect: 'Task format', conventional: 'Selected answers to a fixed set of questions.', edooqoo: 'Adaptive questions, audio listening, written responses and recorded speaking.' },
   { aspect: 'Skill evidence', conventional: 'Evidence from the skills sampled by the selected-answer questions.', edooqoo: 'Separate grammar, vocabulary, reading, listening, writing and speaking results where attempted.' },

@@ -226,6 +226,8 @@ Reference: `docs/ux/target-teacher-experience.md` (approved 2026-09-02).
 
 ## Placement Test GTM & Conversion Transformation
 
+- [x] Follow-up step 1/4: visible eight-section test coverage outside the iframe, including examples, skill/context separation and preview/report limitations; retained existing WebApplication and BreadcrumbList schemas. Corrected the earlier recommendation: no new FAQPage SEO markup or hidden crawler-only copy.
+
 - [x] Phase 1/4: unify public/anonymous landing and marketing copy from "Welcome Test" to "Placement Test" (`FeatureNavPills`, `UnlockFeaturesTicker`, `OneMinutePrepProofSection`, `OneMinutePrepHeroProofSwitcher`, `EcosystemSection`, `HomePostGeneratorNarrative`, `publicFeatureWorkflow`, `oneMinutePrepWorkflowProof`, `anonFeaturesShowcase`, `faqItems`), keeping logged-in teacher workspace and DB internals unchanged.
 - [x] Phase 2.1/4: `/placement-test` route and Split Hero (`QuickSendPlacementForm` with WhatsApp share + interactive `PlacementQuestionSlider` backed by 6 authentic Bank 1/2 questions).
 - [x] Phase 2.2/4: added fictional diagnostic report tabs (six skill results, illustrative AI analysis, three lesson ideas and four-phase path), scoped multiple-choice format comparison, eight tutor-facing FAQs and return-to-send/account CTAs. Corrected automatic-plan delivery wording; no learner queries or AI calls in the example. Thirteen focused tests and automatic build passed; desktop 1450px/mobile 390px tabs, FAQ and return-to-send flow passed without page errors, writes or page overflow. SEO registry/schema/resources remain Phase 3; full invitation delivery regression remains Phase 4.
