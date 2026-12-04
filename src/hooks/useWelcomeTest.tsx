@@ -111,6 +111,23 @@ export function useWelcomeTest({ shareToken }: UseWelcomeTestProps) {
   const ctxRef = useRef({ testId: null as string | null, studentId: null as string | null, teacherId: null as string | null, isTeacherMode: false });
   ctxRef.current = { testId: state.testId, studentId: state.studentId, teacherId: state.teacherId, isTeacherMode: state.isTeacherMode };
   const answersRef = useRef<Record<string, unknown>>({});
+  const publicSessionRef = useRef({ state, result: publicResult, shareStatus: publicShareStatus });
+  publicSessionRef.current = { state, result: publicResult, shareStatus: publicShareStatus };
+  // Read refs synchronously so a click followed immediately by a new-tab action
+  // includes the latest answer, even before the autosave effect runs.
+  const flushPublicSession = useCallback((): boolean => {
+    const snapshot = publicSessionRef.current;
+    if (!publicPreviewRef.current || snapshot.state.loading || snapshot.shareStatus !== 'none') return false;
+    const saved = savePublicPlacementSession({
+      answers: answersRef.current,
+      currentSectionIndex: snapshot.state.currentSectionIndex,
+      currentQuestionIndex: snapshot.state.currentQuestionIndex,
+      completedAt: snapshot.state.completedAt,
+      result: snapshot.result,
+    });
+    setPublicStorageError(saved ? null : 'This browser could not save your progress. Keep this tab open or allow local storage.');
+    return saved;
+  }, []);
   const shareTokenRef = useRef<string | null>(shareToken);
   shareTokenRef.current = shareToken;
   const completingRef = useRef(false);
@@ -437,14 +454,7 @@ export function useWelcomeTest({ shareToken }: UseWelcomeTestProps) {
   // 7-day key. A shared-result URL is read-only and never overwrites this session.
   useEffect(() => {
     if (!isPublicPreview || state.loading || publicShareStatus !== 'none') return;
-    const saved = savePublicPlacementSession({
-      answers: state.answers,
-      currentSectionIndex: state.currentSectionIndex,
-      currentQuestionIndex: state.currentQuestionIndex,
-      completedAt: state.completedAt,
-      result: publicResult,
-    });
-    setPublicStorageError(saved ? null : 'This browser could not save your progress. Keep this tab open or allow local storage.');
+    flushPublicSession();
   }, [
     isPublicPreview,
     state.loading,
@@ -454,6 +464,7 @@ export function useWelcomeTest({ shareToken }: UseWelcomeTestProps) {
     state.completedAt,
     publicResult,
     publicShareStatus,
+    flushPublicSession,
   ]);
 
   // Commit answer to DB + log event. Text answers arrive here from the debounce,
@@ -899,5 +910,6 @@ export function useWelcomeTest({ shareToken }: UseWelcomeTestProps) {
     resumeTest,
     flushPendingAnswer,
     flushSpeakingIfNeeded,
+    flushPublicSession,
   };
 }

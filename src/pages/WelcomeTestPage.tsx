@@ -62,6 +62,7 @@ import { Helmet } from "react-helmet-async";
 import { PublicPlacementResult } from "@/components/welcome-test/PublicPlacementResult";
 import { resolvePlacementInviteToken } from "@/lib/welcomeTest/placementReportApi";
 import { PUBLIC_PLACEMENT_TEST_TOKEN } from "@/lib/welcomeTest/publicPlacementTest";
+import { PUBLIC_PLACEMENT_FLUSH_EVENT, shouldShowPlacementInstructions, type PublicPlacementFlushDetail } from "@/lib/welcomeTest/publicPlacementHandoff";
 
 const SECTION_ICONS: Record<string, React.ReactNode> = {
   User: <User className="h-4 w-4" />,
@@ -144,7 +145,19 @@ export default function WelcomeTestPage() {
     resetPublicTest,
     saveLocalRecording,
     discardLocalRecording,
+    flushPublicSession,
   } = useWelcomeTest({ shareToken: token || null });
+
+  useEffect(() => {
+    if (!isEmbeddedDemo) return;
+    const flush = (event: Event) => {
+      const detail = (event as CustomEvent<PublicPlacementFlushDetail>).detail;
+      if (!detail || typeof detail.saved !== 'boolean') return;
+      detail.saved = flushPublicSession();
+    };
+    window.addEventListener(PUBLIC_PLACEMENT_FLUSH_EVENT, flush);
+    return () => window.removeEventListener(PUBLIC_PLACEMENT_FLUSH_EVENT, flush);
+  }, [isEmbeddedDemo, flushPublicSession]);
 
   const [verifiedEmail, setVerifiedEmail] = useState<string | null>(null);
   const [emailInput, setEmailInput] = useState("");
@@ -339,6 +352,18 @@ export default function WelcomeTestPage() {
 
   // Check if instructions were shown before (resume flow)
   useEffect(() => {
+    if (isPublicPreview) {
+      let instructionsSeen = false;
+      try { instructionsSeen = Boolean(localStorage.getItem(`wt_instructions_seen_${token}`)); } catch { /* Storage unavailable. */ }
+      setShowInstructions(shouldShowPlacementInstructions({
+        loading,
+        instructionsSeen,
+        answeredCount: Object.keys(answers).length,
+        sectionIndex: currentSectionIndex,
+        questionIndex: currentQuestionIndex,
+      }));
+      return;
+    }
     if (!completed && !paused) {
       const instructionsSeen = localStorage.getItem(`wt_instructions_seen_${token}`);
       if (instructionsSeen) {
@@ -347,7 +372,7 @@ export default function WelcomeTestPage() {
         setShowInstructions(true);
       }
     }
-  }, [token, completed, paused, answers]);
+  }, [token, completed, paused, answers, loading, isPublicPreview, currentSectionIndex, currentQuestionIndex]);
 
   const handleStartTest = () => {
     if (token) {

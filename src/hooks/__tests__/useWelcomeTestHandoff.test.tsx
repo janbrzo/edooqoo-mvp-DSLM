@@ -1,0 +1,124 @@
+import React from 'react';
+import { act, create, type ReactTestRenderer } from 'react-test-renderer';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { useWelcomeTest } from '@/hooks/useWelcomeTest';
+import { loadPublicPlacementSession, savePublicPlacementSession } from '@/lib/welcomeTest/publicPlacementTest';
+import { flushEmbeddedPlacementSession, PUBLIC_PLACEMENT_FLUSH_EVENT, shouldShowPlacementInstructions } from '@/lib/welcomeTest/publicPlacementHandoff';
+import { PlacementLiveTestEmbed } from '@/components/placement/PlacementLiveTestEmbed';
+
+const boundary = vi.hoisted(() => ({ rpc: vi.fn() }));
+vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc: boundary.rpc } }));
+vi.mock('@/hooks/useWelcomeTestIntegrity', () => ({ consumeWelcomeTestIntegrity: vi.fn() }));
+vi.mock('@/lib/welcomeTest/publicPlacementRecordings', () => ({
+  loadPublicPlacementRecordings: async () => ({}), clearPublicPlacementRecordings: vi.fn(),
+  deletePublicPlacementRecording: vi.fn(), savePublicPlacementRecording: vi.fn(),
+}));
+vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+
+let renderer: ReactTestRenderer | undefined;
+let hook: ReturnType<typeof useWelcomeTest> | undefined;
+let frameWindow: Window;
+
+function Probe() { hook = useWelcomeTest({ shareToken: 'demo' }); return null; }
+function session() { if (!hook) throw new Error('Hook not mounted'); return hook; }
+
+beforeEach(() => {
+  boundary.rpc.mockClear();
+  const storage = new Map<string, string>();
+  vi.stubGlobal('localStorage', {
+    getItem: (key: string) => storage.get(key) ?? null,
+    setItem: (key: string, value: string) => storage.set(key, value),
+    removeItem: (key: string) => storage.delete(key),
+  });
+  const target = Object.assign(new EventTarget(), { location: { hash: '' } });
+  frameWindow = target as unknown as Window;
+  vi.stubGlobal('window', target);
+  vi.stubGlobal('document', new EventTarget());
+});
+afterEach(async () => {
+  await act(async () => renderer?.unmount());
+  renderer = undefined; hook = undefined;
+  vi.unstubAllGlobals();
+});
+
+describe('public placement full-screen handoff', () => {
+  it('saves the last typed answer synchronously before the React autosave effect', async () => {
+    await act(async () => { renderer = create(<Probe />); });
+    act(() => {
+      session().saveAnswer('wt_q41', 'My next lesson should practise project updates.');
+      expect(session().flushPublicSession()).toBe(true);
+      expect(loadPublicPlacementSession()?.answers.wt_q41).toBe('My next lesson should practise project updates.');
+    });
+    expect(boundary.rpc).not.toHaveBeenCalled();
+  });
+
+  it('restores the exact saved section, question and selected answer in a new mount', async () => {
+    await act(async () => { renderer = create(<Probe />); });
+    await act(async () => {
+      session().saveAnswer('wt_q1', 'I can talk about most topics, but I make grammar mistakes and miss some words');
+      await session().goToQuestionInSection(3, 2);
+    });
+    act(() => { expect(session().flushPublicSession()).toBe(true); });
+    expect(loadPublicPlacementSession()?.currentSectionIndex).toBe(3);
+    expect(loadPublicPlacementSession()?.currentQuestionIndex).toBe(2);
+    const questionId = session().currentQuestion?.id;
+    await act(async () => { renderer?.unmount(); renderer = create(<Probe />); });
+    expect(session().currentQuestion?.id).toBe(questionId);
+    expect(session().currentSectionIndex).toBe(3);
+    expect(session().currentQuestionIndex).toBe(2);
+    expect(session().answers.wt_q1).toBe('I can talk about most topics, but I make grammar mistakes and miss some words');
+    expect(boundary.rpc).not.toHaveBeenCalled();
+  });
+
+  it('does not overwrite a read-only shared-result session during handoff', async () => {
+    savePublicPlacementSession({ answers: { wt_q1: 'Keep this answer' }, currentSectionIndex: 0, currentQuestionIndex: 0, completedAt: null, result: null });
+    window.location.hash = '#placement-result=invalid';
+    await act(async () => { renderer = create(<Probe />); });
+    expect(session().flushPublicSession()).toBe(false);
+    expect(loadPublicPlacementSession()?.answers.wt_q1).toBe('Keep this answer');
+  });
+
+  it('requires a positive synchronous acknowledgement from the iframe', () => {
+    expect(flushEmbeddedPlacementSession(frameWindow)).toBe(false);
+    frameWindow.addEventListener(PUBLIC_PLACEMENT_FLUSH_EVENT, event => {
+      (event as CustomEvent<{ saved: boolean }>).detail.saved = true;
+    });
+    expect(flushEmbeddedPlacementSession(frameWindow)).toBe(true);
+    expect(flushEmbeddedPlacementSession(null)).toBe(false);
+  });
+
+  it('blocks navigation when browser storage fails', async () => {
+    await act(async () => { renderer = create(<Probe />); });
+    vi.stubGlobal('localStorage', { setItem: () => { throw new Error('Storage denied'); } });
+    act(() => { expect(session().flushPublicSession()).toBe(false); });
+    expect(session().publicStorageError).not.toBeNull();
+    await act(async () => { renderer?.unmount(); renderer = create(<PlacementLiveTestEmbed />); });
+    const preventDefault = vi.fn();
+    act(() => renderer?.root.findByType('a').props.onClick({ type: 'click', button: 0, preventDefault }));
+    expect(preventDefault).toHaveBeenCalledTimes(1);
+  });
+
+  it('preserves native modifier and middle-click navigation after a successful flush', () => {
+    frameWindow.addEventListener(PUBLIC_PLACEMENT_FLUSH_EVENT, event => {
+      (event as CustomEvent<{ saved: boolean }>).detail.saved = true;
+    });
+    act(() => { renderer = create(<PlacementLiveTestEmbed />, { createNodeMock: node => node.type === 'iframe' ? { contentWindow: frameWindow } : null }); });
+    const preventDefault = vi.fn();
+    act(() => renderer?.root.findByType('a').props.onClick({ type: 'click', button: 0, ctrlKey: true, preventDefault }));
+    act(() => renderer?.root.findByType('a').props.onAuxClick({ type: 'auxclick', button: 1, preventDefault }));
+    expect(preventDefault).not.toHaveBeenCalled();
+  });
+});
+
+describe('placement instructions on resume', () => {
+  const fresh = { loading: false, instructionsSeen: false, answeredCount: 0, sectionIndex: 0, questionIndex: 0 };
+  it('does not flash instructions while the session loads', () => {
+    expect(shouldShowPlacementInstructions({ ...fresh, loading: true })).toBe(false);
+    expect(shouldShowPlacementInstructions(fresh)).toBe(true);
+  });
+  it('resumes answered or skipped-question progress without instructions', () => {
+    expect(shouldShowPlacementInstructions({ ...fresh, answeredCount: 1 })).toBe(false);
+    expect(shouldShowPlacementInstructions({ ...fresh, questionIndex: 4 })).toBe(false);
+    expect(shouldShowPlacementInstructions({ ...fresh, sectionIndex: 2 })).toBe(false);
+  });
+});
