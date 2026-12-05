@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { PLACEMENT_TEST_JSON_LD, PLACEMENT_TEST_RELATED_LINKS, PLACEMENT_TEST_SEO } from '../placementTestSeo';
+import { PLACEMENT_TEST_ALTERNATIVES } from '../placementTestPageContent';
 import { sectionsFor } from '@/lib/welcomeTest/flow';
 import { WELCOME_TEST_BANK_SIZES } from '../../../supabase/functions/_shared/welcomeTestBank';
 
@@ -47,5 +48,15 @@ describe('/placement-test SEO contract', () => {
     for (const file of ['src/pages/features/FeaturePlacementTest.tsx', 'src/pages/HowItWorks.tsx', 'scripts/seo/generate-ai-resources.mjs']) {
       expect(read(file)).not.toMatch(/65 to 72|65-72|about 65 questions/);
     }
+  });
+  it('cites an official source for every named test and never presents Edooqoo as a certificate', () => {
+    const official = ['www.efset.org', 'www.cambridgeenglish.org', 'englishtest.duolingo.com'];
+    const named = PLACEMENT_TEST_ALTERNATIVES.filter((test) => test.source !== null);
+    expect(named.map((test) => new URL(test.source!.href).host)).toEqual(official);
+    expect(named.every((test) => test.source!.href.startsWith('https://'))).toBe(true);
+    const own = PLACEMENT_TEST_ALTERNATIVES.filter((test) => test.source === null);
+    expect(own.map((test) => test.id)).toEqual(['edooqoo']);
+    expect(own[0].outcome).toContain('Not a certificate');
+    expect(own[0].format).toContain('63-72');
   });
 });

@@ -1,7 +1,7 @@
 import { ArrowUp, ExternalLink, Send, UserPlus } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
-import { PLACEMENT_TEST_COMPARISON, PLACEMENT_TEST_FAQS, PLACEMENT_TEST_SECTION_OVERVIEW } from '@/constants/placementTestPageContent';
+import { PLACEMENT_TEST_ALTERNATIVES, PLACEMENT_TEST_ALTERNATIVES_CHECKED, PLACEMENT_TEST_COMPARISON, PLACEMENT_TEST_FAQS, PLACEMENT_TEST_SECTION_OVERVIEW } from '@/constants/placementTestPageContent';
 
 export function PlacementTestDetails() {
   return (
@@ -35,10 +35,42 @@ export function PlacementTestDetails() {
               <tbody>{PLACEMENT_TEST_COMPARISON.map(row => <tr key={row.aspect} className="border-t border-border"><th scope="row" className="p-4 align-top font-medium text-foreground">{row.aspect}</th><td className="p-4 align-top leading-6 text-muted-foreground">{row.conventional}</td><td className="bg-primary/5 p-4 align-top leading-6 text-foreground">{row.edooqoo}</td></tr>)}</tbody>
             </table>
           </div>
-          <p className="mt-3 text-xs leading-5 text-muted-foreground">This compares formats, not named providers. Other placement tests may include additional skills, adaptive questions or teacher reports.</p>
+          <p className="mt-3 text-xs leading-5 text-muted-foreground">This table compares formats. Named tests are compared in the next section.</p>
           <Button asChild variant="link" className="mt-3 h-auto whitespace-normal px-0 text-left">
             <a href="/english-placement-test-for-private-tutors.html">Read the placement-test guide for private tutors<ExternalLink className="h-4 w-4" /></a>
           </Button>
+        </div>
+      </section>
+
+      <section className="border-t border-border px-4 py-12 sm:py-16" aria-labelledby="placement-alternatives-heading">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs font-semibold uppercase tracking-wider text-primary">Which test for which purpose</p>
+          <h2 id="placement-alternatives-heading" className="mt-2 max-w-3xl text-2xl font-bold text-foreground sm:text-3xl">Edooqoo Placement Test vs EF SET, Cambridge and Duolingo English Test</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">These tests answer different questions. EF SET and the Duolingo English Test give the learner a score or certificate to show someone else. Cambridge Test your English points to a suitable exam. The Edooqoo Placement Test gives the tutor evidence for planning lessons.</p>
+          <div className="mt-8 overflow-x-auto rounded-lg border border-border" role="region" aria-label="Comparison of named English tests" tabIndex={0}>
+            <table className="block w-full border-collapse text-left text-sm md:table md:min-w-[760px]">
+              <caption className="sr-only">Purpose, format and result of EF SET, Cambridge Test your English, the Duolingo English Test and the Edooqoo Placement Test</caption>
+              <thead className="hidden bg-muted/50 text-foreground md:table-header-group"><tr><th scope="col" className="w-1/5 p-4 font-semibold">Test</th><th scope="col" className="p-4 font-semibold">Built for</th><th scope="col" className="p-4 font-semibold">Format</th><th scope="col" className="p-4 font-semibold">What you get</th></tr></thead>
+              <tbody className="block md:table-row-group">
+                {PLACEMENT_TEST_ALTERNATIVES.map(test => {
+                  const own = test.source === null;
+                  const cell = `block px-4 pb-3 align-top leading-6 before:block before:text-xs before:font-semibold before:uppercase before:tracking-wider before:text-foreground before:content-[attr(data-label)] md:table-cell md:p-4 md:before:hidden ${own ? 'text-foreground' : 'text-muted-foreground'}`;
+                  return (
+                    <tr key={test.id} className={`block border-t border-border first:border-t-0 md:table-row md:first:border-t ${own ? 'bg-primary/5' : ''}`}>
+                      <th scope="row" className="block p-4 pb-3 align-top text-base font-semibold text-foreground md:table-cell md:pb-4 md:text-sm md:font-medium">
+                        {test.name}
+                        {test.source && <a href={test.source.href} target="_blank" rel="noopener noreferrer" className="mt-1 block text-xs font-normal text-muted-foreground underline underline-offset-2 hover:text-primary">Source: {test.source.label}</a>}
+                      </th>
+                      <td className={cell} data-label="Built for">{test.purpose}</td>
+                      <td className={cell} data-label="Format">{test.format}</td>
+                      <td className={cell} data-label="What you get">{test.outcome}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 max-w-3xl text-xs leading-5 text-muted-foreground">Details of other tests come from each provider’s official page, checked in {PLACEMENT_TEST_ALTERNATIVES_CHECKED}, and may change. Edooqoo is not affiliated with EF, Cambridge or Duolingo. If a learner needs a certificate, a certifying test remains the right choice; the placement test helps you decide what to teach.</p>
         </div>
       </section>
 

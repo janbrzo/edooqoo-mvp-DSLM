@@ -1736,10 +1736,10 @@
     {
       "route": "/placement-test",
       "section": "/ (root pages)",
-      "words": 764,
+      "words": 1349,
       "inSitemap": true,
-      "maxContainment": 0.04,
-      "uniqueShare": 0.96,
+      "maxContainment": 0.022,
+      "uniqueShare": 0.978,
       "nearest": "/features/placement-test"
     },
     {
@@ -1925,10 +1925,10 @@
     {
       "route": "/tools/cefr-level-test",
       "section": "/tools",
-      "words": 518,
+      "words": 555,
       "inSitemap": true,
       "maxContainment": 0.004,
-      "uniqueShare": 0.99,
+      "uniqueShare": 0.991,
       "nearest": "/features/placement-test"
     },
     {

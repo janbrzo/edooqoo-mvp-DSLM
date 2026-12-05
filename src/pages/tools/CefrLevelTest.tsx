@@ -172,6 +172,16 @@ const CefrLevelTest: React.FC = () => {
           </div>
         </section>
 
+        <section className="my-12 rounded-lg border border-border p-6">
+          <h2 className="text-xl font-bold text-foreground mb-2">Teaching a new adult student?</h2>
+          <p className="text-muted-foreground text-sm mb-3">
+            This quick check covers grammar and vocabulary only. The Edooqoo Placement Test adds listening, writing and recorded speaking, and sends you a report per skill. You can send it without an account.
+          </p>
+          <Link to="/placement-test" className="text-sm font-semibold text-primary hover:underline">
+            Send a free placement test to your student
+          </Link>
+        </section>
+
         <section className="p-8 bg-primary/5 rounded-lg text-center">
           <h2 className="text-2xl font-bold text-foreground mb-2">Turn the result into a lesson</h2>
           <p className="text-muted-foreground mb-6">
