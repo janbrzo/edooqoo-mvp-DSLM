@@ -18,7 +18,7 @@
     "routes": 96,
     "pageModules": 90,
     "componentModules": 432,
-    "hookModules": 112,
+    "hookModules": 113,
     "contextModules": 1,
     "serviceModules": 19,
     "edgeFunctions": 81,
@@ -7767,6 +7767,12 @@
         },
         {
           "storage": "localStorage",
+          "operation": "getItem",
+          "key": "wt_instructions_seen_${token}",
+          "file": "src/pages/WelcomeTestPage.tsx"
+        },
+        {
+          "storage": "localStorage",
           "operation": "setItem",
           "key": "wt_instructions_seen_${token}",
           "file": "src/pages/WelcomeTestPage.tsx"
@@ -9105,12 +9111,12 @@
         "Home",
         "Question",
         "See my CEFR level",
+        "Send a free placement test to your student",
         "Summary",
         "TL;DR",
         "Take the test again",
-        "Tools",
-        "Try Edooqoo free",
-        "Turn the result into a lesson"
+        "Teaching a new adult student?",
+        "This quick check covers grammar and vocabulary only. The Edooqoo Placement Test adds listening, writing and recorded speaking, and sends you a report per skill. You can send it without an account."
       ],
       "userFacingBehavior": {
         "actionHandlers": [
@@ -10233,7 +10239,8 @@
       "domain": "shared",
       "purpose": "Implements Global Footer behavior in the shared domain.",
       "exports": [
-        "GlobalFooter"
+        "GlobalFooter",
+        "isEmbeddedPlacementPreview"
       ],
       "props": [],
       "state": [],
@@ -26824,7 +26831,9 @@
       "props": [],
       "state": [],
       "hooks": [],
-      "actions": [],
+      "actions": [
+        "handleOpen"
+      ],
       "navigateTargets": [],
       "dataDependencies": {
         "tables": [],
@@ -26838,10 +26847,13 @@
         "Live placement test preview",
         "Live test preview",
         "Open full screen",
-        "The real student test. Click through it right here."
+        "The real student test. Click through it right here.",
+        "Your progress could not be saved. Keep this preview open and allow browser storage before trying again."
       ],
       "userFacingBehavior": {
-        "actionHandlers": [],
+        "actionHandlers": [
+          "handleOpen"
+        ],
         "navigationTargets": []
       }
     },
@@ -26911,22 +26923,26 @@
       },
       "storage": [],
       "userFacingText": [
+        ", and may change. Edooqoo is not affiliated with EF, Cambridge or Duolingo. If a learner needs a certificate, a certifying test remains the right choice; the placement test helps you decide what to teach.",
         "A short multiple-choice test can be enough for a quick screening. For an adult 1:1 lesson, spoken responses and learner goals can help you decide what to teach next.",
         "Before you send",
+        "Built for",
         "Choosing a diagnostic",
         "Comparison of a fixed multiple-choice-only diagnostic with Edooqoo’s placement workflow",
+        "Comparison of named English tests",
+        "Details of other tests come from each provider’s official page, checked in",
         "Edooqoo Placement Test",
+        "Edooqoo Placement Test vs EF SET, Cambridge and Duolingo English Test",
         "Edooqoo vs. a multiple-choice-only placement test",
         "English placement test questions",
         "Fixed multiple-choice-only test",
+        "For example, a learner describes where they use English, completes a grammar gap, answers questions about a short text or audio, and records a spoken response. The suggested CEFR starting point (A1-C2) is for teacher review, not an official certificate. Unattempted tasks do not establish a measured skill.",
+        "Format",
         "Placement test format comparison",
+        "Purpose, format and result of EF SET, Cambridge Test your English, the Duolingo English Test and the Edooqoo Placement Test",
         "Read the placement-test guide for private tutors",
         "Send from my teacher account",
-        "Send placement test",
-        "Send the placement test without an account. Review the result, then choose the next lesson.",
-        "Start with your student’s English, not a guess",
-        "This compares formats, not named providers. Other placement tests may include additional skills, adaptive questions or teacher reports.",
-        "What to consider"
+        "Send placement test"
       ],
       "userFacingBehavior": {
         "actionHandlers": [],
@@ -41671,6 +41687,31 @@
         "state": [],
         "hooks": [
           "useTokenSystem"
+        ],
+        "actions": [],
+        "navigateTargets": [],
+        "dataDependencies": {
+          "tables": [],
+          "rpcs": [],
+          "edgeFunctions": [],
+          "fetchTargets": []
+        },
+        "storage": [],
+        "userFacingText": [],
+        "userFacingBehavior": {
+          "actionHandlers": [],
+          "navigationTargets": []
+        }
+      },
+      {
+        "path": "src/hooks/__tests__/useWelcomeTestHandoff.test.tsx",
+        "domain": "__tests__",
+        "purpose": "Implements use Welcome Test Handoff behavior in the tests domain.",
+        "exports": [],
+        "props": [],
+        "state": [],
+        "hooks": [
+          "useWelcomeTest"
         ],
         "actions": [],
         "navigateTargets": [],
@@ -64716,6 +64757,12 @@
         ]
       },
       {
+        "host": "englishtest.duolingo.com",
+        "callsites": [
+          "src/constants/placementTestPageContent.ts"
+        ]
+      },
+      {
         "host": "esm.sh",
         "callsites": [
           "supabase/functions/add-tokens/index.ts",
@@ -64943,6 +64990,18 @@
         "host": "wa.me",
         "callsites": [
           "src/components/landing/QuickSendPlacementForm.tsx"
+        ]
+      },
+      {
+        "host": "www.cambridgeenglish.org",
+        "callsites": [
+          "src/constants/placementTestPageContent.ts"
+        ]
+      },
+      {
+        "host": "www.efset.org",
+        "callsites": [
+          "src/constants/placementTestPageContent.ts"
         ]
       },
       {

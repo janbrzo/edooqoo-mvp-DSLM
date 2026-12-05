@@ -741,6 +741,9 @@ export function useWelcomeTest({ shareToken }: UseWelcomeTestProps) {
     setPublicResult(null);
     setPublicShareStatus('none');
     setCompleteError(null);
+    // A fresh test must not retain the last question when clearing answers
+    // changes the adaptive sections and runs the position-preservation effect.
+    anchorIdRef.current = null;
     setState(prev => ({
       ...prev,
       testId: null,

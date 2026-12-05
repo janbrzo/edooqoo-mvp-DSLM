@@ -30,7 +30,7 @@ beforeEach(() => {
     setItem: (key: string, value: string) => storage.set(key, value),
     removeItem: (key: string) => storage.delete(key),
   });
-  const target = Object.assign(new EventTarget(), { location: { hash: '' } });
+  const target = Object.assign(new EventTarget(), { location: { hash: '' }, history: { replaceState: vi.fn() } });
   frameWindow = target as unknown as Window;
   vi.stubGlobal('window', target);
   vi.stubGlobal('document', new EventTarget());
@@ -76,6 +76,24 @@ describe('public placement full-screen handoff', () => {
     await act(async () => { renderer = create(<Probe />); });
     expect(session().flushPublicSession()).toBe(false);
     expect(loadPublicPlacementSession()?.answers.wt_q1).toBe('Keep this answer');
+  });
+
+  it('restarts at the first question instead of preserving the previous adaptive anchor', async () => {
+    await act(async () => { renderer = create(<Probe />); });
+    await act(async () => {
+      session().saveAnswer('wt_q1', 'I can talk about most topics, but I make grammar mistakes and miss some words');
+      await session().goToQuestionInSection(7, 6);
+    });
+    expect(session().currentSectionIndex).toBe(7);
+    await act(async () => { await session().resetPublicTest(); });
+    expect(session().currentSectionIndex).toBe(0);
+    expect(session().currentQuestionIndex).toBe(0);
+    expect(session().currentQuestion?.id).toBe('wt_q1');
+    expect(session().answers).toEqual({});
+    expect(session().publicResult).toBeNull();
+    expect(loadPublicPlacementSession()?.currentSectionIndex).toBe(0);
+    expect(loadPublicPlacementSession()?.answers).toEqual({});
+    expect(boundary.rpc).not.toHaveBeenCalled();
   });
 
   it('requires a positive synchronous acknowledgement from the iframe', () => {

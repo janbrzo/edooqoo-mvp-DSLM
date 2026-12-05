@@ -351,7 +351,7 @@ SEO x1000 plan completion, audit-x1000-plan-completion, Cloudflare Worker deploy
 - Stable conceptual documentation: `docs/llm-context.md`.
 - Exhaustive machine-readable inventory: `docs/source-of-truth-manifest.json`.
 - Regenerate after syncing main with `npm run docs:audit-source`.
-- Current audited counts: 96 routes, 90 page modules, 432 component TSX modules, 112 hook modules, 19 service modules, 81 Edge Functions, 95 typed tables, 149 typed RPCs, and 39 migration indexes.
+- Current audited counts: 96 routes, 90 page modules, 432 component TSX modules, 113 hook modules, 19 service modules, 81 Edge Functions, 95 typed tables, 149 typed RPCs, and 39 migration indexes.
 - Manifest collections: `routes`, `pages`, `components`, `state`, `api`, `database`, and `integrations`.
 - Protected worksheet-generation prompt bodies are excluded. Do not infer or reproduce them from the manifest.
 
