@@ -69,6 +69,14 @@ Deno.serve(async (req) => {
       });
     }
 
+    // Removing an event is reserved for the slot's teacher and internal calls:
+    // an email match is not proof of identity, so a public caller may only
+    // mirror the slot's real state into the calendar, never delete from it.
+    const isTrustedCaller = Boolean(authorizedTeacherId(await resolveCaller(req), teacherId));
+    if (!isTrustedCaller && action === 'delete') {
+      return jsonResponse({ error: 'Forbidden' }, 403, corsHeaders);
+    }
+
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -98,7 +106,7 @@ Deno.serve(async (req) => {
 
     // The slot's teacher and internal service calls may sync any of its slots;
     // anyone else (public booking page) only a slot booked by this email.
-    if (!authorizedTeacherId(await resolveCaller(req), teacherId)) {
+    if (!isTrustedCaller) {
       const normalized = String(email).trim().toLowerCase();
       const studentEmail = String((slot as any).students?.student_email || '').trim().toLowerCase();
       const noteEmail = String(slot.student_notes || '').match(/\(([^)]+@[^)]+)\)/)?.[1]?.trim().toLowerCase() || '';
