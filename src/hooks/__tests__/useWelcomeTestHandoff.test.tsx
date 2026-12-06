@@ -3,8 +3,10 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useWelcomeTest } from '@/hooks/useWelcomeTest';
 import { loadPublicPlacementSession, savePublicPlacementSession } from '@/lib/welcomeTest/publicPlacementTest';
-import { flushEmbeddedPlacementSession, PUBLIC_PLACEMENT_FLUSH_EVENT, shouldShowPlacementInstructions } from '@/lib/welcomeTest/publicPlacementHandoff';
+import { flushEmbeddedPlacementSession, flushPlacementPreviewOnPage, PUBLIC_PLACEMENT_FLUSH_EVENT, shouldShowPlacementInstructions } from '@/lib/welcomeTest/publicPlacementHandoff';
 import { PlacementLiveTestEmbed } from '@/components/placement/PlacementLiveTestEmbed';
+import { QuickSendPlacementForm } from '@/components/landing/QuickSendPlacementForm';
+import { PUBLIC_PLACEMENT_STORAGE_KEY } from '@/lib/welcomeTest/publicPlacementTest';
 
 const boundary = vi.hoisted(() => ({ rpc: vi.fn() }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc: boundary.rpc } }));
@@ -125,6 +127,81 @@ describe('public placement full-screen handoff', () => {
     act(() => renderer?.root.findByType('a').props.onClick({ type: 'click', button: 0, ctrlKey: true, preventDefault }));
     act(() => renderer?.root.findByType('a').props.onAuxClick({ type: 'auxclick', button: 1, preventDefault }));
     expect(preventDefault).not.toHaveBeenCalled();
+  });
+});
+
+describe('public placement progress shared between the preview and the full test', () => {
+  const answer = 'I can talk about most topics, but I make grammar mistakes and miss some words';
+  const storageEvent = (key: string | null) => Object.assign(new Event('storage'), { key });
+
+  it('shows progress made in another tab without writing a stale copy back', async () => {
+    await act(async () => { renderer = create(<Probe />); });
+    expect(session().currentSectionIndex).toBe(0);
+    // Another tab (the full-screen test) answered and moved on.
+    savePublicPlacementSession({ answers: { wt_q1: answer }, currentSectionIndex: 3, currentQuestionIndex: 2, completedAt: null, result: null });
+    const writes = vi.spyOn(localStorage, 'setItem');
+    await act(async () => { window.dispatchEvent(storageEvent(PUBLIC_PLACEMENT_STORAGE_KEY)); });
+    expect(session().answers.wt_q1).toBe(answer);
+    expect(session().currentSectionIndex).toBe(3);
+    expect(session().currentQuestionIndex).toBe(2);
+    expect(writes).not.toHaveBeenCalled();
+    // This tab's own next step is saved again.
+    await act(async () => { await session().goToQuestionInSection(3, 3); });
+    expect(writes).toHaveBeenCalled();
+    expect(loadPublicPlacementSession()?.currentQuestionIndex).toBe(3);
+    expect(boundary.rpc).not.toHaveBeenCalled();
+  });
+
+  it('returns to the first question when the other tab starts a new test', async () => {
+    savePublicPlacementSession({ answers: { wt_q1: answer }, currentSectionIndex: 3, currentQuestionIndex: 2, completedAt: null, result: null });
+    await act(async () => { renderer = create(<Probe />); });
+    expect(session().currentSectionIndex).toBe(3);
+    localStorage.removeItem(PUBLIC_PLACEMENT_STORAGE_KEY);
+    await act(async () => { window.dispatchEvent(storageEvent(PUBLIC_PLACEMENT_STORAGE_KEY)); });
+    expect(session().currentSectionIndex).toBe(0);
+    expect(session().currentQuestionIndex).toBe(0);
+    expect(session().answers).toEqual({});
+  });
+
+  it('ignores storage changes that belong to other features', async () => {
+    await act(async () => { renderer = create(<Probe />); });
+    savePublicPlacementSession({ answers: { wt_q1: answer }, currentSectionIndex: 3, currentQuestionIndex: 2, completedAt: null, result: null });
+    await act(async () => { window.dispatchEvent(storageEvent('some_other_key')); });
+    expect(session().currentSectionIndex).toBe(0);
+  });
+
+  it('lets a full-test link open when the page has no started preview, and requires a save from a started one', () => {
+    expect(flushPlacementPreviewOnPage({ querySelector: () => null })).toBe(true);
+    const page = { querySelector: () => ({ contentWindow: frameWindow }) } as unknown as Pick<ParentNode, 'querySelector'>;
+    expect(flushPlacementPreviewOnPage(page)).toBe(true);
+    let saved = false;
+    frameWindow.addEventListener(PUBLIC_PLACEMENT_FLUSH_EVENT, event => {
+      const detail = (event as CustomEvent<{ saved: boolean; received?: boolean }>).detail;
+      detail.received = true; detail.saved = saved;
+    });
+    expect(flushPlacementPreviewOnPage(page)).toBe(false);
+    saved = true;
+    expect(flushPlacementPreviewOnPage(page)).toBe(true);
+  });
+
+  it('"Try full test as student" saves the preview first and stays on the page when the save fails', () => {
+    let saved = true;
+    const flushed = vi.fn();
+    frameWindow.addEventListener(PUBLIC_PLACEMENT_FLUSH_EVENT, event => {
+      const detail = (event as CustomEvent<{ saved: boolean; received?: boolean }>).detail;
+      flushed(); detail.received = true; detail.saved = saved;
+    });
+    vi.stubGlobal('document', Object.assign(new EventTarget(), { querySelector: () => ({ contentWindow: frameWindow }) }));
+    act(() => { renderer = create(<QuickSendPlacementForm showTryFullTest />); });
+    const link = renderer!.root.findAllByType('a').find(node => node.props.href === '/welcome-test/demo');
+    if (!link) throw new Error('Full test link missing');
+    const preventDefault = vi.fn();
+    act(() => link.props.onClick({ type: 'click', button: 0, preventDefault }));
+    expect(flushed).toHaveBeenCalledTimes(1);
+    expect(preventDefault).not.toHaveBeenCalled();
+    saved = false;
+    act(() => link.props.onAuxClick({ type: 'auxclick', button: 1, preventDefault }));
+    expect(preventDefault).toHaveBeenCalledTimes(1);
   });
 });
 

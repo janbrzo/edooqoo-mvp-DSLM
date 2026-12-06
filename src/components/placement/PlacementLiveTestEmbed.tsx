@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { PUBLIC_PLACEMENT_TEST_PATH } from '@/lib/welcomeTest/publicPlacementTest';
-import { flushEmbeddedPlacementSession } from '@/lib/welcomeTest/publicPlacementHandoff';
+import { flushEmbeddedPlacementSession, PLACEMENT_PREVIEW_FRAME_ATTRIBUTE } from '@/lib/welcomeTest/publicPlacementHandoff';
 import { Button } from '@/components/ui/button';
 
 /** Same public demo route the learner opens, framed without the start screen. Browser-only: no learner record, no AI calls. */
@@ -27,6 +27,7 @@ export const PlacementLiveTestEmbed: React.FC = () => {
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-primary">Live test preview</p>
         <p className="mt-0.5 text-xs text-muted-foreground">The real student test. Click through it right here.</p>
+        <p className="mt-0.5 text-xs text-muted-foreground">Answers are saved in this browser. Continue full screen anytime.</p>
       </div>
       <Button asChild variant="ghost" size="sm" className="h-auto rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground hover:text-primary">
       <a
@@ -43,6 +44,7 @@ export const PlacementLiveTestEmbed: React.FC = () => {
     {handoffError && <p role="alert" className="border-b border-border px-5 py-3 text-xs text-destructive">Your progress could not be saved. Keep this preview open and allow browser storage before trying again.</p>}
     <iframe
       ref={frameRef}
+      {...{ [PLACEMENT_PREVIEW_FRAME_ATTRIBUTE]: '' }}
       src={PLACEMENT_LIVE_TEST_EMBED_SRC}
       title="Interactive placement test, student view"
       loading="lazy"

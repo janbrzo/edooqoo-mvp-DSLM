@@ -24,6 +24,7 @@ import {
   buildPublicPlacementResult,
   clearPublicPlacementSession,
   loadPublicPlacementSession,
+  PUBLIC_PLACEMENT_STORAGE_KEY,
   PUBLIC_PLACEMENT_TEST_PATH,
   PUBLIC_PLACEMENT_TEST_TOKEN,
   PUBLIC_PLACEMENT_TTL_MS,
@@ -115,6 +116,18 @@ export function useWelcomeTest({ shareToken }: UseWelcomeTestProps) {
   publicSessionRef.current = { state, result: publicResult, shareStatus: publicShareStatus };
   // Read refs synchronously so a click followed immediately by a new-tab action
   // includes the latest answer, even before the autosave effect runs.
+  // Another tab of this browser changed the shared local session (for example the
+  // full-screen test opened from the framed preview). Reload it here and remember
+  // what was loaded, so this tab does not write a stale copy back over newer progress.
+  const [publicReloadKey, setPublicReloadKey] = useState(0);
+  const externalReloadPendingRef = useRef(false);
+  const syncedSnapshotRef = useRef<{
+    answers: Record<string, unknown>;
+    sectionIndex: number;
+    questionIndex: number;
+    completedAt: string | null;
+    result: PublicPlacementResult | null;
+  } | null>(null);
   const flushPublicSession = useCallback((): boolean => {
     const snapshot = publicSessionRef.current;
     if (!publicPreviewRef.current || snapshot.state.loading || snapshot.shareStatus !== 'none') return false;
@@ -214,6 +227,8 @@ export function useWelcomeTest({ shareToken }: UseWelcomeTestProps) {
         return () => { cancelled = true; };
       }
 
+      const externalReload = externalReloadPendingRef.current;
+      externalReloadPendingRef.current = false;
       const session = loadPublicPlacementSession();
       const restoredSections = sectionsFor(CURRENT_WELCOME_BANK, 'A', session?.answers ?? {});
       const sectionIndex = Math.min(session?.currentSectionIndex ?? 0, Math.max(0, restoredSections.length - 1));
@@ -223,6 +238,13 @@ export function useWelcomeTest({ shareToken }: UseWelcomeTestProps) {
       );
       const initialAnswers = session?.answers ?? {};
       answersRef.current = initialAnswers;
+      syncedSnapshotRef.current = externalReload ? {
+        answers: initialAnswers,
+        sectionIndex,
+        questionIndex,
+        completedAt: session?.completedAt ?? null,
+        result: session?.result ?? null,
+      } : null;
       setPublicResult(session?.result ?? null);
       setState(prev => ({
         ...prev,
@@ -253,6 +275,9 @@ export function useWelcomeTest({ shareToken }: UseWelcomeTestProps) {
           if (restored[questionId] === `local-recording:${questionId}`) restored[questionId] = url;
         }
         answersRef.current = restored;
+        if (syncedSnapshotRef.current?.answers === initialAnswers) {
+          syncedSnapshotRef.current = { ...syncedSnapshotRef.current, answers: restored };
+        }
         setState(prev => ({ ...prev, answers: restored }));
       }).catch((error) => {
         if (!cancelled) {
@@ -386,7 +411,7 @@ export function useWelcomeTest({ shareToken }: UseWelcomeTestProps) {
     };
 
     fetchTest();
-  }, [shareToken]);
+  }, [shareToken, publicReloadKey]);
 
   // The sections follow the answers: adaptive blocks (bank 2) appear once decided.
   const sections = useMemo(
@@ -454,6 +479,16 @@ export function useWelcomeTest({ shareToken }: UseWelcomeTestProps) {
   // 7-day key. A shared-result URL is read-only and never overwrites this session.
   useEffect(() => {
     if (!isPublicPreview || state.loading || publicShareStatus !== 'none') return;
+    const synced = syncedSnapshotRef.current;
+    if (
+      synced
+      && synced.answers === state.answers
+      && synced.sectionIndex === state.currentSectionIndex
+      && synced.questionIndex === state.currentQuestionIndex
+      && synced.completedAt === state.completedAt
+      && synced.result === publicResult
+    ) return;
+    syncedSnapshotRef.current = null;
     flushPublicSession();
   }, [
     isPublicPreview,
@@ -466,6 +501,24 @@ export function useWelcomeTest({ shareToken }: UseWelcomeTestProps) {
     publicShareStatus,
     flushPublicSession,
   ]);
+
+  useEffect(() => {
+    if (!isPublicPreview) return;
+    const onStorage = (event: Event) => {
+      const key = (event as StorageEvent).key;
+      // `storage` fires only for writes made by other documents; null means a full clear.
+      if (key !== null && key !== PUBLIC_PLACEMENT_STORAGE_KEY) return;
+      const snapshot = publicSessionRef.current;
+      if (snapshot.state.loading || snapshot.shareStatus !== 'none' || completingRef.current) return;
+      externalReloadPendingRef.current = true;
+      // The restored position wins over the question this tab was showing.
+      anchorIdRef.current = null;
+      setCompleteError(null);
+      setPublicReloadKey(value => value + 1);
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [isPublicPreview]);
 
   // Commit answer to DB + log event. Text answers arrive here from the debounce,
   // blur, navigation or page-hide flush; radio/checkbox/matrix commit immediately.

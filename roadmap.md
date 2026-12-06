@@ -12,6 +12,10 @@ Lean task list. Details live in `docs/` and `.lovable/plan/`.
 - [ ] Three Stripe return fulfillment findings: require approval of webhook-only fulfillment and the pending-payment recovery behavior before removing the current return-page fallback.
 - [ ] Anonymous worksheet claims and two learner-score findings: require approval of ownership proof for legacy unowned worksheets and server-authoritative score behavior, including self-rated flashcard reviews.
 
+## Placement preview technical sync
+
+- [x] Both full-test links (`Open full screen`, `Try full test as student`) flush the framed preview before opening; the preview and the full test follow each other through the shared local session without stale write-backs; the preview header states that answers stay in this browser. 14 handoff tests and desktop/mobile browser flow (preview -> full test -> back to preview) passed with zero learner writes; `/placement-test` snapshot refreshed. Recordings, the completed-result screen inside the frame and publication were not rechecked.
+
 ## SEO/GEO podlanding hubs
 
 - [x] Step 1: safe canonical consolidation and feature-to-reference links.

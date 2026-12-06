@@ -153,6 +153,7 @@ export default function WelcomeTestPage() {
     const flush = (event: Event) => {
       const detail = (event as CustomEvent<PublicPlacementFlushDetail>).detail;
       if (!detail || typeof detail.saved !== 'boolean') return;
+      detail.received = true;
       detail.saved = flushPublicSession();
     };
     window.addEventListener(PUBLIC_PLACEMENT_FLUSH_EVENT, flush);

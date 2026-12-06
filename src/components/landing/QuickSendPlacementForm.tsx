@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { ArrowUpRight, CheckCircle2, Clipboard, Loader2, MessageCircle, Send } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { sendPlacementInvite } from '@/lib/welcomeTest/placementReportApi';
 import { PUBLIC_PLACEMENT_TEST_PATH } from '@/lib/welcomeTest/publicPlacementTest';
+import { flushPlacementPreviewOnPage } from '@/lib/welcomeTest/publicPlacementHandoff';
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -36,6 +37,15 @@ export function QuickSendPlacementForm({ onBack, showTryFullTest = false }: { on
     } finally {
       setSending(false);
     }
+  };
+
+  // Same guarantee as "Open full screen": the preview on this page saves the
+  // latest answer before the full test opens, so the new tab resumes exactly there.
+  const openFullTest = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    if (flushPlacementPreviewOnPage()) return;
+    event.preventDefault();
+    toast.error('Your preview progress could not be saved. Allow browser storage and try again.');
   };
 
   if (sent) {
@@ -98,7 +108,7 @@ export function QuickSendPlacementForm({ onBack, showTryFullTest = false }: { on
         {onBack && <Button size="lg" variant="ghost" className="h-auto min-h-11 rounded-full" onClick={onBack}>Back</Button>}
         {showTryFullTest && (
           <Button asChild size="lg" variant="outline" className="h-auto min-h-11 rounded-full">
-            <a href={PUBLIC_PLACEMENT_TEST_PATH} target="_blank" rel="noreferrer">Try full test as student<ArrowUpRight className="h-4 w-4" /></a>
+            <a href={PUBLIC_PLACEMENT_TEST_PATH} target="_blank" rel="noreferrer" onClick={openFullTest} onAuxClick={openFullTest}>Try full test as student<ArrowUpRight className="h-4 w-4" /></a>
           </Button>
         )}
       </div>
