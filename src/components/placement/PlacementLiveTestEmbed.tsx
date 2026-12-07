@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Send } from 'lucide-react';
 import { PUBLIC_PLACEMENT_TEST_PATH } from '@/lib/welcomeTest/publicPlacementTest';
 import { flushEmbeddedPlacementSession, PLACEMENT_PREVIEW_FRAME_ATTRIBUTE } from '@/lib/welcomeTest/publicPlacementHandoff';
 import { Button } from '@/components/ui/button';
@@ -7,7 +7,17 @@ import { Button } from '@/components/ui/button';
 /** Same public demo route the learner opens, framed without the start screen. Browser-only: no learner record, no AI calls. */
 export const PLACEMENT_LIVE_TEST_EMBED_SRC = `${PUBLIC_PLACEMENT_TEST_PATH}?embed=1`;
 
-export const PlacementLiveTestEmbed: React.FC = () => {
+interface PlacementLiveTestEmbedProps {
+  variant?: 'card' | 'embedded';
+  onSendPlacement?: () => void;
+  showSendAction?: boolean;
+}
+
+export const PlacementLiveTestEmbed: React.FC<PlacementLiveTestEmbedProps> = ({
+  variant = 'card',
+  onSendPlacement,
+  showSendAction = false,
+}) => {
   const frameRef = React.useRef<HTMLIFrameElement>(null);
   const [handoffError, setHandoffError] = React.useState(false);
   const handleOpen = (event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -21,9 +31,11 @@ export const PlacementLiveTestEmbed: React.FC = () => {
   return (
   <section
     aria-label="Live placement test preview"
-    className="flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-lg"
+    className={variant === 'embedded'
+      ? 'flex h-full min-h-0 flex-col overflow-hidden bg-card'
+      : 'flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-lg'}
   >
-    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-4 sm:px-6">
+    <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-4 sm:px-6">
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-primary">Live test preview</p>
         <p className="mt-0.5 text-xs text-muted-foreground">The real student test. Click through it right here.</p>
@@ -49,8 +61,23 @@ export const PlacementLiveTestEmbed: React.FC = () => {
       title="Interactive placement test, student view"
       loading="lazy"
       allow="microphone; autoplay"
-      className="h-[700px] w-full border-0 bg-card lg:h-[590px]"
+      className={variant === 'embedded'
+        ? 'h-[600px] w-full shrink-0 border-0 bg-card sm:h-[500px]'
+        : 'h-[700px] w-full border-0 bg-card lg:h-[590px]'}
     />
+    {showSendAction && (
+      <div className="flex shrink-0 justify-end border-t border-border px-5 py-3 sm:px-6">
+        {onSendPlacement ? (
+          <Button type="button" onClick={onSendPlacement} className="rounded-full">
+            <Send className="h-4 w-4" />Send to student
+          </Button>
+        ) : (
+          <Button asChild className="rounded-full">
+            <a href="/placement-test"><Send className="h-4 w-4" />Send to student</a>
+          </Button>
+        )}
+      </div>
+    )}
   </section>
   );
 };

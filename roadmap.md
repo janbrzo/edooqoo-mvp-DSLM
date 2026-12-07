@@ -12,6 +12,13 @@ Lean task list. Details live in `docs/` and `.lovable/plan/`.
 - [ ] Three Stripe return fulfillment findings: require approval of webhook-only fulfillment and the pending-payment recovery behavior before removing the current return-page fallback.
 - [ ] Anonymous worksheet claims and two learner-score findings: require approval of ownership proof for legacy unowned worksheets and server-authoritative score behavior, including self-rated flashcard reviews.
 
+## Homepage live placement preview
+
+- [x] Step 1/4: prepare `PlacementLiveTestEmbed` with the default unchanged card, a borderless embedded variant with fixed responsive frame heights, and an opt-in teacher send action (callback or public send page). Twenty-three focused tests passed; desktop 1251px/mobile 390px verified the existing preview answer -> full-screen saved-answer handoff with zero page errors and unchanged 590px/700px frame heights. Automatic build OK. The new variant is not mounted on the homepage yet, so its final tab layout remains Step 2/4.
+- [ ] Step 2/4: replace the homepage Placement Test example report with the prepared embedded preview after the user's next-step instruction.
+- [ ] Step 3/4: update homepage integration and action regression tests after mounting the preview.
+- [ ] Step 4/4: verify the mounted homepage preview, full-screen continuation and layout on desktop/mobile, then run final regression.
+
 ## Placement preview technical sync
 
 - [x] Both full-test links (`Open full screen`, `Try full test as student`) flush the framed preview before opening; the preview and the full test follow each other through the shared local session without stale write-backs; the preview header states that answers stay in this browser. 14 handoff tests and desktop/mobile browser flow (preview -> full test -> back to preview) passed with zero learner writes; `/placement-test` snapshot refreshed. Recordings, the completed-result screen inside the frame and publication were not rechecked.
