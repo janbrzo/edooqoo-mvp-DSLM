@@ -70,14 +70,14 @@ describe('landing product proof actions', () => {
     expect(props.onGenerateWorksheet).toHaveBeenCalledWith('Cross-Cultural Negotiations in Tech');
   });
 
-  it('connects placement actions to student setup and the local preview', () => {
+  it('connects the live placement preview to the existing send action', () => {
     const { view, props } = mount();
     clickButton(view, 'Placement Test');
     expect(view.root.findAllByType('a').some((link) => link.props.href === '/dashboard?action=add-student')).toBe(false);
-    clickButton(view, 'Send Placement to Student');
+    clickButton(view, 'Send to student');
     expect(props.onSendPlacement).toHaveBeenCalledTimes(1);
-    clickButton(view, 'Preview Placement Test');
-    expect(props.onPreviewPlacementTest).toHaveBeenCalledTimes(1);
+    expect(view.root.findByType('iframe').props.src).toBe('/welcome-test/demo?embed=1');
+    expect(props.onPreviewPlacementTest).not.toHaveBeenCalled();
   });
 
   it('keeps homework, flashcards and the full tour on their existing destinations', () => {

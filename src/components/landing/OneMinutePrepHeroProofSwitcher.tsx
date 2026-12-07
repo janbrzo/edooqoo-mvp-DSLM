@@ -15,13 +15,13 @@ import {
   Mic,
   Play,
   RotateCcw,
-  Send,
   UserRound,
   Volume2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import TeacherFilmPlayer from '@/components/landing/TeacherFilmPlayer';
+import PlacementLiveTestEmbed from '@/components/placement/PlacementLiveTestEmbed';
 
 const EXAMPLE_WORKSHEET_TOPIC = 'Cross-Cultural Negotiations in Tech';
 const previewBodyClass = 'flex min-h-[744px] flex-col sm:min-h-[604px]';
@@ -75,53 +75,6 @@ const WorksheetPreview = ({ onGenerateWorksheet }: { onGenerateWorksheet: (topic
     <Button className={previewCtaClass} onClick={() => onGenerateWorksheet(EXAMPLE_WORKSHEET_TOPIC)}>
       Generate Worksheet on this Topic<ArrowDown className="h-4 w-4" />
     </Button>
-  </div>
-);
-
-const SkillBar = ({ label, level, value, attention = false }: { label: string; level: string; value: number; attention?: boolean }) => (
-  <div>
-    <div className="mb-1.5 flex items-center justify-between gap-3 text-xs">
-      <span className="font-medium text-foreground">{label}</span>
-      <span className={attention ? 'font-semibold text-primary' : 'text-muted-foreground'}>{level}</span>
-    </div>
-    <div className="h-1.5 overflow-hidden rounded-full bg-primary/10" aria-hidden="true">
-      <div className="h-full rounded-full bg-primary" style={{ width: `${value}%` }} />
-    </div>
-  </div>
-);
-
-const PlacementTestPreview = ({ onPreviewPlacementTest, onSendPlacement }: { onPreviewPlacementTest: () => void; onSendPlacement: () => void }) => (
-  <div className={previewBodyClass}>
-    <div className="border-b border-border pb-4">
-      <p className="text-xs font-semibold uppercase text-primary">Example placement report</p>
-      <h2 className="mt-1.5 text-xl font-bold leading-tight text-foreground">Marta's starting point</h2>
-      <p className="mt-1 text-xs text-muted-foreground">Senior Product Manager · Illustrative result</p>
-    </div>
-    <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-primary/5 p-4">
-      <div className="min-w-0"><p className="text-sm font-semibold text-foreground">Overall profile</p><p className="mt-1 text-xs leading-5 text-muted-foreground">B2 Upper-Intermediate</p></div>
-      <div className="text-right"><span className="block text-2xl font-bold text-primary">B2</span><span className="text-xs font-medium text-muted-foreground">48/54</span></div>
-    </div>
-    <div className="mt-4 space-y-3" aria-label="Example skill profile">
-      <SkillBar label="Grammar" level="B2+" value={82} />
-      <SkillBar label="Vocabulary" level="B2" value={75} />
-      <SkillBar label="Speaking gap" level="B1 · 33%" value={33} attention />
-      <SkillBar label="Listening" level="C1" value={90} />
-    </div>
-    <div className="my-4 rounded-2xl border border-border bg-background p-4">
-      <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground"><ClipboardCheck className="h-4 w-4 text-primary" />Suggested learning goals</h3>
-      <ul className="mt-2 space-y-2 text-sm leading-5 text-muted-foreground">
-        <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />Pitching proposals to global leadership</li>
-        <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />Diplomatic disagreement in sprint reviews</li>
-      </ul>
-    </div>
-    <div className="mt-auto grid gap-2">
-      <Button className={`${previewCtaClass} mt-0`} onClick={onSendPlacement}>
-        Send Placement to Student<Send className="h-4 w-4" />
-      </Button>
-      <Button variant="outline" className="h-auto min-h-11 w-full whitespace-normal rounded-full px-4 py-2.5" onClick={onPreviewPlacementTest}>
-        Preview Placement Test<ArrowRight className="h-4 w-4" />
-      </Button>
-    </div>
   </div>
 );
 
@@ -244,7 +197,11 @@ const OneMinutePrepHeroProofSwitcher: React.FC<OneMinutePrepHeroProofSwitcherPro
       </TabsList>
       <div className="mt-3 min-h-[800px] rounded-3xl border border-border bg-card/90 p-5 shadow-lg sm:min-h-[660px] sm:p-6">
         <TabsContent value="worksheet" className="mt-0"><WorksheetPreview onGenerateWorksheet={onGenerateWorksheet} /></TabsContent>
-        <TabsContent value="test" className="mt-0"><PlacementTestPreview onPreviewPlacementTest={onPreviewPlacementTest} onSendPlacement={onSendPlacement} /></TabsContent>
+        <TabsContent value="test" className="mt-0">
+          <div className="h-[744px] sm:h-[604px]">
+            <PlacementLiveTestEmbed variant="embedded" showSendAction onSendPlacement={onSendPlacement} />
+          </div>
+        </TabsContent>
         <TabsContent value="homework" className="mt-0"><HomeworkPreview /></TabsContent>
         <TabsContent value="flashcards" className="mt-0"><FlashcardsPreview /></TabsContent>
         <TabsContent value="film" className="mt-0"><FilmPreview /></TabsContent>

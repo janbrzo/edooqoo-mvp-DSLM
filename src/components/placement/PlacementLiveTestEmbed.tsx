@@ -62,7 +62,7 @@ export const PlacementLiveTestEmbed: React.FC<PlacementLiveTestEmbedProps> = ({
       loading="lazy"
       allow="microphone; autoplay"
       className={variant === 'embedded'
-        ? 'h-[600px] w-full shrink-0 border-0 bg-card sm:h-[500px]'
+        ? 'min-h-0 w-full flex-1 border-0 bg-card'
         : 'h-[700px] w-full border-0 bg-card lg:h-[590px]'}
     />
     {showSendAction && (
