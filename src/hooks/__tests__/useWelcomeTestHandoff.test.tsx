@@ -217,3 +217,66 @@ describe('placement instructions on resume', () => {
     expect(shouldShowPlacementInstructions({ ...fresh, sectionIndex: 2 })).toBe(false);
   });
 });
+
+describe('embedded preview handoff with the real public-session hook', () => {
+  function mountPreview() {
+    renderer = create(<><Probe /><PlacementLiveTestEmbed variant="embedded" showSendAction /></>, {
+      createNodeMock: node => node.type === 'iframe' ? { contentWindow: frameWindow } : null,
+    });
+    frameWindow.addEventListener(PUBLIC_PLACEMENT_FLUSH_EVENT, event => {
+      const detail = (event as CustomEvent<{ received: boolean; saved: boolean }>).detail;
+      detail.received = true;
+      detail.saved = session().flushPublicSession();
+    });
+  }
+
+  function openFullTest(preventDefault: ReturnType<typeof vi.fn>) {
+    if (!renderer) throw new Error('Preview not mounted');
+    const link = renderer.root.findAllByType('a').find(node => node.props.href === '/welcome-test/demo');
+    if (!link) throw new Error('Full test action missing');
+    link.props.onClick({ type: 'click', button: 0, preventDefault });
+  }
+
+  it('persists the latest typed answer through the embedded link before autosave and restores its position', async () => {
+    await act(async () => { mountPreview(); });
+    await act(async () => { await session().goToQuestionInSection(3, 2); });
+    const answer = 'I need to explain project risks clearly in English.';
+    const preventDefault = vi.fn();
+    act(() => {
+      session().saveAnswer('wt_q41', answer);
+      openFullTest(preventDefault);
+      expect(loadPublicPlacementSession()?.answers.wt_q41).toBe(answer);
+      expect(loadPublicPlacementSession()?.currentSectionIndex).toBe(3);
+      expect(loadPublicPlacementSession()?.currentQuestionIndex).toBe(2);
+    });
+    expect(preventDefault).not.toHaveBeenCalled();
+    const questionId = session().currentQuestion?.id;
+    await act(async () => { renderer?.unmount(); renderer = create(<Probe />); });
+    expect(session().answers.wt_q41).toBe(answer);
+    expect(session().currentSectionIndex).toBe(3);
+    expect(session().currentQuestionIndex).toBe(2);
+    expect(session().currentQuestion?.id).toBe(questionId);
+    expect(boundary.rpc).not.toHaveBeenCalled();
+  });
+
+  it('uses the actual storage-failure result to block the embedded link and keeps the pending answer for retry', async () => {
+    await act(async () => { mountPreview(); });
+    const originalStorage = localStorage;
+    vi.stubGlobal('localStorage', {
+      getItem: originalStorage.getItem,
+      setItem: () => { throw new Error('Storage denied'); },
+      removeItem: originalStorage.removeItem,
+    });
+    const answer = 'Keep this answer until browser storage is available.';
+    const preventDefault = vi.fn();
+    act(() => { session().saveAnswer('wt_q41', answer); openFullTest(preventDefault); });
+    expect(preventDefault).toHaveBeenCalledTimes(1);
+    expect(session().publicStorageError).not.toBeNull();
+    expect(session().answers.wt_q41).toBe(answer);
+    vi.stubGlobal('localStorage', originalStorage);
+    act(() => { openFullTest(preventDefault); });
+    expect(preventDefault).toHaveBeenCalledTimes(1);
+    expect(loadPublicPlacementSession()?.answers.wt_q41).toBe(answer);
+    expect(boundary.rpc).not.toHaveBeenCalled();
+  });
+});

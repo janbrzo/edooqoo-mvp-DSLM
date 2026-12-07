@@ -78,6 +78,26 @@ describe('landing product proof actions', () => {
     expect(props.onSendPlacement).toHaveBeenCalledTimes(1);
     expect(view.root.findByType('iframe').props.src).toBe('/welcome-test/demo?embed=1');
     expect(props.onPreviewPlacementTest).not.toHaveBeenCalled();
+    expect(props.onGenerateWorksheet).not.toHaveBeenCalled();
+  });
+
+  it('does not send a test, open a dialog or generate a worksheet when switching previews', () => {
+    const { view, props } = mount();
+    for (const tab of ['Placement Test', 'Worksheet', 'Placement Test', 'Homework', 'Flashcards', '1-Minute Loop', 'Placement Test']) {
+      clickButton(view, tab);
+    }
+    expect(props.onSendPlacement).not.toHaveBeenCalled();
+    expect(props.onPreviewPlacementTest).not.toHaveBeenCalled();
+    expect(props.onGenerateWorksheet).not.toHaveBeenCalled();
+  });
+
+  it('preserves the existing preview callback fallback when no send callback is supplied', () => {
+    const { view, props } = mount({ onSendPlacement: undefined });
+    clickButton(view, 'Placement Test');
+    expect(props.onPreviewPlacementTest).not.toHaveBeenCalled();
+    clickButton(view, 'Send to student');
+    expect(props.onPreviewPlacementTest).toHaveBeenCalledTimes(1);
+    expect(props.onGenerateWorksheet).not.toHaveBeenCalled();
   });
 
   it('keeps homework, flashcards and the full tour on their existing destinations', () => {
