@@ -12,6 +12,7 @@ import FeatureWorkflowMap from '@/components/features/FeatureWorkflowMap';
 import FeatureReferenceLink from '@/components/features/FeatureReferenceLink';
 import { QuickSendPlacementForm } from '@/components/landing/QuickSendPlacementForm';
 import { ClipboardCheck, Brain, Route, Mic, Send } from 'lucide-react';
+import { FEATURE_PLACEMENT_TEST_JSON_LD, FEATURE_PLACEMENT_TEST_SEO } from '@/constants/featurePlacementTestSeo';
 
 const QuickSendSection = () => (
   <section id="send-test" aria-labelledby="send-test-heading" className="px-4 py-12 md:py-16">
@@ -100,8 +101,10 @@ const faqItems = [
 
 const FeaturePlacementTest: React.FC = () => (
   <FeaturePageLayout
-    title="Placement Test in Your Tutor Account: Baseline and DSLM | Edooqoo"
-    metaDescription="How the Edooqoo Placement Test works inside a tutor account: results become the student profile, DSLM baseline and learning path for teacher review."
+    title={FEATURE_PLACEMENT_TEST_SEO.title}
+    metaDescription={FEATURE_PLACEMENT_TEST_SEO.description}
+    path={FEATURE_PLACEMENT_TEST_SEO.path}
+    jsonLd={FEATURE_PLACEMENT_TEST_JSON_LD}
   >
     <FeatureHero
       badge="About 65 Questions"

@@ -12,6 +12,13 @@ Lean task list. Details live in `docs/` and `.lovable/plan/`.
 - [ ] Three Stripe return fulfillment findings: require approval of webhook-only fulfillment and the pending-payment recovery behavior before removing the current return-page fallback.
 - [ ] Anonymous worksheet claims and two learner-score findings: require approval of ownership proof for legacy unowned worksheets and server-authoritative score behavior, including self-rated flashcard reviews.
 
+## Account Placement Test feature page
+
+- [x] Step 1/4: dedicated account-workflow metadata (58-character full title, 152-character description) and BreadcrumbList/SoftwareApplication entities, self canonical through opt-in PageSeo in FeaturePageLayout, no FAQPage or invented ratings/pricing. No nonexistent `/features` breadcrumb target. Scoped static-fallback cleanup avoids duplicate route tags and preserves legacy metadata handling. Eleven focused tests, SEO audit and automatic build passed; desktop 1423px/mobile 390px verified single canonical/description/og:url, legacy feature navigation and Back with no page errors. Visual layout and test mechanics unchanged; the crawler snapshot refresh remains Step 4/4 and live publication is not certified.
+- [ ] Step 2/4: replace the feature-page first section with the real local-only test preview and account-oriented actions.
+- [ ] Step 3/4: teacher-reviewed account workflow, grounded comparison and fictional profile preview, with public-tool and citation-reference links preserved.
+- [ ] Step 4/4: full regression, SEO/content audits, refreshed prerendered snapshot and desktop/mobile browser verification; publication remains separate.
+
 ## Homepage live placement preview
 
 - [x] Step 1/4: prepare `PlacementLiveTestEmbed` with the default unchanged card, a borderless embedded variant with fixed responsive frame heights, and an opt-in teacher send action (callback or public send page). Twenty-three focused tests passed; desktop 1251px/mobile 390px verified the existing preview answer -> full-screen saved-answer handoff with zero page errors and unchanged 590px/700px frame heights. Automatic build OK. The new variant is not mounted on the homepage yet, so its final tab layout remains Step 2/4.
