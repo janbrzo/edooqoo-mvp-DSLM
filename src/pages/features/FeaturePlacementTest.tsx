@@ -2,7 +2,8 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import FeaturePageLayout from '@/components/features/FeaturePageLayout';
 import FeatureBenefits from '@/components/features/FeatureBenefits';
-import FeatureSteps from '@/components/features/FeatureSteps';
+import PlacementAccountWorkflowSteps from '@/components/features/PlacementAccountWorkflowSteps';
+import PlacementComparisonMatrix from '@/components/features/PlacementComparisonMatrix';
 import FeatureFAQ from '@/components/features/FeatureFAQ';
 import FeatureCTA from '@/components/features/FeatureCTA';
 import DSLMBadge from '@/components/features/DSLMBadge';
@@ -22,7 +23,7 @@ const QuickSendSection = () => (
         <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
           <Send className="h-3.5 w-3.5" />Free, no account needed
         </span>
-        <h2 id="send-test-heading" className="text-2xl font-bold text-foreground md:text-3xl">Send the placement test to your student now</h2>
+        <h2 id="send-test-heading" className="text-2xl font-bold text-foreground md:text-3xl">No account yet? Send the placement test now</h2>
         <p className="text-sm leading-6 text-muted-foreground">
           Enter your student's first name and your email. You get a test link to share, and the full CEFR report arrives in your inbox when your student finishes.
         </p>
@@ -32,64 +33,11 @@ const QuickSendSection = () => (
   </section>
 );
 
-const PlacementTestMockup = () => (
-  <div className="p-6 md:p-8 space-y-5">
-    <div className="flex items-center justify-between text-sm">
-      <div>
-        <div className="font-semibold text-foreground">Placement Test Results</div>
-        <div className="text-xs text-muted-foreground">Anna Chen · Completed Apr 12, 2026</div>
-      </div>
-      <span className="bg-primary/10 text-primary border border-primary/20 rounded-full px-3 py-1 text-xs font-bold">C1</span>
-    </div>
-
-    {/* CEFR Scale */}
-    <div className="flex gap-1">
-      {['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map((l, i) => (
-        <div key={l} className={`flex-1 py-2 rounded-lg text-center text-xs font-semibold border ${i === 4 ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted/40 text-muted-foreground border-border'}`}>
-          {l}
-        </div>
-      ))}
-    </div>
-
-    {/* Skill breakdown */}
-    <div className="space-y-2">
-      {[
-        { skill: 'Grammar', score: 82, level: 'C1' },
-        { skill: 'Vocabulary', score: 78, level: 'B2+' },
-        { skill: 'Reading', score: 88, level: 'C1' },
-        { skill: 'Listening', score: 71, level: 'B2' },
-        { skill: 'Speaking', score: 85, level: 'C1' },
-      ].map(s => (
-        <div key={s.skill} className="flex items-center gap-3">
-          <span className="w-20 text-xs text-foreground">{s.skill}</span>
-          <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
-            <div className="h-full bg-primary rounded-full" style={{ width: `${s.score}%` }} />
-          </div>
-          <span className="text-xs font-mono text-muted-foreground w-8">{s.score}%</span>
-          <span className="text-xs font-semibold text-primary w-8">{s.level}</span>
-        </div>
-      ))}
-    </div>
-
-    {/* AI Summary */}
-    <div className="bg-primary/5 border border-primary/10 rounded-xl p-4 text-xs text-foreground">
-      <span className="font-semibold">AI Summary:</span> Strong overall C1 profile with particular strength in reading comprehension. Listening is the weakest area (B2 level). Recommended path: <span className="font-semibold text-primary">Guided</span>, focus on listening skills while maintaining C1 areas.
-    </div>
-  </div>
-);
-
 const benefits = [
   { icon: ClipboardCheck, title: 'adaptive assessment of 63 to 72 questions', description: 'Multi-skill, CEFR-oriented diagnostic covering grammar, vocabulary, reading, listening, and speaking.' },
   { icon: Brain, title: 'AI-generated profile input', description: 'Detailed learning profile with per-skill CEFR indicators, strengths, weaknesses, and pacing context for teacher review.' },
   { icon: Route, title: 'Roadmap starting point', description: 'Results can initialize profile context, skill scores, confidence signals, and a starting point for pacing and roadmap review.' },
   { icon: Mic, title: 'Speaking & listening', description: 'Not just grammar and vocabulary: the test includes audio comprehension and speaking tasks for a complete assessment.' },
-];
-
-const steps = [
-  { number: 1, title: 'Send the test link', description: 'Use the form above or your dashboard to create a unique test link for your new student. They can take it on any device: phone, tablet, or computer.' },
-  { number: 2, title: 'Student completes 63 to 72 questions', description: '20-30 minutes. Questions cover grammar, vocabulary, reading, listening, and speaking sections across CEFR-oriented difficulty bands.' },
-  { number: 3, title: 'AI analyzes results', description: 'AI evaluates answers including open-ended speaking tasks and generates a detailed learning profile for teacher review.' },
-  { number: 4, title: 'You review the profile', description: 'See the breakdown: strengths, weaknesses, confidence levels, and starting profile context. Test results become a starting input for DSLM.' },
 ];
 
 const faqItems = [
@@ -154,11 +102,12 @@ const FeaturePlacementTest: React.FC = () => {
       </div>
     </section>
 
+    <PlacementAccountWorkflowSteps />
+    <PlacementComparisonMatrix />
     <QuickSendSection />
     <FeatureWorkflowMap activeKey="placement-test" />
     <DSLMBadge feature="Placement Test" description="Test results can initialize the student's DSLM profile and provide baseline context before the first recurring prep cycle." />
     <FeatureBenefits benefits={benefits} />
-    <FeatureSteps steps={steps} />
     <FeatureFAQ items={faqItems} />
     <FeatureReferenceLink
       href="/english-placement-test-for-private-tutors.html"
