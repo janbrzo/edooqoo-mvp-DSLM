@@ -17,7 +17,7 @@
   "counts": {
     "routes": 96,
     "pageModules": 90,
-    "componentModules": 432,
+    "componentModules": 435,
     "hookModules": 113,
     "contextModules": 1,
     "serviceModules": 19,
@@ -2209,7 +2209,9 @@
         "edgeFunctions": [],
         "fetchTargets": []
       },
-      "hooks": [],
+      "hooks": [
+        "useLocation"
+      ],
       "userActions": [],
       "navigateTargets": []
     },
@@ -8300,7 +8302,9 @@
       ],
       "props": [],
       "state": [],
-      "hooks": [],
+      "hooks": [
+        "useLocation"
+      ],
       "actions": [],
       "navigateTargets": [],
       "dataDependencies": {
@@ -8311,20 +8315,17 @@
       },
       "storage": [],
       "userFacingText": [
-        ", focus on listening skills while maintaining C1 areas.",
-        "AI Summary:",
-        "Anna Chen · Completed Apr 12, 2026",
         "Enter your student's first name and your email. You get a test link to share, and the full CEFR report arrives in your inbox when your student finishes.",
+        "For adult 1:1 English tutors",
         "Free, no account needed",
         "Full guide: English placement test for private tutors",
-        "Guided",
         "No account yet? Send a free placement test",
-        "Placement Test Results",
-        "Placement Test in Your Tutor Account: Baseline and DSLM | Edooqoo",
-        "Placement Test profile summary with level assessment, skill scores, and preferences",
-        "Placement Test question screen with sections and progress",
-        "Send the placement test to your student now",
-        "Strong overall C1 profile with particular strength in reading comprehension. Listening is the weakest area (B2 level). Recommended path:"
+        "No account yet? Send the placement test now",
+        "No credit card required. You review the results before planning lessons.",
+        "Placement Test in your tutor account",
+        "Start Free Trial with Placement Test",
+        "Turn a new student's English assessment into a starting point for lesson one. Send the test from your account, review the AI analysis and learner profile, then use their DSLM skill baseline to guide your lesson preparation.",
+        "Use our free public placement test"
       ],
       "userFacingBehavior": {
         "actionHandlers": [],
@@ -21824,6 +21825,16 @@
               "optional": false
             },
             {
+              "name": "path",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "jsonLd",
+              "type": "Record<string, unknown>[]",
+              "optional": true
+            },
+            {
               "name": "children",
               "type": "React.ReactNode",
               "optional": false
@@ -21833,7 +21844,8 @@
       ],
       "state": [],
       "hooks": [
-        "useEffect"
+        "useEffect",
+        "useLayoutEffect"
       ],
       "actions": [],
       "navigateTargets": [],
@@ -22065,6 +22077,77 @@
       }
     },
     {
+      "path": "src/components/features/PlacementAccountWorkflowSteps.tsx",
+      "domain": "features",
+      "purpose": "Implements Placement Account Workflow Steps behavior in the features domain.",
+      "exports": [
+        "PlacementAccountWorkflowSteps"
+      ],
+      "props": [],
+      "state": [],
+      "hooks": [],
+      "actions": [],
+      "navigateTargets": [],
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "storage": [],
+      "userFacingText": [
+        "AI summary for your review:",
+        "From test link to a student profile you can teach from",
+        "Illustrative example.",
+        "In your tutor account",
+        "Lesson suggestions",
+        "Placement Test results",
+        "Suggested",
+        "The test is the first entry in the student's profile. You stay in charge of the level and of every lesson.",
+        "is a fictional learner, and the numbers are not real results."
+      ],
+      "userFacingBehavior": {
+        "actionHandlers": [],
+        "navigationTargets": []
+      }
+    },
+    {
+      "path": "src/components/features/PlacementComparisonMatrix.tsx",
+      "domain": "features",
+      "purpose": "Implements Placement Comparison Matrix behavior in the features domain.",
+      "exports": [
+        "PlacementComparisonMatrix"
+      ],
+      "props": [],
+      "state": [],
+      "hooks": [],
+      "actions": [],
+      "navigateTargets": [],
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "storage": [],
+      "userFacingText": [
+        "A level-check call, a PDF or Word test and the Placement Test in a tutor account, compared by time, skills, level decision, storage and next step",
+        "Comparison of ways to assess a new student",
+        "Each approach answers a different need. Many tutors keep a short intro call to meet the student and use the test for evidence across skills.",
+        "Level-check call",
+        "PDF or Word test",
+        "Placement Test in your account",
+        "Placement Test in your account vs a level-check call or a PDF test",
+        "The Placement Test is a teaching diagnostic, not an official certificate. Its suggested level is for your review.",
+        "Ways to assess a new student",
+        "What to consider"
+      ],
+      "userFacingBehavior": {
+        "actionHandlers": [],
+        "navigationTargets": []
+      }
+    },
+    {
       "path": "src/components/features/RelatedFeatures.tsx",
       "domain": "features",
       "purpose": "Implements Related Features behavior in the features domain.",
@@ -22097,6 +22180,31 @@
       "userFacingText": [
         "Explore More Features"
       ],
+      "userFacingBehavior": {
+        "actionHandlers": [],
+        "navigationTargets": []
+      }
+    },
+    {
+      "path": "src/components/features/__tests__/featurePlacementTestHero.test.tsx",
+      "domain": "features",
+      "purpose": "Implements feature Placement Test Hero behavior in the features domain.",
+      "exports": [],
+      "props": [],
+      "state": [],
+      "hooks": [
+        "useLocation"
+      ],
+      "actions": [],
+      "navigateTargets": [],
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "storage": [],
+      "userFacingText": [],
       "userFacingBehavior": {
         "actionHandlers": [],
         "navigationTargets": []
@@ -25799,13 +25907,11 @@
         "/ˈfɒləʊ ʌp/",
         "0:38",
         "1:45",
-        "48/54",
         "85%",
         "AI-assisted evaluation",
         "Adult Business",
         "An unexpected project delay",
         "Audio discussion",
-        "B2 Upper-Intermediate",
         "B2/C1",
         "Business English · Verb phrase",
         "Business vocabulary in context",
@@ -25814,8 +25920,10 @@
         "Connected teaching workflow",
         "Contact someone again after a previous conversation or meeting.",
         "Describe what was happening when the client changed the deadline, and explain how your team responded.",
-        "Diplomatic disagreement in sprint reviews",
-        "Edooqoo product preview"
+        "Edooqoo product preview",
+        "Example audio duration: 1 minute 45 seconds",
+        "Example mastery",
+        "Example smart flashcard"
       ],
       "userFacingBehavior": {
         "actionHandlers": [],
@@ -26828,7 +26936,28 @@
         "PLACEMENT_LIVE_TEST_EMBED_SRC",
         "PlacementLiveTestEmbed"
       ],
-      "props": [],
+      "props": [
+        {
+          "name": "PlacementLiveTestEmbedProps",
+          "fields": [
+            {
+              "name": "variant",
+              "type": "'card' | 'embedded'",
+              "optional": true
+            },
+            {
+              "name": "onSendPlacement",
+              "type": "() => void",
+              "optional": true
+            },
+            {
+              "name": "showSendAction",
+              "type": "boolean",
+              "optional": true
+            }
+          ]
+        }
+      ],
       "state": [],
       "hooks": [],
       "actions": [
@@ -26843,10 +26972,12 @@
       },
       "storage": [],
       "userFacingText": [
+        "Answers are saved in this browser. Continue full screen anytime.",
         "Interactive placement test, student view",
         "Live placement test preview",
         "Live test preview",
         "Open full screen",
+        "Send to student",
         "The real student test. Click through it right here.",
         "Your progress could not be saved. Keep this preview open and allow browser storage before trying again."
       ],
@@ -41721,7 +41852,14 @@
           "edgeFunctions": [],
           "fetchTargets": []
         },
-        "storage": [],
+        "storage": [
+          {
+            "storage": "localStorage",
+            "operation": "removeItem",
+            "key": "PUBLIC_PLACEMENT_STORAGE_KEY",
+            "file": "src/hooks/__tests__/useWelcomeTestHandoff.test.tsx"
+          }
+        ],
         "userFacingText": [],
         "userFacingBehavior": {
           "actionHandlers": [],
@@ -46097,6 +46235,11 @@
             "initial": "null"
           },
           {
+            "value": "publicReloadKey",
+            "setter": "setPublicReloadKey",
+            "initial": "0"
+          },
+          {
             "value": "saveSnapshot",
             "setter": "setSaveSnapshot",
             "initial": "{ state: 'saved', unsaved: 0, hardFailed: false }"
@@ -46122,6 +46265,7 @@
         "actions": [
           "onOnline",
           "onSaved",
+          "onStorage",
           "onVisibility"
         ],
         "navigateTargets": [],
@@ -46171,6 +46315,7 @@
           "actionHandlers": [
             "onOnline",
             "onSaved",
+            "onStorage",
             "onVisibility"
           ],
           "navigationTargets": []
@@ -47557,6 +47702,7 @@
           "setItem"
         ],
         "files": [
+          "src/hooks/__tests__/useWelcomeTestHandoff.test.tsx",
           "src/lib/welcomeTest/__tests__/publicPlacementTest.test.ts",
           "src/lib/welcomeTest/publicPlacementTest.ts"
         ]
@@ -64933,6 +65079,8 @@
           "src/components/seo/ClusterHubPage.tsx",
           "src/components/seo/PageSeo.tsx",
           "src/components/seo/ProgrammaticSeoLayout.tsx",
+          "src/constants/__tests__/featurePlacementTestSeo.test.ts",
+          "src/constants/featurePlacementTestSeo.ts",
           "src/constants/placementTestSeo.ts",
           "src/pages/Blog.tsx",
           "src/pages/CookiePolicy.tsx",

@@ -2,6 +2,8 @@ import "https://deno.land/x/xhr@0.1.0/mod.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { logModelFailure } from "../_shared/modelFailureLogger.ts";
 import { resolveCaller } from "../_shared/auth.ts";
+import { REALTIME_SPEECH_MODEL, RealtimeSpeechError, synthesizeRealtimeSpeech } from "../_shared/realtimeSpeech.ts";
+import { LISTENING_VOICES, toLegacySpeechVoice } from "../_shared/speechText.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -39,8 +41,7 @@ serve(async (req) => {
     }
     
     // Random voice selection
-    const voices = ['alloy', 'echo', 'fable', 'onyx', 'nova', 'shimmer'];
-    const randomVoice = voices[Math.floor(Math.random() * voices.length)];
+    const randomVoice = LISTENING_VOICES[Math.floor(Math.random() * LISTENING_VOICES.length)];
     
     // System prompt
     const systemPrompt = `You are a professional English language audio content creator.
@@ -111,7 +112,9 @@ OUTPUT FORMAT: Return ONLY the spoken text (no JSON, no markdown).`;
     }
     console.log(`✅ [AUDIO] Transcript generated: ${transcript.length} chars`);
 
-    // STEP B: Synthesize speech via /v1/audio/speech with fallback chain
+    // STEP B: Synthesize speech. Primary: Realtime API (reads the transcript word for word,
+    // verified against the spoken transcript). Fallback: the legacy /v1/audio/speech models,
+    // which OpenAI shuts down on 2027-01-06.
     async function generateTTS(model: string): Promise<ArrayBuffer> {
       const r = await fetch("https://api.openai.com/v1/audio/speech", {
         method: "POST",
@@ -121,7 +124,7 @@ OUTPUT FORMAT: Return ONLY the spoken text (no JSON, no markdown).`;
         },
         body: JSON.stringify({
           model,
-          voice: randomVoice,
+          voice: toLegacySpeechVoice(randomVoice),
           input: transcript,
           response_format: "mp3",
         }),
@@ -142,13 +145,30 @@ OUTPUT FORMAT: Return ONLY the spoken text (no JSON, no markdown).`;
     }
 
     let audioBuffer: ArrayBuffer;
-    let ttsModel = "gpt-4o-mini-tts";
+    let ttsModel = REALTIME_SPEECH_MODEL;
     try {
-      audioBuffer = await generateTTS("gpt-4o-mini-tts");
-    } catch (e) {
-      console.warn(`⚠️ [AUDIO] gpt-4o-mini-tts failed, falling back to tts-1:`, (e as Error).message);
-      ttsModel = "tts-1";
-      audioBuffer = await generateTTS("tts-1");
+      const speech = await synthesizeRealtimeSpeech({ apiKey: OPENAI_API_KEY, text: transcript, voice: randomVoice, timeoutMs: 100_000 });
+      audioBuffer = speech.mp3.buffer as ArrayBuffer;
+      console.log(`✅ [AUDIO] Realtime speech: ${speech.chunks} chunks, ~${speech.seconds}s`);
+    } catch (realtimeError) {
+      const message = (realtimeError as Error).message;
+      console.warn(`⚠️ [AUDIO] ${REALTIME_SPEECH_MODEL} failed, falling back to gpt-4o-mini-tts:`, message);
+      await logModelFailure({
+        model: REALTIME_SPEECH_MODEL,
+        provider: "openai",
+        status: realtimeError instanceof RealtimeSpeechError ? realtimeError.status : 500,
+        endpoint: "/v1/realtime",
+        error: message,
+        functionName: "generate-audio",
+      });
+      try {
+        ttsModel = "gpt-4o-mini-tts";
+        audioBuffer = await generateTTS("gpt-4o-mini-tts");
+      } catch (e) {
+        console.warn(`⚠️ [AUDIO] gpt-4o-mini-tts failed, falling back to tts-1:`, (e as Error).message);
+        ttsModel = "tts-1";
+        audioBuffer = await generateTTS("tts-1");
+      }
     }
     console.log(`✅ [AUDIO] TTS generated via ${ttsModel}: ${audioBuffer.byteLength} bytes`);
 

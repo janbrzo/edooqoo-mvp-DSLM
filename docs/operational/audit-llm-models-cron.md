@@ -23,8 +23,8 @@ Source of truth for the model list: `supabase/functions/_shared/modelRegistry.ts
 | `gemini-generate` (3 output tokens, thinking off) | gemini-2.5-flash, gemini-2.5-flash-lite | negligible |
 | `openai-chat` (3 tokens) | gpt-4o-mini, gpt-4.1-2025-04-14 | negligible |
 | `openai-chat-reasoning` (`max_completion_tokens: 1024`, `reasoning_effort: low`; reasoning tokens count against the limit, 16 failed with HTTP 400, and gpt-5.6-terra rejects `minimal`) | gpt-5.6-terra | negligible |
-| `openai-tts` (input "OK") | gpt-4o-mini-tts, tts-1 | negligible |
-| `metadata` (GET model resource) | whisper-1, Vertex gemini-2.5-flash-image, gemini-3.1-flash-image | free |
+| `openai-tts` (input "OK") | gpt-4o-mini-tts, tts-1 (fallback only, shut down 2027-01-06) | negligible |
+| `metadata` (GET model resource) | whisper-1, gpt-realtime-2.1-mini, Vertex gemini-2.5-flash-image, gemini-3.1-flash-image | free |
 
 If the secrets `GEMINI_IMAGE_MODEL` or `GEMINI_DESCRIPTION_MODEL` point to a model that is not in the registry, it is probed too and listed as "Not in registry".
 
