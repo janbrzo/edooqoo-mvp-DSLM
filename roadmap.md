@@ -15,7 +15,7 @@ Lean task list. Details live in `docs/` and `.lovable/plan/`.
 ## Flashcards feature page
 
 - [x] Step 1/4: dedicated product-route metadata and BreadcrumbList/SoftwareApplication entities wired through the existing opt-in FeaturePageLayout; typed four-step workflow, B2/C1 business-vocabulary examples and fit-based comparison data prepared for later integration. Eighteen focused tests and SEO audit passed. Existing visual layout, learner practice and scheduling remain unchanged; crawler snapshot refresh remains Step 4. Anki documentation was accessible; Quizlet's official page returned a CAPTCHA, so no pricing, scheduler or feature-absence claims were introduced and its detailed comparison needs rechecking before Step 3.
-- [ ] Step 2/4: local-only interactive flashcard preview and account-focused first screen with signup return state.
+- [x] Step 2/4: `FlashcardLivePreview` (browser-memory practice, the two real student ratings, intervals from the shared pure `src/lib/flashcards/sm2.ts` now also imported by `useFlashcardLearning`) and the account-focused split first screen with signup return state. Deviation from the plan: two ratings (Again / I Know This), because the real study screen has no Hard or Easy buttons. Existing lower-page copy still names four ratings and is replaced in step 3.
 - [ ] Step 3/4: integrate the account workflow and fit-based comparison; verify the reference destination before adding its link, without changing existing redirects in this step.
 - [ ] Step 4/4: crawler snapshot refresh, full regression, SEO/content audits and desktop/mobile central-flow verification.
 

@@ -3,40 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { LearningCard, ReviewQuality, LearningSessionStats } from '@/types/flashcards';
 import { devLog } from '@/utils/logger';
-
-// SM-2 Algorithm Implementation
-function calculateSM2(
-  quality: ReviewQuality,
-  repetition: number,
-  easinessFactor: number,
-  intervalDays: number
-): { newRepetition: number; newEF: number; newInterval: number } {
-  let newEF = easinessFactor;
-  let newRepetition = repetition;
-  let newInterval = intervalDays;
-
-  if (quality < 2) {
-    // Failed - reset
-    newRepetition = 0;
-    newInterval = 1;
-  } else {
-    // Success
-    if (repetition === 0) {
-      newInterval = 1;
-    } else if (repetition === 1) {
-      newInterval = 6;
-    } else {
-      newInterval = Math.round(intervalDays * easinessFactor);
-    }
-    newRepetition = repetition + 1;
-  }
-
-  // Update easiness factor
-  newEF = easinessFactor + (0.1 - (3 - quality) * (0.08 + (3 - quality) * 0.02));
-  newEF = Math.max(1.3, newEF); // Minimum EF is 1.3
-
-  return { newRepetition, newEF, newInterval };
-}
+import { calculateSM2 } from '@/lib/flashcards/sm2';
 
 export const useFlashcardLearning = (setId: string, learnerEmail: string) => {
   const [cards, setCards] = useState<LearningCard[]>([]);

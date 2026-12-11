@@ -1,6 +1,8 @@
 import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import FeaturePageLayout from '@/components/features/FeaturePageLayout';
-import FeatureHero from '@/components/features/FeatureHero';
+import FlashcardLivePreview from '@/components/features/FlashcardLivePreview';
+import { Button } from '@/components/ui/button';
 import FeatureBenefits from '@/components/features/FeatureBenefits';
 import FeatureSteps from '@/components/features/FeatureSteps';
 import FeatureFAQ from '@/components/features/FeatureFAQ';
@@ -8,53 +10,9 @@ import FeatureCTA from '@/components/features/FeatureCTA';
 import DSLMBadge from '@/components/features/DSLMBadge';
 import RelatedFeatures from '@/components/features/RelatedFeatures';
 import FeatureComparisonTable from '@/components/features/FeatureComparisonTable';
-import FeatureScreenshotFrame from '@/components/features/FeatureScreenshotFrame';
 import FeatureWorkflowMap from '@/components/features/FeatureWorkflowMap';
-import { Brain, Repeat, Zap, Link2 } from 'lucide-react';
+import { ArrowRight, Brain, Check, Layers, Repeat, Zap, Link2 } from 'lucide-react';
 import { FEATURE_FLASHCARDS_JSON_LD, FEATURE_FLASHCARDS_SEO } from '@/constants/featureFlashcardsSeo';
-
-const FlashcardHeroMockup = () => (
-  <div className="p-6 md:p-8">
-    <div className="max-w-md mx-auto">
-      <div className="text-xs text-muted-foreground mb-3 flex items-center justify-between">
-        <span>Business English · B2 · Julia Kowalski</span>
-        <span className="font-mono">Card 5 / 24</span>
-      </div>
-      {/* Card stack */}
-      <div className="relative h-48">
-        <div className="absolute inset-x-4 top-6 bg-primary/5 border border-primary/10 rounded-2xl p-6 shadow-sm">
-          <div className="text-xs text-primary/60 mb-2">Translation</div>
-          <div className="text-lg font-semibold text-primary">to explain in great detail; to give more information</div>
-        </div>
-        <div className="absolute inset-x-0 top-0 bg-card border border-border rounded-2xl p-6 shadow-lg">
-          <div className="text-xs text-muted-foreground mb-2 flex items-center justify-between">
-            <span>Vocabulary · B2</span>
-            <span className="bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded-full font-medium">tap to flip</span>
-          </div>
-          <div className="text-xl font-bold text-foreground">elaborate</div>
-          <div className="text-sm text-muted-foreground italic mt-2">"Could you elaborate on that point?"</div>
-          <div className="flex items-center gap-2 mt-4">
-            <div className="h-1.5 flex-1 bg-muted rounded-full overflow-hidden">
-              <div className="h-full bg-primary rounded-full" style={{ width: '72%' }} />
-            </div>
-            <span className="text-xs text-muted-foreground">72% mastery</span>
-          </div>
-        </div>
-      </div>
-      {/* Rating buttons */}
-      <div className="flex gap-2 mt-6">
-        {[
-          { label: 'Again', color: 'bg-red-100 text-red-700 border-red-200' },
-          { label: 'Hard', color: 'bg-amber-100 text-amber-700 border-amber-200' },
-          { label: 'Good', color: 'bg-green-100 text-green-700 border-green-200' },
-          { label: 'Easy', color: 'bg-blue-100 text-blue-700 border-blue-200' },
-        ].map(b => (
-          <button key={b.label} className={`flex-1 py-2 rounded-lg border text-xs font-medium ${b.color}`}>{b.label}</button>
-        ))}
-      </div>
-    </div>
-  </div>
-);
 
 const ForgettingCurveDiagram = () => (
   <div className="max-w-lg mx-auto">
@@ -109,38 +67,56 @@ const comparisonRows = [
   { feature: 'Bidirectional practice', edooqoo: true, competitors: [true, true] },
 ];
 
-const FeatureFlashcards: React.FC = () => (
+const FeatureFlashcards: React.FC = () => {
+  const location = useLocation();
+  return (
   <FeaturePageLayout
     title={FEATURE_FLASHCARDS_SEO.title}
     metaDescription={FEATURE_FLASHCARDS_SEO.description}
     path={FEATURE_FLASHCARDS_SEO.path}
     jsonLd={FEATURE_FLASHCARDS_JSON_LD}
   >
-    <FeatureHero
-      badge="SM-2"
-      badgeColor="bg-violet-100 text-violet-700 border-violet-200"
-      headline="Vocabulary review that feeds future prep."
-      subheadline="Auto-generate flashcard sets from any worksheet. Students study through their Hub with SM-2 scheduling logic, and each word/card can add vocabulary retention context for the next prep cycle."
-    >
-      <div className="grid gap-4 p-4 md:grid-cols-2">
-        <FeatureScreenshotFrame
-          src="/features/flashcards-sets.png"
-          alt="Flashcard sets page with student-specific cards and study sessions"
-          caption="Teacher view: word/card sets, share actions, and sessions."
-          imageClassName="h-72"
-          objectPosition="center top"
-          loading="eager"
-        />
-        <FeatureScreenshotFrame
-          src="/features/flashcards-create.png"
-          alt="Create Flashcard Set modal with bidirectional card settings"
-          caption="Flashcards can be created manually or from teaching material, then shared with the student."
-          imageClassName="h-72"
-          objectPosition="center top"
-          loading="eager"
-        />
+    <section aria-labelledby="account-flashcards-heading" className="border-b border-border px-4 py-8 md:py-10">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="min-w-0 space-y-6 lg:col-span-6">
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+            <Layers aria-hidden="true" className="h-3.5 w-3.5" />For adult 1:1 English tutors
+          </span>
+          <div className="space-y-4">
+            <h1 id="account-flashcards-heading" className="text-3xl font-bold leading-tight text-foreground md:text-5xl">
+              English flashcards from your lesson vocabulary
+            </h1>
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              Turn the words and phrases from a lesson into a set your adult learner practises between sessions. You review and edit every card, share one link, and see each card's review history before the next lesson.
+            </p>
+          </div>
+          <div className="space-y-3">
+            <Button asChild size="lg" className="h-auto min-h-11 w-full whitespace-normal rounded-full px-5 py-3 text-center sm:w-auto">
+              <Link to="/signup" state={{ from: location.pathname + location.search }}>
+                Start Free Trial with Flashcards<ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </Button>
+            <p className="text-xs text-muted-foreground">No credit card required. You decide which vocabulary goes into each set.</p>
+          </div>
+          <ul className="grid gap-3 border-t border-border pt-5 text-sm text-foreground sm:grid-cols-2">
+            {[
+              'Sets from worksheet vocabulary or your own entries',
+              'Editable terms, meanings and example sentences',
+              'One study link, with optional practice in both directions',
+              'SM-2 scheduling for each card',
+            ].map(item => (
+              <li key={item} className="flex items-start gap-2">
+                <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="min-w-0 lg:col-span-6">
+          <FlashcardLivePreview />
+        </div>
       </div>
-    </FeatureHero>
+    </section>
 
     <FeatureWorkflowMap activeKey="flashcards" />
     <DSLMBadge feature="Flashcards" description="Flashcard work supplies word/card-level vocabulary retention context. It supports future prep without replacing teacher review." />
@@ -178,6 +154,7 @@ const FeatureFlashcards: React.FC = () => (
     <FeatureCTA headline="Build vocabulary continuity between lessons" subheadline="Auto-generate flashcards from your worksheets and use review signals for future prep. Start free." />
     <RelatedFeatures currentPath="/features/flashcards" />
   </FeaturePageLayout>
-);
+  );
+};
 
 export default FeatureFlashcards;
