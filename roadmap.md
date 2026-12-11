@@ -12,6 +12,13 @@ Lean task list. Details live in `docs/` and `.lovable/plan/`.
 - [ ] Three Stripe return fulfillment findings: require approval of webhook-only fulfillment and the pending-payment recovery behavior before removing the current return-page fallback.
 - [ ] Anonymous worksheet claims and two learner-score findings: require approval of ownership proof for legacy unowned worksheets and server-authoritative score behavior, including self-rated flashcard reviews.
 
+## Flashcards feature page
+
+- [x] Step 1/4: dedicated product-route metadata and BreadcrumbList/SoftwareApplication entities wired through the existing opt-in FeaturePageLayout; typed four-step workflow, B2/C1 business-vocabulary examples and fit-based comparison data prepared for later integration. Eighteen focused tests and SEO audit passed. Existing visual layout, learner practice and scheduling remain unchanged; crawler snapshot refresh remains Step 4. Anki documentation was accessible; Quizlet's official page returned a CAPTCHA, so no pricing, scheduler or feature-absence claims were introduced and its detailed comparison needs rechecking before Step 3.
+- [ ] Step 2/4: local-only interactive flashcard preview and account-focused first screen with signup return state.
+- [ ] Step 3/4: integrate the account workflow and fit-based comparison; verify the reference destination before adding its link, without changing existing redirects in this step.
+- [ ] Step 4/4: crawler snapshot refresh, full regression, SEO/content audits and desktop/mobile central-flow verification.
+
 ## Account Placement Test feature page
 
 - [x] Step 1/4: dedicated account-workflow metadata (58-character full title, 152-character description) and BreadcrumbList/SoftwareApplication entities, self canonical through opt-in PageSeo in FeaturePageLayout, no FAQPage or invented ratings/pricing. No nonexistent `/features` breadcrumb target. Scoped static-fallback cleanup avoids duplicate route tags and preserves legacy metadata handling. Eleven focused tests, SEO audit and automatic build passed; desktop 1423px/mobile 390px verified single canonical/description/og:url, legacy feature navigation and Back with no page errors. Visual layout and test mechanics unchanged; the crawler snapshot refresh remains Step 4/4 and live publication is not certified.

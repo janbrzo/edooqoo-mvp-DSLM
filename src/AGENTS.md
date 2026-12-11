@@ -9,6 +9,8 @@ One rule per entry with a one-line why. Moved from the root AGENTS.md.
 
 ## Runtime Safety
 
+- The Flashcards feature page owns metadata in `featureFlashcardsSeo.ts` through the opt-in `FeaturePageLayout` path; future public workflow, comparison and example cards come from `featureFlashcardsContent.ts` without learner IDs or persisted review state, because promotional examples must self-canonicalize and stay isolated from learner evidence and production scheduling.
+
 - The account Placement Test feature page owns metadata and entity IDs in `featurePlacementTestSeo.ts` through `FeaturePageLayout`'s opt-in `PageSeo`; layouts without a path retain their legacy metadata behavior, because the account workflow must self-canonicalize without changing other feature routes or duplicating the public test entity.
 - Account-workflow copy on `/features/placement-test` (steps, the call/PDF comparison and the fictional profile example) lives only in `featurePlacementTestContent.ts` and is compared by fit, with no time-saving numbers, guarantees or model names, because the feature page must stay distinct from the no-account `/placement-test` copy and make only claims the account actually delivers.
 

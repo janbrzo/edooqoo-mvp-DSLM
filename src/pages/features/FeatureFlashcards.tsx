@@ -11,6 +11,7 @@ import FeatureComparisonTable from '@/components/features/FeatureComparisonTable
 import FeatureScreenshotFrame from '@/components/features/FeatureScreenshotFrame';
 import FeatureWorkflowMap from '@/components/features/FeatureWorkflowMap';
 import { Brain, Repeat, Zap, Link2 } from 'lucide-react';
+import { FEATURE_FLASHCARDS_JSON_LD, FEATURE_FLASHCARDS_SEO } from '@/constants/featureFlashcardsSeo';
 
 const FlashcardHeroMockup = () => (
   <div className="p-6 md:p-8">
@@ -110,8 +111,10 @@ const comparisonRows = [
 
 const FeatureFlashcards: React.FC = () => (
   <FeaturePageLayout
-    title="Flashcards for Adult Learners: Spaced Repetition"
-    metaDescription="Auto-generate flashcard sets from any worksheet, with SM-2 spaced repetition and no student app to install. Share a set with your student in one click."
+    title={FEATURE_FLASHCARDS_SEO.title}
+    metaDescription={FEATURE_FLASHCARDS_SEO.description}
+    path={FEATURE_FLASHCARDS_SEO.path}
+    jsonLd={FEATURE_FLASHCARDS_JSON_LD}
   >
     <FeatureHero
       badge="SM-2"
