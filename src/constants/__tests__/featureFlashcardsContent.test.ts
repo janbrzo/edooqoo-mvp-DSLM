@@ -1,5 +1,42 @@
 import { describe, expect, it } from 'vitest';
-import { FLASHCARDS_PREVIEW_CARDS, FLASHCARDS_COMPARISON_SOURCES } from '../featureFlashcardsContent';
+import {
+  ACCOUNT_FLASHCARDS_COMPARISON,
+  ACCOUNT_FLASHCARDS_WORKFLOW,
+  FLASHCARDS_PREVIEW_CARDS,
+  FLASHCARDS_COMPARISON_SOURCES,
+} from '../featureFlashcardsContent';
+
+const accountCopy = [
+  ...ACCOUNT_FLASHCARDS_WORKFLOW.flatMap(step => [step.title, step.description]),
+  ...ACCOUNT_FLASHCARDS_COMPARISON.flatMap(row => [row.aspect, row.account, row.anki, row.quizlet, row.notebook]),
+].join(' ');
+
+describe('account flashcards workflow and comparison content', () => {
+  it('describes four consecutive steps that end with the teacher deciding', () => {
+    expect(ACCOUNT_FLASHCARDS_WORKFLOW.map(step => step.number)).toEqual([1, 2, 3, 4]);
+    expect(ACCOUNT_FLASHCARDS_WORKFLOW[3].description).toMatch(/decide what to revisit/);
+  });
+
+  it('fills every comparison cell and gives each alternative a fair use case', () => {
+    for (const row of ACCOUNT_FLASHCARDS_COMPARISON) {
+      for (const value of [row.aspect, row.account, row.anki, row.quizlet, row.notebook]) expect(value.trim().length).toBeGreaterThan(8);
+    }
+    const fit = ACCOUNT_FLASHCARDS_COMPARISON.find(row => row.aspect === 'A good fit when');
+    expect(fit?.anki).toBeTruthy();
+    expect(fit?.quizlet).toBeTruthy();
+    expect(fit?.notebook).toBeTruthy();
+  });
+
+  it('never names a rating scale the study session does not offer', () => {
+    expect(accountCopy).not.toMatch(/\b(Hard|Good|Easy)\b/);
+    expect(accountCopy).not.toMatch(/four (ratings|buttons|choices)/i);
+  });
+
+  it('makes no time-saving, guarantee, ranking or one-click claims', () => {
+    expect(accountCopy).not.toMatch(/\b\d+\s*(seconds?|minutes?|min|hours?|%)/i);
+    expect(accountCopy).not.toMatch(/guarantee|one[- ]click|automatic(ally)?|better than|best|\u2014/i);
+  });
+});
 
 describe('public flashcard example data boundary', () => {
   it('provides stable unique IDs that cannot be mistaken for persisted UUIDs', () => {

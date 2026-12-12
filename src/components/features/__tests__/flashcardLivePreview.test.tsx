@@ -8,13 +8,11 @@ import { FLASHCARDS_PREVIEW_CARDS } from '@/constants/featureFlashcardsContent';
 
 vi.mock('@/components/features/FeaturePageLayout', () => ({ default: ({ children }: { children: React.ReactNode }) => <main>{children}</main> }));
 vi.mock('@/components/features/FeatureBenefits', () => ({ default: () => null }));
-vi.mock('@/components/features/FeatureSteps', () => ({ default: () => null }));
 vi.mock('@/components/features/FeatureFAQ', () => ({ default: () => null }));
 vi.mock('@/components/features/FeatureCTA', () => ({ default: () => null }));
 vi.mock('@/components/features/DSLMBadge', () => ({ default: () => null }));
 vi.mock('@/components/features/RelatedFeatures', () => ({ default: () => null }));
 vi.mock('@/components/features/FeatureWorkflowMap', () => ({ default: () => null }));
-vi.mock('@/components/features/FeatureComparisonTable', () => ({ default: () => null }));
 
 let renderer: ReactTestRenderer | undefined;
 let currentLocation: ReturnType<typeof useLocation> | undefined;
