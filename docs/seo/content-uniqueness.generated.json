@@ -1466,11 +1466,11 @@
     {
       "route": "/features/flashcards",
       "section": "/features",
-      "words": 469,
+      "words": 878,
       "inSitemap": true,
-      "maxContainment": 0.08,
-      "uniqueShare": 0.905,
-      "nearest": "/features/homework"
+      "maxContainment": 0.043,
+      "uniqueShare": 0.951,
+      "nearest": "/features/student-hub"
     },
     {
       "route": "/features/homework",
@@ -1478,7 +1478,7 @@
       "words": 488,
       "inSitemap": true,
       "maxContainment": 0.083,
-      "uniqueShare": 0.913,
+      "uniqueShare": 0.915,
       "nearest": "/features/live-sessions"
     },
     {

@@ -44,12 +44,12 @@ const FlashcardComparisonMatrix: React.FC = () => (
       <p className="mt-3 max-w-3xl text-xs leading-5 text-muted-foreground">
         Anki and Quizlet are described from their own public pages, checked December 2026:{' '}
         {FLASHCARDS_COMPARISON_SOURCES.map((source, index) => (
-          <React.Fragment key={source.url}>
+          <span key={source.url}>
             {index > 0 && ', '}
             <a href={source.url} target="_blank" rel="noopener noreferrer nofollow" className="underline underline-offset-2 hover:text-foreground">
               {source.name}
             </a>
-          </React.Fragment>
+          </span>
         ))}
         . Their features and plans can change, so check them before you decide.
       </p>
