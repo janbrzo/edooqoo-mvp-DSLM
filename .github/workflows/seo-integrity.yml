@@ -83,6 +83,9 @@ jobs:
       - name: Placement report service and HTTP boundary tests
         run: deno test --config supabase/functions/public-placement-report/deno.json --allow-net --allow-env --allow-read --allow-sys supabase/functions/public-placement-report/*_test.ts
 
+      - name: Public flashcards HTTP boundary tests
+        run: deno test --config supabase/functions/public-flashcards/deno.json --allow-net --allow-env --allow-read --allow-sys supabase/functions/public-flashcards/*_test.ts
+
       - name: Full SEO production build
         run: npm run build:seo
 

@@ -12,6 +12,14 @@ Lean task list. Details live in `docs/` and `.lovable/plan/`.
 - [ ] Three Stripe return fulfillment findings: require approval of webhook-only fulfillment and the pending-payment recovery behavior before removing the current return-page fallback.
 - [ ] Anonymous worksheet claims and two learner-score findings: require approval of ownership proof for legacy unowned worksheets and server-authoritative score behavior, including self-rated flashcard reviews.
 
+## Public flashcards generator (`/flashcards`, homepage tab)
+
+- [x] Step 1/4: no-account generator backend and form. Isolated service-only `public_flashcard_sets` table (30-day link), `public-flashcards` Edge Function (create with one bounded `chat-lightweight` call, get without emails, send with at most 3 sends per set), shared pure `_shared/publicFlashcards.ts` contract, `publicFlashcardsApi.ts` and `QuickSendFlashcardsForm` (words separated by commas or semicolons, Generate flashcard set, automatic link copy, Send to student). 19 Vitest and 12 Deno cases; live anonymous create returned real cards and ignored an embedded instruction. The form is not mounted yet. Real email delivery was not exercised.
+- [ ] Step 2/4: `FlashcardLivePreview` accepts generated cards (nullable CEFR and example), the student study page for `/flashcards/shared/:token` (links created in step 1 open nothing until then), and the homepage Flashcards tab replaced by the live preview.
+- [ ] Step 3/4: public `/flashcards` page with the split generator and preview.
+- [ ] Step 4/4: SEO registration, snapshot and full regression.
+- [ ] Open decision: whether the tutor should receive the student's review summary by email (the account bridge comparable to the placement result); today the tutor only gets a copy of the link.
+
 ## Flashcards feature page
 
 - [x] Step 1/4: dedicated product-route metadata and BreadcrumbList/SoftwareApplication entities wired through the existing opt-in FeaturePageLayout; typed four-step workflow, B2/C1 business-vocabulary examples and fit-based comparison data prepared for later integration. Eighteen focused tests and SEO audit passed. Existing visual layout, learner practice and scheduling remain unchanged; crawler snapshot refresh remains Step 4. Anki documentation was accessible; Quizlet's official page returned a CAPTCHA, so no pricing, scheduler or feature-absence claims were introduced and its detailed comparison needs rechecking before Step 3.

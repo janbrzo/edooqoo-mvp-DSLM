@@ -48,3 +48,6 @@ verify_jwt = false
 
 [functions.public-placement-report]
 verify_jwt = false
+
+[functions.public-flashcards]
+verify_jwt = false

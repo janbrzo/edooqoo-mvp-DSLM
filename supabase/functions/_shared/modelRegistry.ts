@@ -132,8 +132,8 @@ export const MODEL_REGISTRY: ModelRegistryEntry[] = [
     provider: "google",
     role: "chat-lightweight",
     gatewayFallbackRole: "chat-fallback",
-    useCase: "Short flashcard translation and fallback image description (low latency, low cost).",
-    consumers: ["translate-flashcard", "generate-image"],
+    useCase: "Short flashcard translation, public flashcard definitions and fallback image description (low latency, low cost).",
+    consumers: ["translate-flashcard", "generate-image", "public-flashcards"],
     probe: "gemini-generate",
     lifecycle: {
       shutdownDate: null,

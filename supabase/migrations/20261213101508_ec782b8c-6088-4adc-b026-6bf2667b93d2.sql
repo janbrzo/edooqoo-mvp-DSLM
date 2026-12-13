@@ -1,0 +1,1 @@
+CREATE POLICY "Service only: no client access" ON public.public_flashcard_sets FOR ALL TO anon, authenticated USING (false) WITH CHECK (false);

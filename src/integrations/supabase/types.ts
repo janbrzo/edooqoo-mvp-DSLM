@@ -2672,6 +2672,49 @@ export type Database = {
         }
         Relationships: []
       }
+      public_flashcard_sets: {
+        Row: {
+          cards: NonNullable<Json>
+          created_at: string
+          expires_at: string
+          id: string
+          send_count: number
+          sent_at: string | null
+          share_token: string
+          student_email: string | null
+          student_name: string | null
+          teacher_email: string | null
+          teacher_name: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          cards: NonNullable<Json>
+          created_at?: string
+          expires_at: string
+          id?: string
+          send_count?: number
+          sent_at?: string | null
+          share_token: string
+          student_email?: string | null
+          student_name?: string | null
+          teacher_email?: string | null
+          teacher_name?: string | null
+        }
+        Update: {
+          cards?: NonNullable<Json>
+          created_at?: string
+          expires_at?: string
+          id?: string
+          send_count?: number
+          sent_at?: string | null
+          share_token?: string
+          student_email?: string | null
+          student_name?: string | null
+          teacher_email?: string | null
+          teacher_name?: string | null
+        }
+        Relationships: []
+      }
       public_placement_invites: {
         Row: {
           completed_at: string | null
