@@ -26,6 +26,7 @@ const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Profile = lazy(() => import("./pages/Profile"));
 const StudentPage = lazy(() => import("./pages/StudentPage"));
 const PlacementReportPage = lazy(() => import("./pages/PlacementReportPage"));
+const PublicFlashcardSetPage = lazy(() => import("./pages/PublicFlashcardSetPage"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
@@ -167,6 +168,7 @@ const App = () => (
               <Route path="/worksheet-expired" element={<WorksheetExpiredPage />} />
               <Route path="/homework/:token" element={<HomeworkPage />} />
               <Route path="/homework/:id/review" element={<HomeworkReviewPage />} />
+              <Route path="/flashcards/shared/:token" element={<PublicFlashcardSetPage />} />
               <Route path="/flashcards/:token" element={<FlashcardsLearning />} />
               <Route path="/my-flashcards/:studentEmail" element={<StudentPortal />} />
               <Route path="/test/:token" element={<StudentTestPage />} />

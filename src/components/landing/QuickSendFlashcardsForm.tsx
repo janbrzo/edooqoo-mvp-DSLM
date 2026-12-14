@@ -20,13 +20,15 @@ interface QuickSendFlashcardsFormProps {
   onGenerated?: (set: PublicFlashcardSet) => void;
   /** Called when the teacher goes back to edit the words, so the page can restore its example. */
   onReset?: () => void;
+  /** A set generated earlier on this page, so reopening the form keeps its link. */
+  initialSet?: PublicFlashcardSet | null;
 }
 
 /** Lets a teacher without an account turn lesson vocabulary into a shareable flashcard set. */
-export function QuickSendFlashcardsForm({ onGenerated, onReset }: QuickSendFlashcardsFormProps) {
+export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = null }: QuickSendFlashcardsFormProps) {
   const [words, setWords] = useState('');
   const [generating, setGenerating] = useState(false);
-  const [set, setSet] = useState<PublicFlashcardSet | null>(null);
+  const [set, setSet] = useState<PublicFlashcardSet | null>(initialSet);
   const [copied, setCopied] = useState(false);
   const [studentName, setStudentName] = useState('');
   const [studentEmail, setStudentEmail] = useState('');

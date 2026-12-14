@@ -1,5 +1,5 @@
 import React from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 import { Link, MemoryRouter, useLocation } from 'react-router-dom';
 import FlashcardLivePreview from '@/components/features/FlashcardLivePreview';
@@ -13,6 +13,19 @@ vi.mock('@/components/features/FeatureCTA', () => ({ default: () => null }));
 vi.mock('@/components/features/DSLMBadge', () => ({ default: () => null }));
 vi.mock('@/components/features/RelatedFeatures', () => ({ default: () => null }));
 vi.mock('@/components/features/FeatureWorkflowMap', () => ({ default: () => null }));
+
+const memoryStorage = () => {
+  const data = new Map<string, string>();
+  return {
+    get length() { return data.size; },
+    getItem: (key: string) => data.get(key) ?? null,
+    setItem: (key: string, value: string) => { data.set(key, value); },
+    removeItem: (key: string) => { data.delete(key); },
+    clear: () => data.clear(),
+  };
+};
+
+beforeEach(() => { vi.stubGlobal('localStorage', memoryStorage()); });
 
 let renderer: ReactTestRenderer | undefined;
 let currentLocation: ReturnType<typeof useLocation> | undefined;
@@ -45,6 +58,7 @@ afterEach(() => {
   act(() => renderer?.unmount());
   renderer = undefined;
   currentLocation = undefined;
+  vi.unstubAllGlobals();
 });
 
 describe('Flashcard live preview', () => {
@@ -89,6 +103,73 @@ describe('Flashcard live preview', () => {
     press(view, 'Show answer');
     expect(pageText(view)).toContain('Next review in 1 day');
     expect(pageText(view)).not.toContain('6 days');
+  });
+});
+
+describe('Flashcard live preview with generated cards', () => {
+  const generated = [
+    { id: 'g-1', frontText: 'sign off on', frontExample: null, backText: 'Give formal approval.', cefrLevel: null },
+    { id: 'g-2', frontText: 'bottleneck', frontExample: 'Testing is the bottleneck this sprint.', backText: 'A point that slows a process down.', cefrLevel: 'B2' },
+  ];
+
+  it('shows the supplied cards instead of the example set, without an empty example or level', () => {
+    const view = mount(<FlashcardLivePreview cards={generated} title="Vocabulary from your lesson" label="Your flashcard set" />);
+    expect(pageText(view)).toContain('sign off on');
+    expect(pageText(view)).toContain('Round 1 · Card 1 of 2');
+    expect(pageText(view)).toContain('Vocabulary from your lesson');
+    expect(pageText(view)).not.toContain(FLASHCARDS_PREVIEW_CARDS[0].frontText);
+    expect(pageText(view)).not.toContain('vocabulary</');
+    expect(pageText(view)).not.toContain('null');
+    expect(pageText(view)).not.toContain('""');
+  });
+
+  it('restarts from the first card when the example is replaced by a generated set', () => {
+    const view = mount(<FlashcardLivePreview />);
+    press(view, 'Show answer');
+    press(view, 'I Know This');
+    expect(pageText(view)).toContain('Card 2 of 4');
+    act(() => view.update(<FlashcardLivePreview cards={generated} />));
+    expect(pageText(view)).toContain('Round 1 · Card 1 of 2');
+    expect(pageText(view)).toContain('sign off on');
+    expect(pageText(view)).not.toContain('Give formal approval.');
+  });
+
+  it('falls back to the example set when an empty set is supplied', () => {
+    const view = mount(<FlashcardLivePreview cards={[]} />);
+    expect(pageText(view)).toContain(FLASHCARDS_PREVIEW_CARDS[0].frontText);
+  });
+
+  it('keeps position and intervals in this browser for a shared link and ignores a damaged entry', () => {
+    const key = 'edooqoo_public_flashcards_v1_test';
+    localStorage.removeItem(key);
+    const first = mount(<FlashcardLivePreview cards={generated} storageKey={key} />);
+    press(first, 'Show answer');
+    press(first, 'I Know This');
+    act(() => first.unmount());
+    renderer = undefined;
+
+    const second = mount(<FlashcardLivePreview cards={generated} storageKey={key} />);
+    expect(pageText(second)).toContain('Round 1 · Card 2 of 2');
+    press(second, 'Show answer');
+    press(second, 'I Know This');
+    press(second, 'Practise the next round');
+    press(second, 'Show answer');
+    expect(pageText(second)).toContain('Next review in 6 days');
+    act(() => second.unmount());
+    renderer = undefined;
+
+    localStorage.setItem(key, '{"round":"x","index":99}');
+    const third = mount(<FlashcardLivePreview cards={generated} storageKey={key} />);
+    expect(pageText(third)).toContain('Round 1 · Card 1 of 2');
+    localStorage.removeItem(key);
+  });
+
+  it('never stores practice from the promotional preview', () => {
+    const before = localStorage.length;
+    const view = mount(<FlashcardLivePreview cards={generated} />);
+    press(view, 'Show answer');
+    press(view, 'I Know This');
+    expect(localStorage.length).toBe(before);
   });
 });
 

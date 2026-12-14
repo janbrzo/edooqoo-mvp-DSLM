@@ -14,7 +14,7 @@ import {
   MessagesSquare,
   Mic,
   Play,
-  RotateCcw,
+  Sparkles,
   UserRound,
   Volume2,
 } from 'lucide-react';
@@ -22,6 +22,10 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import TeacherFilmPlayer from '@/components/landing/TeacherFilmPlayer';
 import PlacementLiveTestEmbed from '@/components/placement/PlacementLiveTestEmbed';
+import FlashcardLivePreview from '@/components/features/FlashcardLivePreview';
+import { QuickSendFlashcardsForm } from '@/components/landing/QuickSendFlashcardsForm';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import type { PublicFlashcardSet } from '@/lib/flashcards/publicFlashcardsApi';
 
 const EXAMPLE_WORKSHEET_TOPIC = 'Cross-Cultural Negotiations in Tech';
 const previewBodyClass = 'flex min-h-[744px] flex-col sm:min-h-[604px]';
@@ -110,45 +114,36 @@ const HomeworkPreview = () => (
 );
 
 const FlashcardsPreview = () => {
-  const [revealed, setRevealed] = useState(false);
+  const [generated, setGenerated] = useState<PublicFlashcardSet | null>(null);
+  const [generatorOpen, setGeneratorOpen] = useState(false);
 
   return (
     <div className={previewBodyClass}>
-      <div className="border-b border-border pb-4">
-        <p className="text-xs font-semibold uppercase text-primary">Example smart flashcard</p>
-        <h2 className="mt-1.5 text-xl font-bold leading-tight text-foreground">Business vocabulary in context</h2>
-        <p className="mt-1 text-xs text-muted-foreground">Illustrative card and study progress</p>
+      <FlashcardLivePreview
+        variant="embedded"
+        className="min-h-0 flex-1 bg-transparent p-0 md:p-0"
+        cards={generated?.cards}
+        label={generated ? 'Your flashcard set' : undefined}
+        title={generated ? 'Vocabulary from your lesson' : undefined}
+        notice={generated ? 'Practice preview. Ratings here are not saved.' : undefined}
+      />
+      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+        <Button className="h-auto min-h-11 whitespace-normal rounded-full px-4 py-2.5" onClick={() => setGeneratorOpen(true)}>
+          <Sparkles className="h-4 w-4" />{generated ? 'Share or change your set' : 'Use your own words'}
+        </Button>
+        <Button asChild variant="outline" className="h-auto min-h-11 whitespace-normal rounded-full px-4 py-2.5">
+          <Link to="/features/flashcards">Explore Smart Flashcards<ArrowRight className="h-4 w-4" /></Link>
+        </Button>
       </div>
-      <button
-        type="button"
-        aria-pressed={revealed}
-        aria-label={revealed ? 'Show flashcard phrase' : 'Reveal flashcard meaning'}
-        onClick={() => setRevealed((current) => !current)}
-        className="mt-5 flex min-h-[270px] w-full flex-col rounded-3xl border border-primary/20 bg-primary/5 p-6 text-left shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-      >
-        <span className="flex items-center justify-between gap-3 text-xs font-semibold uppercase text-primary"><span>{revealed ? 'Meaning & example' : 'Phrase'}</span><RotateCcw className="h-4 w-4" /></span>
-        <span className="my-auto block py-6">
-          <span className="block text-3xl font-bold text-foreground">follow up</span>
-          <span className="mt-2 block text-sm text-muted-foreground">/ˈfɒləʊ ʌp/</span>
-          {revealed ? (
-            <span className="mt-5 block">
-              <span className="block text-sm leading-6 text-foreground">Contact someone again after a previous conversation or meeting.</span>
-              <span className="mt-3 block rounded-xl bg-background p-3 text-sm italic leading-6 text-muted-foreground">“I'll follow up with the client after tomorrow's sprint review.”</span>
-            </span>
-          ) : (
-            <span className="mt-5 block text-sm font-medium text-primary">Tap to reveal the meaning and example</span>
-          )}
-        </span>
-        <span className="text-xs text-muted-foreground">Business English · Verb phrase</span>
-      </button>
-      <div className="my-4 rounded-2xl border border-border bg-background p-4">
-        <div className="flex items-center justify-between gap-3 text-xs"><span className="font-semibold text-foreground">Example mastery</span><span className="font-semibold text-primary">85%</span></div>
-        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-primary/10" aria-hidden="true"><div className="h-full w-[85%] rounded-full bg-primary" /></div>
-        <p className="mt-2 text-xs text-muted-foreground">Next review in 3 days · SM-2 scheduling</p>
-      </div>
-      <Button asChild className={previewCtaClass}>
-        <Link to="/features/flashcards">Explore Smart Flashcards<ArrowRight className="h-4 w-4" /></Link>
-      </Button>
+      <Dialog open={generatorOpen} onOpenChange={setGeneratorOpen}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
+          <DialogHeader>
+            <DialogTitle>Flashcards from your lesson words</DialogTitle>
+            <DialogDescription>Paste the vocabulary, get a study link and send it to your student. No account needed.</DialogDescription>
+          </DialogHeader>
+          <QuickSendFlashcardsForm initialSet={generated} onGenerated={setGenerated} onReset={() => setGenerated(null)} />
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

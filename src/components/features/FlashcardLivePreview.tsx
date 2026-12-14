@@ -1,14 +1,31 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { calculateSM2, SM2_INITIAL_STATE, type Sm2State } from '@/lib/flashcards/sm2';
 import { FLASHCARDS_PREVIEW_CARDS, FLASHCARDS_PREVIEW_CONTEXT } from '@/constants/featureFlashcardsContent';
+import { loadPracticeProgress, savePracticeProgress } from '@/lib/flashcards/previewProgress';
 import type { ReviewQuality } from '@/types/flashcards';
+
+/** Example cards and generated no-account cards share this shape; generated ones may lack an example or level. */
+export interface FlashcardPreviewCard {
+  id: string;
+  frontText: string;
+  frontExample: string | null;
+  backText: string;
+  cefrLevel: string | null;
+}
 
 interface FlashcardLivePreviewProps {
   variant?: 'card' | 'embedded';
   className?: string;
+  /** Cards to practise; the fictional example set is used when none are given. */
+  cards?: readonly FlashcardPreviewCard[] | null;
+  label?: string;
+  title?: string;
+  notice?: string;
+  /** Keeps round, position and intervals in this browser only (shared study links). */
+  storageKey?: string;
 }
 
 // Same two ratings the student sees in a real study session.
@@ -24,16 +41,44 @@ const schedule = (state: Sm2State, quality: ReviewQuality): Sm2State => {
   return { repetition: next.newRepetition, easinessFactor: next.newEF, intervalDays: next.newInterval };
 };
 
-// Browser-memory practice only: no learner, no saved reviews, no network calls.
-const FlashcardLivePreview: React.FC<FlashcardLivePreviewProps> = ({ variant = 'card', className }) => {
-  const [index, setIndex] = useState(0);
+// Browser-only practice: no learner, no server-side reviews, no network calls.
+const FlashcardLivePreview: React.FC<FlashcardLivePreviewProps> = ({
+  variant = 'card',
+  className,
+  cards,
+  label = FLASHCARDS_PREVIEW_CONTEXT.label,
+  title = FLASHCARDS_PREVIEW_CONTEXT.title,
+  notice = FLASHCARDS_PREVIEW_CONTEXT.notice,
+  storageKey,
+}) => {
+  const deck: readonly FlashcardPreviewCard[] = cards && cards.length > 0 ? cards : FLASHCARDS_PREVIEW_CARDS;
+  const restore = () => (storageKey ? loadPracticeProgress(storageKey, deck.map(item => item.id)) : null);
+  const [initial] = useState(restore);
+  const [index, setIndex] = useState(initial?.index ?? 0);
   const [revealed, setRevealed] = useState(false);
-  const [round, setRound] = useState(1);
-  const [progress, setProgress] = useState<Record<string, Sm2State>>({});
+  const [round, setRound] = useState(initial?.round ?? 1);
+  const [progress, setProgress] = useState<Record<string, Sm2State>>(initial?.progress ?? {});
 
-  const total = FLASHCARDS_PREVIEW_CARDS.length;
+  // A different set (generated cards replacing the example) starts from its own first card.
+  const shownDeck = useRef(deck);
+  useEffect(() => {
+    if (shownDeck.current === deck) return;
+    shownDeck.current = deck;
+    const saved = restore();
+    setIndex(saved?.index ?? 0);
+    setRound(saved?.round ?? 1);
+    setProgress(saved?.progress ?? {});
+    setRevealed(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [deck]);
+
+  useEffect(() => {
+    if (storageKey) savePracticeProgress(storageKey, { round, index, progress });
+  }, [storageKey, round, index, progress]);
+
+  const total = deck.length;
   const finished = index >= total;
-  const card = finished ? undefined : FLASHCARDS_PREVIEW_CARDS[index];
+  const card = finished ? undefined : deck[index];
   const stateOf = (id: string) => progress[id] ?? SM2_INITIAL_STATE;
 
   const rate = (quality: ReviewQuality) => {
@@ -68,8 +113,8 @@ const FlashcardLivePreview: React.FC<FlashcardLivePreviewProps> = ({ variant = '
     >
       <header className="mb-4 flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-wide text-primary">{FLASHCARDS_PREVIEW_CONTEXT.label}</p>
-          <h2 className="text-base font-semibold text-foreground">{FLASHCARDS_PREVIEW_CONTEXT.title}</h2>
+          <p className="text-xs font-semibold uppercase tracking-wide text-primary">{label}</p>
+          <h2 className="text-base font-semibold text-foreground">{title}</h2>
         </div>
         <p className="text-xs text-muted-foreground" aria-live="polite">
           {finished ? `Round ${round} complete` : `Round ${round} · Card ${index + 1} of ${total}`}
@@ -84,10 +129,11 @@ const FlashcardLivePreview: React.FC<FlashcardLivePreviewProps> = ({ variant = '
         <div className="mt-5 flex flex-1 flex-col">
           <div className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-border bg-background p-6 text-center">
             <p className="mb-3 text-xs text-muted-foreground">
-              English <span className="ml-1 rounded border border-border px-1.5 py-0.5 font-medium">{card.cefrLevel} vocabulary</span>
+              English
+              {card.cefrLevel && <span className="ml-1 rounded border border-border px-1.5 py-0.5 font-medium">{card.cefrLevel} vocabulary</span>}
             </p>
-            <p className="text-2xl font-bold text-foreground md:text-3xl">{card.frontText}</p>
-            <p className="mt-3 text-sm italic text-muted-foreground">"{card.frontExample}"</p>
+            <p className="break-words text-2xl font-bold text-foreground md:text-3xl">{card.frontText}</p>
+            {card.frontExample && <p className="mt-3 text-sm italic text-muted-foreground">"{card.frontExample}"</p>}
             {revealed && (
               <p data-testid="flashcard-preview-answer" className="mt-5 border-t border-border pt-5 text-base font-medium text-foreground">
                 {card.backText}
@@ -124,8 +170,8 @@ const FlashcardLivePreview: React.FC<FlashcardLivePreviewProps> = ({ variant = '
       ) : (
         <div className="mt-5 flex flex-1 flex-col">
           <h3 className="text-sm font-semibold text-foreground">What SM-2 scheduled after this round</h3>
-          <ul className="mt-3 flex-1 space-y-2">
-            {FLASHCARDS_PREVIEW_CARDS.map(item => (
+          <ul className="mt-3 max-h-[320px] flex-1 space-y-2 overflow-y-auto">
+            {deck.map(item => (
               <li key={item.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-background px-4 py-3 text-sm">
                 <span className="font-medium text-foreground">{item.frontText}</span>
                 <span className="text-muted-foreground">Next review in {formatReviewInterval(stateOf(item.id).intervalDays)}</span>
@@ -141,7 +187,7 @@ const FlashcardLivePreview: React.FC<FlashcardLivePreviewProps> = ({ variant = '
         </div>
       )}
 
-      <p className="mt-4 text-center text-xs text-muted-foreground">{FLASHCARDS_PREVIEW_CONTEXT.notice}</p>
+      <p className="mt-4 text-center text-xs text-muted-foreground">{notice}</p>
     </section>
   );
 };
