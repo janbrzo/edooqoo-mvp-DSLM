@@ -97,6 +97,7 @@ const FeatureCalendar = lazy(() => import("./pages/features/FeatureCalendar"));
 const FeatureLiveSessions = lazy(() => import("./pages/features/FeatureLiveSessions"));
 const FeaturePlacementTest = lazy(() => import("./pages/features/FeaturePlacementTest"));
 const PlacementTestPage = lazy(() => import("./pages/PlacementTestPage"));
+const FlashcardsPage = lazy(() => import("./pages/FlashcardsPage"));
 const FeatureStudentHub = lazy(() => import("./pages/features/FeatureStudentHub"));
 const ExitDemo = lazy(() => import("./pages/ExitDemo"));
 const ToolsIndex = lazy(() => import("./pages/tools/ToolsIndex"));
@@ -168,6 +169,7 @@ const App = () => (
               <Route path="/worksheet-expired" element={<WorksheetExpiredPage />} />
               <Route path="/homework/:token" element={<HomeworkPage />} />
               <Route path="/homework/:id/review" element={<HomeworkReviewPage />} />
+              <Route path="/flashcards" element={<FlashcardsPage />} />
               <Route path="/flashcards/shared/:token" element={<PublicFlashcardSetPage />} />
               <Route path="/flashcards/:token" element={<FlashcardsLearning />} />
               <Route path="/my-flashcards/:studentEmail" element={<StudentPortal />} />

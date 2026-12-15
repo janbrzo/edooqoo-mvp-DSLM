@@ -15,13 +15,13 @@
     "databaseTypeSource": "src/integrations/supabase/types.ts"
   },
   "counts": {
-    "routes": 96,
-    "pageModules": 90,
-    "componentModules": 442,
+    "routes": 98,
+    "pageModules": 94,
+    "componentModules": 443,
     "hookModules": 113,
     "contextModules": 1,
     "serviceModules": 19,
-    "edgeFunctions": 97,
+    "edgeFunctions": 82,
     "typedTables": 96,
     "typedRpcs": 149,
     "migrationIndexes": 40
@@ -770,6 +770,54 @@
         "/dashboard",
         "/signup"
       ]
+    },
+    {
+      "path": "/flashcards",
+      "element": "FlashcardsPage",
+      "source": "src/pages/FlashcardsPage.tsx",
+      "type": "public-functional-or-auth",
+      "redirectTo": null,
+      "crawl": {
+        "robotsBlocked": true,
+        "sitemapMatches": 0,
+        "status": "blocked-by-robots"
+      },
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "hooks": [
+        "useLocation",
+        "useState"
+      ],
+      "userActions": [],
+      "navigateTargets": []
+    },
+    {
+      "path": "/flashcards/shared/:token",
+      "element": "PublicFlashcardSetPage",
+      "source": "src/pages/PublicFlashcardSetPage.tsx",
+      "type": "student-facing-token-or-session",
+      "redirectTo": null,
+      "crawl": {
+        "robotsBlocked": true,
+        "sitemapMatches": 0,
+        "status": "blocked-by-robots"
+      },
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "hooks": [
+        "useParams",
+        "useQuery"
+      ],
+      "userActions": [],
+      "navigateTargets": []
     },
     {
       "path": "/flashcards/:token",
@@ -4168,6 +4216,53 @@
       ]
     },
     {
+      "path": "src/pages/FlashcardsPage.tsx",
+      "domain": "page",
+      "purpose": "Implements Flashcards Page behavior in the page domain.",
+      "exports": [
+        "FlashcardsPage"
+      ],
+      "props": [],
+      "state": [
+        {
+          "value": "generated",
+          "setter": "setGenerated",
+          "initial": "null"
+        }
+      ],
+      "hooks": [
+        "useLocation",
+        "useState"
+      ],
+      "actions": [],
+      "navigateTargets": [],
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "storage": [],
+      "userFacingText": [
+        "Flashcard maker highlights",
+        "Free flashcard maker for 1:1 English tutors",
+        "Free · 30-day link",
+        "Keep reading about vocabulary practice",
+        "Keep your sets in an account",
+        "Make a flashcard set for your student",
+        "Paste the words from your lesson. Each one becomes a card with a definition, an example sentence and a CEFR label. Try the set on this page, then share the study link.",
+        "This link keeps practice in your student's browser. In a tutor account the set is saved with the student, and you see which cards they remembered before the next lesson.",
+        "Turn lesson vocabulary into flashcards your student can study today."
+      ],
+      "userFacingBehavior": {
+        "actionHandlers": [],
+        "navigationTargets": []
+      },
+      "routes": [
+        "/flashcards"
+      ]
+    },
+    {
       "path": "src/pages/ForgotPassword.tsx",
       "domain": "page",
       "purpose": "Implements Forgot Password behavior in the page domain.",
@@ -5864,6 +5959,46 @@
       },
       "routes": [
         "/book/:token"
+      ]
+    },
+    {
+      "path": "src/pages/PublicFlashcardSetPage.tsx",
+      "domain": "page",
+      "purpose": "Implements Public Flashcard Set Page behavior in the page domain.",
+      "exports": [
+        "PublicFlashcardSetPage"
+      ],
+      "props": [],
+      "state": [],
+      "hooks": [
+        "useParams",
+        "useQuery"
+      ],
+      "actions": [],
+      "navigateTargets": [],
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "storage": [],
+      "userFacingText": [
+        ". Read the word, recall the meaning, then check yourself.",
+        "Edooqoo flashcards for English tutors",
+        "Loading flashcards",
+        "Made with",
+        "Try again",
+        "Vocabulary from your lesson",
+        "Your English flashcards | Edooqoo",
+        "with vocabulary from your lesson"
+      ],
+      "userFacingBehavior": {
+        "actionHandlers": [],
+        "navigationTargets": []
+      },
+      "routes": [
+        "/flashcards/shared/:token"
       ]
     },
     {
@@ -8047,6 +8182,77 @@
       "routes": [
         "/worksheet/:id"
       ]
+    },
+    {
+      "path": "src/pages/__tests__/flashcardsPage.test.tsx",
+      "domain": "__tests__",
+      "purpose": "Implements flashcards Page behavior in the tests domain.",
+      "exports": [],
+      "props": [
+        {
+          "name": "FormProps",
+          "fields": [
+            {
+              "name": "onGenerated",
+              "type": "(set: PublicFlashcardSet) => void",
+              "optional": true
+            },
+            {
+              "name": "onReset",
+              "type": "() => void",
+              "optional": true
+            },
+            {
+              "name": "initialSet",
+              "type": "PublicFlashcardSet | null",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "state": [],
+      "hooks": [
+        "useLocation"
+      ],
+      "actions": [],
+      "navigateTargets": [],
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "storage": [],
+      "userFacingText": [],
+      "userFacingBehavior": {
+        "actionHandlers": [],
+        "navigationTargets": []
+      },
+      "routes": []
+    },
+    {
+      "path": "src/pages/__tests__/publicFlashcardSetPage.test.tsx",
+      "domain": "__tests__",
+      "purpose": "Implements public Flashcard Set Page behavior in the tests domain.",
+      "exports": [],
+      "props": [],
+      "state": [],
+      "hooks": [],
+      "actions": [],
+      "navigateTargets": [],
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "storage": [],
+      "userFacingText": [],
+      "userFacingBehavior": {
+        "actionHandlers": [],
+        "navigationTargets": []
+      },
+      "routes": []
     },
     {
       "path": "src/pages/authors/AuthorProfile.tsx",
@@ -22161,15 +22367,45 @@
               "name": "className",
               "type": "string",
               "optional": true
+            },
+            {
+              "name": "cards",
+              "type": "readonly FlashcardPreviewCard[] | null",
+              "optional": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "notice",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "storageKey",
+              "type": "string",
+              "optional": true
             }
           ]
         }
       ],
       "state": [
         {
+          "value": "initial",
+          "setter": null,
+          "initial": "restore"
+        },
+        {
           "value": "index",
           "setter": "setIndex",
-          "initial": "0"
+          "initial": "initial?.index ?? 0"
         },
         {
           "value": "revealed",
@@ -22179,15 +22415,17 @@
         {
           "value": "round",
           "setter": "setRound",
-          "initial": "1"
+          "initial": "initial?.round ?? 1"
         },
         {
           "value": "progress",
           "setter": "setProgress",
-          "initial": "{}"
+          "initial": "initial?.progress ?? {}"
         }
       ],
       "hooks": [
+        "useEffect",
+        "useRef",
         "useState"
       ],
       "actions": [],
@@ -22390,8 +22628,29 @@
         "edgeFunctions": [],
         "fetchTargets": []
       },
-      "storage": [],
-      "userFacingText": [],
+      "storage": [
+        {
+          "storage": "localStorage",
+          "operation": "removeItem",
+          "key": "key",
+          "file": "src/components/features/__tests__/flashcardLivePreview.test.tsx"
+        },
+        {
+          "storage": "localStorage",
+          "operation": "setItem",
+          "key": "key",
+          "file": "src/components/features/__tests__/flashcardLivePreview.test.tsx"
+        },
+        {
+          "storage": "localStorage",
+          "operation": "removeItem",
+          "key": "key",
+          "file": "src/components/features/__tests__/flashcardLivePreview.test.tsx"
+        }
+      ],
+      "userFacingText": [
+        "Vocabulary from your lesson"
+      ],
       "userFacingBehavior": {
         "actionHandlers": [],
         "navigationTargets": []
@@ -23301,6 +23560,54 @@
       "storage": [],
       "userFacingText": [
         "Card"
+      ],
+      "userFacingBehavior": {
+        "actionHandlers": [],
+        "navigationTargets": []
+      }
+    },
+    {
+      "path": "src/components/flashcards/PublicFlashcardsDetails.tsx",
+      "domain": "flashcards",
+      "purpose": "Implements Public Flashcards Details behavior in the flashcards domain.",
+      "exports": [
+        "PublicFlashcardsDetails"
+      ],
+      "props": [],
+      "state": [],
+      "hooks": [
+        "useLocation"
+      ],
+      "actions": [],
+      "navigateTargets": [],
+      "dataDependencies": {
+        "tables": [],
+        "rpcs": [],
+        "edgeFunctions": [],
+        "fetchTargets": []
+      },
+      "storage": [],
+      "userFacingText": [
+        "A free study link or flashcards in your tutor account",
+        "After the first set",
+        "Before you share",
+        "Every card is built around the vocabulary you chose for one adult learner. The generator adds the parts that take time to write and leaves your wording alone.",
+        "Flashcard maker questions",
+        "Free study link",
+        "Free study link compared with flashcards in a tutor account",
+        "From a word list to a study link in three steps",
+        "Generate a flashcard set",
+        "Give today’s vocabulary a second life",
+        "How it works",
+        "Keep sets in a tutor account",
+        "Make a set from the words you just taught, or keep every set and its review history in an account.",
+        "See how flashcards work in a tutor account",
+        "The free link is enough for one set after one lesson. When you teach the same student every week, an account keeps the sets together and shows you what they remembered.",
+        "Tutor account",
+        "What a free flashcard study link includes and what changes in a tutor account",
+        "What is on each English flashcard?",
+        "What to consider",
+        "Your student reveals each answer and marks it Again or I Know This, the same two ratings used in an Edooqoo study session. The interval shown after each rating follows SM-2 spaced repetition."
       ],
       "userFacingBehavior": {
         "actionHandlers": [],
@@ -26073,8 +26380,13 @@
       ],
       "state": [
         {
-          "value": "revealed",
-          "setter": "setRevealed",
+          "value": "generated",
+          "setter": "setGenerated",
+          "initial": "null"
+        },
+        {
+          "value": "generatorOpen",
+          "setter": "setGeneratorOpen",
           "initial": "false"
         }
       ],
@@ -26091,26 +26403,26 @@
       },
       "storage": [],
       "userFacingText": [
-        "/ˈfɒləʊ ʌp/",
         "0:38",
         "1:45",
-        "85%",
         "AI-assisted evaluation",
         "Adult Business",
         "An unexpected project delay",
         "Audio discussion",
         "B2/C1",
-        "Business English · Verb phrase",
-        "Business vocabulary in context",
         "Choose the phrase that softens a disagreement.",
         "Clear sequence. Next, practise explaining the response with “so” and “as a result”.",
         "Connected teaching workflow",
-        "Contact someone again after a previous conversation or meeting.",
         "Describe what was happening when the client changed the deadline, and explain how your team responded.",
         "Edooqoo product preview",
         "Example audio duration: 1 minute 45 seconds",
-        "Example mastery",
-        "Example smart flashcard"
+        "Example student homework",
+        "Example student voice answer, 38 seconds",
+        "Example worksheet",
+        "Explore Smart Flashcards",
+        "Flashcards from your lesson words",
+        "Follow one illustrative student from placement to the next lesson.",
+        "Generate Worksheet on this Topic"
       ],
       "userFacingBehavior": {
         "actionHandlers": [],
@@ -26369,6 +26681,11 @@
               "name": "onReset",
               "type": "() => void",
               "optional": true
+            },
+            {
+              "name": "initialSet",
+              "type": "PublicFlashcardSet | null",
+              "optional": true
             }
           ]
         }
@@ -26387,7 +26704,7 @@
         {
           "value": "set",
           "setter": "setSet",
-          "initial": "null"
+          "initial": "initialSet"
         },
         {
           "value": "copied",
@@ -27016,6 +27333,8 @@
       },
       "storage": [],
       "userFacingText": [
+        "Change the words",
+        "Generate flashcard set",
         "Teacher tour preview"
       ],
       "userFacingBehavior": {
@@ -47867,6 +48186,7 @@
         ],
         "files": [
           "src/components/dashboard/EverythingElseSection.tsx",
+          "src/components/features/__tests__/flashcardLivePreview.test.tsx",
           "src/integrations/supabase/previewAuthStorage.ts",
           "src/pages/PublicBookingPage.tsx"
         ]
@@ -48062,6 +48382,7 @@
           "src/components/worksheet/DraftTeacherNotes.tsx",
           "src/components/worksheet/ExerciseSection.tsx",
           "src/hooks/useWorksheetFormPersistence.ts",
+          "src/lib/flashcards/previewProgress.ts",
           "src/pages/HomeworkPage.tsx"
         ]
       },
@@ -50496,263 +50817,6 @@
           "SUPABASE_SERVICE_ROLE_KEY",
           "SUPABASE_URL"
         ]
-      },
-      {
-        "name": "src",
-        "path": "supabase/functions/public-flashcards/node_modules/.deno/@supabase+auth-js@2.120.0/node_modules/@supabase/auth-js/src/index.ts",
-        "invocation": "POST via supabase.functions.invoke or direct /functions/v1 request unless method list says otherwise",
-        "methods": [
-          "POST"
-        ],
-        "requestFields": [],
-        "visibleResponseFields": [],
-        "dataDependencies": {
-          "tables": [],
-          "rpcs": [],
-          "edgeFunctions": [],
-          "fetchTargets": []
-        },
-        "environmentVariables": []
-      },
-      {
-        "name": "src",
-        "path": "supabase/functions/public-flashcards/node_modules/.deno/@supabase+functions-js@2.120.0/node_modules/@supabase/functions-js/src/index.ts",
-        "invocation": "POST via supabase.functions.invoke or direct /functions/v1 request unless method list says otherwise",
-        "methods": [
-          "POST"
-        ],
-        "requestFields": [],
-        "visibleResponseFields": [],
-        "dataDependencies": {
-          "tables": [],
-          "rpcs": [],
-          "edgeFunctions": [],
-          "fetchTargets": []
-        },
-        "environmentVariables": []
-      },
-      {
-        "name": "src",
-        "path": "supabase/functions/public-flashcards/node_modules/.deno/@supabase+postgrest-js@2.120.0/node_modules/@supabase/postgrest-js/src/index.ts",
-        "invocation": "POST via supabase.functions.invoke or direct /functions/v1 request unless method list says otherwise",
-        "methods": [
-          "POST"
-        ],
-        "requestFields": [],
-        "visibleResponseFields": [],
-        "dataDependencies": {
-          "tables": [],
-          "rpcs": [],
-          "edgeFunctions": [],
-          "fetchTargets": []
-        },
-        "environmentVariables": []
-      },
-      {
-        "name": "src",
-        "path": "supabase/functions/public-flashcards/node_modules/.deno/@supabase+realtime-js@2.120.0/node_modules/@supabase/realtime-js/src/index.ts",
-        "invocation": "POST via supabase.functions.invoke or direct /functions/v1 request unless method list says otherwise",
-        "methods": [
-          "POST"
-        ],
-        "requestFields": [],
-        "visibleResponseFields": [],
-        "dataDependencies": {
-          "tables": [],
-          "rpcs": [],
-          "edgeFunctions": [],
-          "fetchTargets": []
-        },
-        "environmentVariables": []
-      },
-      {
-        "name": "src",
-        "path": "supabase/functions/public-flashcards/node_modules/.deno/@supabase+storage-js@2.120.0/node_modules/@supabase/storage-js/src/index.ts",
-        "invocation": "POST via supabase.functions.invoke or direct /functions/v1 request unless method list says otherwise",
-        "methods": [
-          "POST"
-        ],
-        "requestFields": [],
-        "visibleResponseFields": [],
-        "dataDependencies": {
-          "tables": [],
-          "rpcs": [],
-          "edgeFunctions": [],
-          "fetchTargets": []
-        },
-        "environmentVariables": []
-      },
-      {
-        "name": "src",
-        "path": "supabase/functions/public-flashcards/node_modules/.deno/@supabase+supabase-js@2.120.0/node_modules/@supabase/supabase-js/src/index.ts",
-        "invocation": "POST via supabase.functions.invoke or direct /functions/v1 request unless method list says otherwise",
-        "methods": [
-          "POST"
-        ],
-        "requestFields": [],
-        "visibleResponseFields": [],
-        "dataDependencies": {
-          "tables": [
-            "profiles"
-          ],
-          "rpcs": [],
-          "edgeFunctions": [],
-          "fetchTargets": []
-        },
-        "environmentVariables": []
-      },
-      {
-        "name": "src",
-        "path": "supabase/functions/public-flashcards/node_modules/.deno/zod@3.25.76/node_modules/zod/src/index.ts",
-        "invocation": "POST via supabase.functions.invoke or direct /functions/v1 request unless method list says otherwise",
-        "methods": [
-          "POST"
-        ],
-        "requestFields": [],
-        "visibleResponseFields": [],
-        "dataDependencies": {
-          "tables": [],
-          "rpcs": [],
-          "edgeFunctions": [],
-          "fetchTargets": []
-        },
-        "environmentVariables": []
-      },
-      {
-        "name": "benchmarks",
-        "path": "supabase/functions/public-flashcards/node_modules/.deno/zod@3.25.76/node_modules/zod/src/v3/benchmarks/index.ts",
-        "invocation": "POST via supabase.functions.invoke or direct /functions/v1 request unless method list says otherwise",
-        "methods": [
-          "POST"
-        ],
-        "requestFields": [],
-        "visibleResponseFields": [],
-        "dataDependencies": {
-          "tables": [],
-          "rpcs": [],
-          "edgeFunctions": [],
-          "fetchTargets": []
-        },
-        "environmentVariables": []
-      },
-      {
-        "name": "v3",
-        "path": "supabase/functions/public-flashcards/node_modules/.deno/zod@3.25.76/node_modules/zod/src/v3/index.ts",
-        "invocation": "POST via supabase.functions.invoke or direct /functions/v1 request unless method list says otherwise",
-        "methods": [
-          "POST"
-        ],
-        "requestFields": [],
-        "visibleResponseFields": [],
-        "dataDependencies": {
-          "tables": [],
-          "rpcs": [],
-          "edgeFunctions": [],
-          "fetchTargets": []
-        },
-        "environmentVariables": []
-      },
-      {
-        "name": "v4-mini",
-        "path": "supabase/functions/public-flashcards/node_modules/.deno/zod@3.25.76/node_modules/zod/src/v4-mini/index.ts",
-        "invocation": "POST via supabase.functions.invoke or direct /functions/v1 request unless method list says otherwise",
-        "methods": [
-          "POST"
-        ],
-        "requestFields": [],
-        "visibleResponseFields": [],
-        "dataDependencies": {
-          "tables": [],
-          "rpcs": [],
-          "edgeFunctions": [],
-          "fetchTargets": []
-        },
-        "environmentVariables": []
-      },
-      {
-        "name": "classic",
-        "path": "supabase/functions/public-flashcards/node_modules/.deno/zod@3.25.76/node_modules/zod/src/v4/classic/index.ts",
-        "invocation": "POST via supabase.functions.invoke or direct /functions/v1 request unless method list says otherwise",
-        "methods": [
-          "POST"
-        ],
-        "requestFields": [],
-        "visibleResponseFields": [],
-        "dataDependencies": {
-          "tables": [],
-          "rpcs": [],
-          "edgeFunctions": [],
-          "fetchTargets": []
-        },
-        "environmentVariables": []
-      },
-      {
-        "name": "core",
-        "path": "supabase/functions/public-flashcards/node_modules/.deno/zod@3.25.76/node_modules/zod/src/v4/core/index.ts",
-        "invocation": "POST via supabase.functions.invoke or direct /functions/v1 request unless method list says otherwise",
-        "methods": [
-          "POST"
-        ],
-        "requestFields": [],
-        "visibleResponseFields": [],
-        "dataDependencies": {
-          "tables": [],
-          "rpcs": [],
-          "edgeFunctions": [],
-          "fetchTargets": []
-        },
-        "environmentVariables": []
-      },
-      {
-        "name": "v4",
-        "path": "supabase/functions/public-flashcards/node_modules/.deno/zod@3.25.76/node_modules/zod/src/v4/index.ts",
-        "invocation": "POST via supabase.functions.invoke or direct /functions/v1 request unless method list says otherwise",
-        "methods": [
-          "POST"
-        ],
-        "requestFields": [],
-        "visibleResponseFields": [],
-        "dataDependencies": {
-          "tables": [],
-          "rpcs": [],
-          "edgeFunctions": [],
-          "fetchTargets": []
-        },
-        "environmentVariables": []
-      },
-      {
-        "name": "locales",
-        "path": "supabase/functions/public-flashcards/node_modules/.deno/zod@3.25.76/node_modules/zod/src/v4/locales/index.ts",
-        "invocation": "POST via supabase.functions.invoke or direct /functions/v1 request unless method list says otherwise",
-        "methods": [
-          "POST"
-        ],
-        "requestFields": [],
-        "visibleResponseFields": [],
-        "dataDependencies": {
-          "tables": [],
-          "rpcs": [],
-          "edgeFunctions": [],
-          "fetchTargets": []
-        },
-        "environmentVariables": []
-      },
-      {
-        "name": "mini",
-        "path": "supabase/functions/public-flashcards/node_modules/.deno/zod@3.25.76/node_modules/zod/src/v4/mini/index.ts",
-        "invocation": "POST via supabase.functions.invoke or direct /functions/v1 request unless method list says otherwise",
-        "methods": [
-          "POST"
-        ],
-        "requestFields": [],
-        "visibleResponseFields": [],
-        "dataDependencies": {
-          "tables": [],
-          "rpcs": [],
-          "edgeFunctions": [],
-          "fetchTargets": []
-        },
-        "environmentVariables": []
       },
       {
         "name": "public-placement-report",
@@ -57710,7 +57774,6 @@
             "get-student-hub-data",
             "loop-token-economy",
             "process-welcome-test",
-            "public-flashcards",
             "public-placement-report",
             "repair-subscriptions",
             "send-calendar-notification-email",
@@ -65709,6 +65772,12 @@
         ]
       },
       {
+        "host": "example.test",
+        "callsites": [
+          "src/pages/__tests__/flashcardsPage.test.tsx"
+        ]
+      },
+      {
         "host": "freegeoip.app",
         "callsites": [
           "supabase/functions/generateWorksheet/geolocation.ts"
@@ -65719,13 +65788,6 @@
         "callsites": [
           "supabase/functions/audit-llm-models/index.ts",
           "supabase/functions/generate-image/index.ts"
-        ]
-      },
-      {
-        "host": "github.com",
-        "callsites": [
-          "supabase/functions/public-flashcards/node_modules/.deno/@supabase+postgrest-js@2.120.0/node_modules/@supabase/postgrest-js/src/index.ts",
-          "supabase/functions/public-flashcards/node_modules/.deno/@supabase+supabase-js@2.120.0/node_modules/@supabase/supabase-js/src/index.ts"
         ]
       },
       {
@@ -65907,12 +65969,6 @@
         "host": "x.supabase.co",
         "callsites": [
           "src/lib/demo/__tests__/demoFetchGuard.test.ts"
-        ]
-      },
-      {
-        "host": "xyzcompany.supabase.co",
-        "callsites": [
-          "supabase/functions/public-flashcards/node_modules/.deno/@supabase+supabase-js@2.120.0/node_modules/@supabase/supabase-js/src/index.ts"
         ]
       }
     ],
