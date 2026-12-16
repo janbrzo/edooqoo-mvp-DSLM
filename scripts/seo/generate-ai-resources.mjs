@@ -110,6 +110,7 @@ const featurePages = [
   ['DSLM for English tutors', '/features/dslm', 'Technical feature page for the student-specific DSLM signal graph and teacher-reviewed next-focus support.'],
   ['English homework workflow', '/features/homework', 'Feature page for assigning, submitting, tracking, and reviewing English homework.'],
   ['English vocabulary flashcards', '/features/flashcards', 'Feature page for teacher-created flashcards and student spaced-repetition practice.'],
+  ['Free flashcard maker for English tutors', '/flashcards', 'No-account page where a tutor pastes up to 12 lesson words or phrases, gets flashcards with a definition, an example sentence and a CEFR label, and shares a 30-day study link with an adult 1:1 student.'],
   ['English tutor calendar', '/features/calendar', 'Feature page for lesson scheduling, public booking, recurring lessons, and calendar context.'],
   ['Live Sessions', '/features/live-sessions', 'Feature page for shared worksheet answers, teacher interaction, and lesson-time evidence.'],
   ['Free English placement test for private tutors', '/placement-test', 'No-account page where a tutor sends the adaptive Edooqoo Placement Test to an adult 1:1 student, previews real questions, and reads a fictional example report.'],
@@ -1316,7 +1317,7 @@ ${productionRuntimeNotesSection}
 - Tool pages: /tools, /tools/what-should-i-teach-next, /tools/cefr-level-test, /tools/lesson-plan-generator, /tools/vocab-cefr-checker.
 - Next-lesson decision library: /what-to-teach-next plus ${decisionCases.length} constructed worked examples under /what-to-teach-next/:slug.
 - Newsletter lifecycle pages: /newsletter/confirmed and /newsletter/unsubscribed are public noindex,follow routes, not indexable content resources.
-- Feature pages: /features/dslm, /features/homework, /features/flashcards, /features/calendar, /features/live-sessions, /features/placement-test, /features/student-hub. No-account placement test page: /placement-test.
+- Feature pages: /features/dslm, /features/homework, /features/flashcards, /features/calendar, /features/live-sessions, /features/placement-test, /features/student-hub. No-account placement test page: /placement-test. No-account flashcard maker: /flashcards.
 - SEO landings: /esl-worksheets, /for-english-tutors, /resources/esl-class-toolkit.
 - Direct citable pages: the ${citablePages.length} top-level .html URLs listed below.
 - Production feature pages: ${featurePages.map(([, route]) => route).join(', ')}.

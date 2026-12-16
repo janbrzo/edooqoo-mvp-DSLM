@@ -45,6 +45,7 @@ const ROOT_NOSCRIPT_REQUIRED_LINKS = [
   'href="/ai-worksheet-generator-for-english-teachers.html"',
   'href="/esl-worksheets"',
   'href="/exercise-types"',
+  'href="/flashcards"',
   'href="/tools"',
   'href="/gallery"',
   'href="/terms"',
@@ -57,6 +58,7 @@ const ROOT_NOSCRIPT_MIN_WORDS = 250;
 
 const REQUIRED_PRERENDER_ROUTES = [
   '/placement-test',
+  '/flashcards',
   '/esl-worksheets',
   '/for-english-tutors',
   '/resources/esl-class-toolkit',
@@ -100,6 +102,7 @@ const EVIDENCE_ONLY_CITABLE_PAGES = new Set([
 
 const FEATURE_AND_TOOL_PAGES = [
   '/placement-test',
+  '/flashcards',
   '/features/dslm',
   '/features/homework',
   '/features/flashcards',

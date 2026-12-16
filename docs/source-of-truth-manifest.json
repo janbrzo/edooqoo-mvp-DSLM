@@ -779,7 +779,7 @@
       "redirectTo": null,
       "crawl": {
         "robotsBlocked": true,
-        "sitemapMatches": 0,
+        "sitemapMatches": 1,
         "status": "blocked-by-robots"
       },
       "dataDependencies": {
@@ -8403,10 +8403,12 @@
         "English flashcards from your lesson vocabulary",
         "For adult 1:1 English tutors",
         "Full guide: spaced repetition flashcards for ESL students",
+        "Make a free set without an account",
         "Memory Retention",
         "No credit card required. You decide which vocabulary goes into each set.",
         "Start Free Trial with Flashcards",
         "Turn the words and phrases from a lesson into a set your adult learner practises between sessions. You review and edit every card, share one link, and see each card's review history before the next lesson.",
+        "Want one set right now?",
         "What flashcards add to the learning loop",
         "With SM-2",
         "Without review"
@@ -65871,6 +65873,7 @@
           "src/constants/__tests__/featurePlacementTestSeo.test.ts",
           "src/constants/featureFlashcardsSeo.ts",
           "src/constants/featurePlacementTestSeo.ts",
+          "src/constants/flashcardsSeo.ts",
           "src/constants/placementTestSeo.ts",
           "src/pages/Blog.tsx",
           "src/pages/CookiePolicy.tsx",

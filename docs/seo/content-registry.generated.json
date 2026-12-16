@@ -25,10 +25,10 @@
     ]
   },
   "counts": {
-    "total": 1989,
-    "indexable": 240,
+    "total": 1990,
+    "indexable": 241,
     "byState": {
-      "keep": 90,
+      "keep": 91,
       "improve": 0,
       "merge": 187,
       "retire": 0,
@@ -11586,6 +11586,16 @@
       "reviewer": "",
       "wordCount": 43,
       "hasEncodingIssue": false
+    },
+    {
+      "route": "/flashcards",
+      "canonical": "https://edooqoo.com/flashcards",
+      "type": "spa-route",
+      "state": "keep",
+      "indexable": true,
+      "cluster": "Homework and Retention",
+      "redirectTo": null,
+      "reason": "Strategic product, workflow, evidence, or public resource URL."
     },
     {
       "route": "/food-and-cooking-english-worksheets.html",

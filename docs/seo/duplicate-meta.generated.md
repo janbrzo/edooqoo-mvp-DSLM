@@ -1,6 +1,6 @@
 # Duplicate & weak metadata audit (generated)
 
-Scanned 599 HTML files under `public/`.
+Scanned 600 HTML files under `public/`.
 
 | Metric | Current | Baseline lock |
 | --- | --- | --- |

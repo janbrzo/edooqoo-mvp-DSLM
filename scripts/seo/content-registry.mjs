@@ -676,6 +676,7 @@ const CORE_KEEP_ROUTES = new Set([
   '/features/live-sessions',
   '/features/placement-test',
   '/features/student-hub',
+  '/flashcards',
   '/for-english-tutors',
   '/gallery',
   '/glossary',
@@ -697,7 +698,8 @@ const PRIVATE_ROUTE_PATTERNS = [
   /^\/book(?:\/|$)/,
   /^\/calendar(?:\/|$)/,
   /^\/dashboard(?:\/|$)/,
-  /^\/flashcards(?:\/|$)/,
+  // The bare /flashcards generator is public; only token and shared study links below it are private.
+  /^\/flashcards\/./,
   /^\/forgot-password(?:\/|$)/,
   /^\/gcal-student-callback(?:\/|$)/,
   /^\/homework(?:\/|$)/,

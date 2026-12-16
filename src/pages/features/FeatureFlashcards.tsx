@@ -81,6 +81,10 @@ const FeatureFlashcards: React.FC = () => {
               </Link>
             </Button>
             <p className="text-xs text-muted-foreground">No credit card required. You decide which vocabulary goes into each set.</p>
+            <p className="text-sm text-muted-foreground">
+              Want one set right now?{' '}
+              <Link to="/flashcards" className="font-medium text-primary underline-offset-4 hover:underline">Make a free set without an account</Link>
+            </p>
           </div>
           <ul className="grid gap-3 border-t border-border pt-5 text-sm text-foreground sm:grid-cols-2">
             {[

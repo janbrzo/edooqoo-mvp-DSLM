@@ -21,6 +21,7 @@ export const CORE_SEO_ROUTES = [
   '/features/dslm',
   '/features/homework',
   '/features/flashcards',
+  '/flashcards',
   '/features/calendar',
   '/features/live-sessions',
   '/features/placement-test',

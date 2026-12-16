@@ -1660,6 +1660,20 @@
     },
     {
       "@type": "WebPage",
+      "@id": "https://edooqoo.com/flashcards#webpage",
+      "url": "https://edooqoo.com/flashcards",
+      "name": "Free flashcard maker for English tutors",
+      "description": "No-account page where a tutor pastes up to 12 lesson words or phrases, gets flashcards with a definition, an example sentence and a CEFR label, and shares a 30-day study link with an adult 1:1 student.",
+      "isPartOf": {
+        "@id": "https://edooqoo.com/#website"
+      },
+      "about": {
+        "@id": "https://edooqoo.com/#software"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
       "@id": "https://edooqoo.com/features/calendar#webpage",
       "url": "https://edooqoo.com/features/calendar",
       "name": "English tutor calendar",

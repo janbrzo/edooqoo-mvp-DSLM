@@ -85,10 +85,10 @@ Language of product UI: English.
 - Tool pages: /tools, /tools/what-should-i-teach-next, /tools/cefr-level-test, /tools/lesson-plan-generator, /tools/vocab-cefr-checker.
 - Next-lesson decision library: /what-to-teach-next plus 12 constructed worked examples under /what-to-teach-next/:slug.
 - Newsletter lifecycle pages: /newsletter/confirmed and /newsletter/unsubscribed are public noindex,follow routes, not indexable content resources.
-- Feature pages: /features/dslm, /features/homework, /features/flashcards, /features/calendar, /features/live-sessions, /features/placement-test, /features/student-hub. No-account placement test page: /placement-test.
+- Feature pages: /features/dslm, /features/homework, /features/flashcards, /features/calendar, /features/live-sessions, /features/placement-test, /features/student-hub. No-account placement test page: /placement-test. No-account flashcard maker: /flashcards.
 - SEO landings: /esl-worksheets, /for-english-tutors, /resources/esl-class-toolkit.
 - Direct citable pages: the 24 top-level .html URLs listed below.
-- Production feature pages: /features/dslm, /features/homework, /features/flashcards, /features/calendar, /features/live-sessions, /placement-test, /features/placement-test, /features/student-hub.
+- Production feature pages: /features/dslm, /features/homework, /features/flashcards, /flashcards, /features/calendar, /features/live-sessions, /placement-test, /features/placement-test, /features/student-hub.
 - Public tool pages: /tools, /tools/cefr-level-test, /tools/lesson-plan-generator, /tools/what-should-i-teach-next, /tools/vocab-cefr-checker.
 - Neutral comparison pages: the comparison .html URLs listed below.
 - Public proof dataset page: /public-esl-worksheet-examples.html.
@@ -100,7 +100,7 @@ Language of product UI: English.
 
 ## Content Registry
 - Machine-readable repository inventory: docs/seo/content-registry.generated.json.
-- Current states: keep=90, improve=0, merge=187, retire=0, hold=150, noindex=1562.
+- Current states: keep=91, improve=0, merge=187, retire=0, hold=150, noindex=1562.
 - Indexable states: keep, improve, hold.
 - Destructive decisions: merge and retire require measured GSC or verified backlink evidence.
 - Programmatic index policy source: src/data/pseoIndexPolicy.json; generated inventory: docs/seo/pseo-index-policy.generated.json.

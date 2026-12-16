@@ -8,7 +8,7 @@ import FlashcardLivePreview from '@/components/features/FlashcardLivePreview';
 import { QuickSendFlashcardsForm } from '@/components/landing/QuickSendFlashcardsForm';
 import { PublicFlashcardsDetails } from '@/components/flashcards/PublicFlashcardsDetails';
 import { FLASHCARDS_RELATED_LINKS } from '@/constants/flashcardsPageContent';
-import { FLASHCARDS_SEO } from '@/constants/flashcardsSeo';
+import { FLASHCARDS_JSON_LD, FLASHCARDS_SEO } from '@/constants/flashcardsSeo';
 import type { PublicFlashcardSet } from '@/lib/flashcards/publicFlashcardsApi';
 
 const HERO_TRUST_SIGNALS = [
@@ -27,7 +27,7 @@ const FlashcardsPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <PageSeo title={FLASHCARDS_SEO.title} description={FLASHCARDS_SEO.description} path={FLASHCARDS_SEO.path} />
+      <PageSeo title={FLASHCARDS_SEO.title} description={FLASHCARDS_SEO.description} path={FLASHCARDS_SEO.path} jsonLd={FLASHCARDS_JSON_LD} />
       <PublicWorkflowNav />
       <main>
         <section id="flashcards-generator" className="scroll-mt-24 border-b border-border bg-gradient-to-b from-primary/5 via-background to-background px-4 py-10 sm:py-14">

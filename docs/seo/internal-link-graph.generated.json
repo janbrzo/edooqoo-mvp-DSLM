@@ -1,7 +1,7 @@
 {
   "generatedBy": "scripts/seo/audit-internal-link-graph.mjs",
   "totals": {
-    "pages": 599,
+    "pages": 600,
     "strategic": 186,
     "orphanStrategic": 0,
     "weakTop40": 0,
@@ -24,14 +24,14 @@
       "route": "/chatgpt-alternative-for-english-tutors.html",
       "type": "static-landing",
       "state": "hold",
-      "incoming": 99,
+      "incoming": 100,
       "outgoing": 13
     },
     {
       "route": "/edooqoo-vs-chatgpt.html",
       "type": "static-landing",
       "state": "hold",
-      "incoming": 106,
+      "incoming": 107,
       "outgoing": 13
     },
     {
@@ -45,14 +45,14 @@
       "route": "/features/dslm",
       "type": "spa-route",
       "state": "keep",
-      "incoming": 92,
+      "incoming": 93,
       "outgoing": 47
     },
     {
       "route": "/features/homework",
       "type": "spa-route",
       "state": "keep",
-      "incoming": 268,
+      "incoming": 269,
       "outgoing": 48
     },
     {
@@ -66,21 +66,21 @@
       "route": "/how-it-works",
       "type": "spa-route",
       "state": "keep",
-      "incoming": 124,
+      "incoming": 125,
       "outgoing": 47
     },
     {
       "route": "/one-minute-prep",
       "type": "spa-route",
       "state": "keep",
-      "incoming": 312,
+      "incoming": 313,
       "outgoing": 47
     },
     {
       "route": "/resources",
       "type": "spa-route",
       "state": "keep",
-      "incoming": 143,
+      "incoming": 144,
       "outgoing": 85
     },
     {
@@ -108,14 +108,14 @@
       "route": "/edooqoo-vs-busyteacher.html",
       "type": "static-landing",
       "state": "hold",
-      "incoming": 94,
+      "incoming": 95,
       "outgoing": 13
     },
     {
       "route": "/edooqoo-vs-twee.html",
       "type": "static-landing",
       "state": "hold",
-      "incoming": 90,
+      "incoming": 91,
       "outgoing": 13
     },
     {
@@ -283,7 +283,7 @@
       "route": "/ai-tools-for-private-english-tutors.html",
       "type": "static-landing",
       "state": "keep",
-      "incoming": 103,
+      "incoming": 104,
       "outgoing": 13
     },
     {

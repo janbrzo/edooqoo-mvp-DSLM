@@ -28,7 +28,7 @@ export const FEATURE_PILLS: FeaturePillItem[] = [
   { label: 'Placement Test', icon: GraduationCap, anchorId: 'feature-placement-test', path: '/placement-test' },
   { label: 'DSLM', icon: BrainCircuit, anchorId: 'feature-dslm', path: '/features/dslm' },
   { label: 'Homework', icon: ClipboardCheck, anchorId: 'feature-homework', path: '/features/homework' },
-  { label: 'Flashcards', icon: Layers, anchorId: 'feature-flashcards', path: '/features/flashcards' },
+  { label: 'Flashcards', icon: Layers, anchorId: 'feature-flashcards', path: '/flashcards' },
   { label: 'Live Sessions', icon: Radio, anchorId: 'feature-live-sessions', path: '/features/live-sessions' },
   { label: 'Calendar', icon: Calendar, anchorId: 'feature-calendar', path: '/features/calendar' },
   { label: 'Student Hub', icon: Users, anchorId: 'feature-student-hub', path: '/features/student-hub' },

@@ -167,6 +167,7 @@ export const PUBLIC_ROUTES = new Set([
   "/features/placement-test",
   "/features/student-hub",
   "/fill-in-the-blanks-worksheet-generator.html",
+  "/flashcards",
   "/food-and-cooking-english-worksheets.html",
   "/for-english-tutors",
   "/future-tenses-worksheets-english.html",
