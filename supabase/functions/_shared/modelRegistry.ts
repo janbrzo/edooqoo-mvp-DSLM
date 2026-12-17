@@ -226,36 +226,6 @@ export const MODEL_REGISTRY: ModelRegistryEntry[] = [
       verifiedAt: "2026-12-10",
     },
   },
-  {
-    id: "gpt-4o-mini-tts",
-    provider: "openai",
-    role: "tts-legacy-fallback",
-    useCase: "Fallback text-to-speech for generate-audio when the Realtime speech path fails (POST /v1/audio/speech). Remove after the shutdown date.",
-    consumers: ["generate-audio"],
-    probe: "openai-tts",
-    lifecycle: {
-      shutdownDate: "2027-01-06",
-      replacement: "gpt-realtime-2.1-mini",
-      note: "Fallback only since 2026-12-10: primary speech already runs on gpt-realtime-2.1-mini.",
-      sourceUrl: DEPRECATION_PAGES.openai,
-      verifiedAt: "2026-12-10",
-    },
-  },
-  {
-    id: "tts-1",
-    provider: "openai",
-    role: "tts-legacy-fallback-secondary",
-    useCase: "Last-resort fallback text-to-speech for generate-welcome-test-audio and generate-audio when the Realtime speech path fails. Remove after the shutdown date.",
-    consumers: ["generate-welcome-test-audio", "generate-audio"],
-    probe: "openai-tts",
-    lifecycle: {
-      shutdownDate: "2027-01-06",
-      replacement: "gpt-realtime-2.1-mini",
-      note: "Fallback only since 2026-12-10: primary speech already runs on gpt-realtime-2.1-mini.",
-      sourceUrl: DEPRECATION_PAGES.openai,
-      verifiedAt: "2026-12-10",
-    },
-  },
 
   // ── Google Vertex AI (GEMINI_VERTEX_API_KEY service account) ─────────────
   {

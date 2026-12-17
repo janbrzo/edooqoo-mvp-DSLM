@@ -3,7 +3,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { logModelFailure } from "../_shared/modelFailureLogger.ts";
 import { resolveCaller } from "../_shared/auth.ts";
 import { REALTIME_SPEECH_MODEL, RealtimeSpeechError, synthesizeRealtimeSpeech } from "../_shared/realtimeSpeech.ts";
-import { LISTENING_VOICES, toLegacySpeechVoice } from "../_shared/speechText.ts";
+import { LISTENING_VOICES } from "../_shared/speechText.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -112,47 +112,17 @@ OUTPUT FORMAT: Return ONLY the spoken text (no JSON, no markdown).`;
     }
     console.log(`✅ [AUDIO] Transcript generated: ${transcript.length} chars`);
 
-    // STEP B: Synthesize speech. Primary: Realtime API (reads the transcript word for word,
-    // verified against the spoken transcript). Fallback: the legacy /v1/audio/speech models,
-    // which OpenAI shuts down on 2027-01-06.
-    async function generateTTS(model: string): Promise<ArrayBuffer> {
-      const r = await fetch("https://api.openai.com/v1/audio/speech", {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${OPENAI_API_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model,
-          voice: toLegacySpeechVoice(randomVoice),
-          input: transcript,
-          response_format: "mp3",
-        }),
-      });
-      if (!r.ok) {
-        const errBody = await r.text();
-        await logModelFailure({
-          model,
-          provider: "openai",
-          status: r.status,
-          endpoint: "/v1/audio/speech",
-          error: errBody,
-          functionName: "generate-audio",
-        });
-        throw new Error(`TTS ${model} failed (${r.status}): ${errBody.substring(0, 300)}`);
-      }
-      return r.arrayBuffer();
-    }
-
+    // STEP B: Synthesize speech through the Realtime API. Every chunk must
+    // match the transcript word for word; a failed request returns an error.
+    const ttsModel = REALTIME_SPEECH_MODEL;
     let audioBuffer: ArrayBuffer;
-    let ttsModel = REALTIME_SPEECH_MODEL;
     try {
       const speech = await synthesizeRealtimeSpeech({ apiKey: OPENAI_API_KEY, text: transcript, voice: randomVoice, timeoutMs: 100_000 });
       audioBuffer = speech.mp3.buffer as ArrayBuffer;
       console.log(`✅ [AUDIO] Realtime speech: ${speech.chunks} chunks, ~${speech.seconds}s`);
     } catch (realtimeError) {
       const message = (realtimeError as Error).message;
-      console.warn(`⚠️ [AUDIO] ${REALTIME_SPEECH_MODEL} failed, falling back to gpt-4o-mini-tts:`, message);
+      console.error(`❌ [AUDIO] ${REALTIME_SPEECH_MODEL} failed:`, message);
       await logModelFailure({
         model: REALTIME_SPEECH_MODEL,
         provider: "openai",
@@ -161,14 +131,7 @@ OUTPUT FORMAT: Return ONLY the spoken text (no JSON, no markdown).`;
         error: message,
         functionName: "generate-audio",
       });
-      try {
-        ttsModel = "gpt-4o-mini-tts";
-        audioBuffer = await generateTTS("gpt-4o-mini-tts");
-      } catch (e) {
-        console.warn(`⚠️ [AUDIO] gpt-4o-mini-tts failed, falling back to tts-1:`, (e as Error).message);
-        ttsModel = "tts-1";
-        audioBuffer = await generateTTS("tts-1");
-      }
+      throw realtimeError;
     }
     console.log(`✅ [AUDIO] TTS generated via ${ttsModel}: ${audioBuffer.byteLength} bytes`);
 
@@ -216,7 +179,7 @@ OUTPUT FORMAT: Return ONLY the spoken text (no JSON, no markdown).`;
         console.warn(`[AUDIO] ⚠️ R2 upload failed (${uploadResponse.status}), using base64 fallback`);
       }
     } catch (uploadError) {
-      console.warn(`[AUDIO] ⚠️ R2 upload error:`, uploadError.message, ', using base64 fallback');
+      console.warn(`[AUDIO] ⚠️ R2 upload error:`, uploadError instanceof Error ? uploadError.message : String(uploadError), ', using base64 fallback');
     }
     
     return new Response(
@@ -259,7 +222,7 @@ OUTPUT FORMAT: Return ONLY the spoken text (no JSON, no markdown).`;
       console.error("Failed to dispatch audio failure notification:", notifyErr);
     }
     return new Response(
-      JSON.stringify({ error: error.message }),
+      JSON.stringify({ error: error instanceof Error ? error.message : String(error) }),
       { 
         status: 500, 
         headers: { ...corsHeaders, 'Content-Type': 'application/json' } 

@@ -7,24 +7,16 @@ export const REALTIME_VOICES = [
 ] as const;
 export type RealtimeVoice = (typeof REALTIME_VOICES)[number];
 
-/** Voices accepted by every speech path (Realtime and the legacy Speech API fallbacks). */
+/** Voices available for generated listening exercises. */
 export const LISTENING_VOICES: RealtimeVoice[] = ["marin", "cedar", "alloy", "ash", "coral", "echo", "sage", "shimmer"];
 
 const LEGACY_TO_REALTIME: Record<string, RealtimeVoice> = { nova: "marin", onyx: "cedar", fable: "ballad" };
-const REALTIME_TO_LEGACY: Record<string, string> = { marin: "nova", cedar: "onyx", ballad: "fable", verse: "alloy" };
 
 /** Maps any stored or requested voice name to one the Realtime API accepts. */
 export function toRealtimeVoice(voice: unknown): RealtimeVoice {
   const v = typeof voice === "string" ? voice.toLowerCase() : "";
   if ((REALTIME_VOICES as readonly string[]).includes(v)) return v as RealtimeVoice;
   return LEGACY_TO_REALTIME[v] ?? "marin";
-}
-
-/** Maps a voice name to one the legacy Speech API models accept (used only by the fallback). */
-export function toLegacySpeechVoice(voice: unknown): string {
-  const v = typeof voice === "string" ? voice.toLowerCase() : "";
-  if (REALTIME_TO_LEGACY[v]) return REALTIME_TO_LEGACY[v];
-  return ["alloy", "ash", "coral", "echo", "fable", "onyx", "nova", "sage", "shimmer"].includes(v) ? v : "nova";
 }
 
 /**

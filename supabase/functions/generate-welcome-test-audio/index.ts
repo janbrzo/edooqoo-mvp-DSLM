@@ -1,15 +1,14 @@
 /**
  * generate-welcome-test-audio - Generate TTS audio for Welcome Test listening questions.
- * Uses the OpenAI Realtime API (word-for-word reading, verified against the spoken
- * transcript), with the legacy TTS-1 Speech API as fallback until its 2027-01-06 shutdown.
- * Uploads to R2 for permanent storage.
+ * Uses only the OpenAI Realtime API (word-for-word reading, verified against
+ * the spoken transcript). Uploads to R2 for permanent storage.
  */
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { logModelFailure } from "../_shared/modelFailureLogger.ts";
 import { resolveCaller, teacherIdOf } from "../_shared/auth.ts";
 import { REALTIME_SPEECH_MODEL, RealtimeSpeechError, synthesizeRealtimeSpeech } from "../_shared/realtimeSpeech.ts";
-import { REALTIME_VOICES, toLegacySpeechVoice } from "../_shared/speechText.ts";
+import { REALTIME_VOICES } from "../_shared/speechText.ts";
 
 /** Listening transcripts are short; the cap stops the endpoint being a free TTS proxy. */
 const MAX_TRANSCRIPT_CHARS = 2000;
@@ -65,7 +64,7 @@ serve(async (req) => {
       console.log(`Realtime speech: ${speech.chunks} chunks, ~${speech.seconds}s`);
     } catch (realtimeError) {
       const message = (realtimeError as Error).message;
-      console.warn(`${REALTIME_SPEECH_MODEL} failed, falling back to tts-1:`, message);
+      console.error(`${REALTIME_SPEECH_MODEL} failed:`, message);
       await logModelFailure({
         model: REALTIME_SPEECH_MODEL,
         provider: 'openai',
@@ -74,38 +73,7 @@ serve(async (req) => {
         error: message.slice(0, 500),
         functionName: 'generate-welcome-test-audio',
       });
-
-      // Legacy Speech API fallback (reads the input verbatim).
-      const response = await fetch('https://api.openai.com/v1/audio/speech', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${OPENAI_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: 'tts-1',
-          input: transcript,
-          voice: toLegacySpeechVoice(selectedVoice),
-          response_format: 'mp3',
-        }),
-      });
-
-      if (!response.ok) {
-        const errText = await response.text();
-        console.error('TTS generation error:', errText);
-        await logModelFailure({
-          model: 'tts-1',
-          provider: 'openai',
-          status: response.status,
-          endpoint: 'https://api.openai.com/v1/audio/speech',
-          error: errText.slice(0, 500),
-          functionName: 'generate-welcome-test-audio',
-        });
-        return new Response(JSON.stringify({ error: 'Audio generation failed', details: errText }), {
-          status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
-      }
-      audioArrayBuffer = await response.arrayBuffer();
+      throw realtimeError;
     }
 
     // Raw audio bytes - use chunked conversion to avoid stack overflow
@@ -155,7 +123,7 @@ serve(async (req) => {
     });
   } catch (error) {
     console.error('Error:', error);
-    return new Response(JSON.stringify({ error: error.message }), {
+    return new Response(JSON.stringify({ error: error instanceof Error ? error.message : String(error) }), {
       status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   }

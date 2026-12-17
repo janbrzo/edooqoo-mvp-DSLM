@@ -4,11 +4,8 @@ import {
   LISTENING_VOICES,
   REALTIME_VOICES,
   splitForSpeech,
-  toLegacySpeechVoice,
   toRealtimeVoice,
 } from '../../../supabase/functions/_shared/speechText';
-
-const LEGACY_SPEECH_VOICES = ['alloy', 'ash', 'coral', 'echo', 'fable', 'onyx', 'nova', 'sage', 'shimmer'];
 
 describe('speech voices', () => {
   it('maps every stored legacy voice to a voice the Realtime API accepts', () => {
@@ -19,9 +16,9 @@ describe('speech voices', () => {
     expect(toRealtimeVoice('echo')).toBe('echo');
   });
 
-  it('maps every listening voice to a voice the legacy fallback accepts', () => {
-    for (const v of [...LISTENING_VOICES, ...REALTIME_VOICES]) {
-      expect(LEGACY_SPEECH_VOICES).toContain(toLegacySpeechVoice(v));
+  it('uses only Realtime-compatible voices for listening exercises', () => {
+    for (const voice of LISTENING_VOICES) {
+      expect(REALTIME_VOICES).toContain(voice);
     }
   });
 });

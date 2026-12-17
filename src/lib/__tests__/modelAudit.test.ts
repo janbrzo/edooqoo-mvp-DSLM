@@ -293,6 +293,18 @@ describe('MODEL_REGISTRY integrity', () => {
     }
   });
 
+  it('keeps retired speech fallbacks out of production functions and the daily audit', () => {
+    const retiredModels = ['gpt-4o-mini-tts', 'tts-1'];
+    expect(MODEL_REGISTRY.map((entry) => entry.id)).not.toContain('gpt-4o-mini-tts');
+    expect(MODEL_REGISTRY.map((entry) => entry.id)).not.toContain('tts-1');
+
+    for (const functionName of ['generate-audio', 'generate-welcome-test-audio']) {
+      const source = readFileSync(join(__dirname, '../../../supabase/functions', functionName, 'index.ts'), 'utf8');
+      expect(source).not.toContain('/v1/audio/speech');
+      for (const model of retiredModels) expect(source).not.toContain(model);
+    }
+  });
+
   it('covers every model id hardcoded in supabase/functions', () => {
     const root = join(__dirname, '../../../supabase/functions');
     const skip = new Set(['audit-llm-models', 'test-model-failure-logger', 'mcp', 'node_modules']);
