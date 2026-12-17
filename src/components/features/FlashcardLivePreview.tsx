@@ -127,13 +127,29 @@ const FlashcardLivePreview: React.FC<FlashcardLivePreviewProps> = ({
 
       {card ? (
         <div className="mt-5 flex flex-1 flex-col">
-          <div className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-border bg-background p-6 text-center">
+          <div
+            role={revealed ? undefined : 'button'}
+            tabIndex={revealed ? undefined : 0}
+            aria-label={revealed ? undefined : 'Click card to show answer'}
+            onClick={() => setRevealed(true)}
+            onKeyDown={event => {
+              if (!revealed && (event.key === 'Enter' || event.key === ' ')) {
+                event.preventDefault();
+                setRevealed(true);
+              }
+            }}
+            className={cn(
+              'flex flex-1 flex-col items-center justify-center rounded-2xl border border-border bg-background p-6 text-center',
+              !revealed && 'cursor-pointer transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+            )}
+          >
             <p className="mb-3 text-xs text-muted-foreground">
               English
               {card.cefrLevel && <span className="ml-1 rounded border border-border px-1.5 py-0.5 font-medium">{card.cefrLevel} vocabulary</span>}
             </p>
             <p className="break-words text-2xl font-bold text-foreground md:text-3xl">{card.frontText}</p>
             {card.frontExample && <p className="mt-3 text-sm italic text-muted-foreground">"{card.frontExample}"</p>}
+            {!revealed && <p className="mt-4 text-xs text-muted-foreground">Click the card to show the answer</p>}
             {revealed && (
               <p data-testid="flashcard-preview-answer" className="mt-5 border-t border-border pt-5 text-base font-medium text-foreground">
                 {card.backText}

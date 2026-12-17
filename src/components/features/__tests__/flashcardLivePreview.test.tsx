@@ -62,6 +62,38 @@ afterEach(() => {
 });
 
 describe('Flashcard live preview', () => {
+  it('reveals the answer by clicking the card without rating or advancing it', () => {
+    const view = mount(<FlashcardLivePreview />);
+    const card = view.root.findByProps({ 'aria-label': 'Click card to show answer' });
+    expect(card.props.role).toBe('button');
+    expect(card.props.tabIndex).toBe(0);
+    act(() => card.props.onClick());
+    expect(pageText(view)).toContain(FLASHCARDS_PREVIEW_CARDS[0].backText);
+    expect(pageText(view)).toContain('Round 1 · Card 1 of 4');
+    expect(view.root.findAllByProps({ 'aria-label': 'Click card to show answer' })).toHaveLength(0);
+    expect(localStorage.length).toBe(0);
+    press(view, 'I Know This');
+    expect(pageText(view)).toContain('Round 1 · Card 2 of 4');
+    expect(view.root.findByProps({ 'aria-label': 'Click card to show answer' }).props.tabIndex).toBe(0);
+  });
+
+  it.each(['Enter', ' '])('reveals the card with the %j key without advancing', key => {
+    const view = mount(<FlashcardLivePreview />);
+    const preventDefault = vi.fn();
+    act(() => view.root.findByProps({ 'aria-label': 'Click card to show answer' }).props.onKeyDown({ key, preventDefault }));
+    expect(preventDefault).toHaveBeenCalledOnce();
+    expect(pageText(view)).toContain(FLASHCARDS_PREVIEW_CARDS[0].backText);
+    expect(pageText(view)).toContain('Round 1 · Card 1 of 4');
+  });
+
+  it('ignores unrelated keys on the card', () => {
+    const view = mount(<FlashcardLivePreview />);
+    const preventDefault = vi.fn();
+    act(() => view.root.findByProps({ 'aria-label': 'Click card to show answer' }).props.onKeyDown({ key: 'ArrowRight', preventDefault }));
+    expect(preventDefault).not.toHaveBeenCalled();
+    expect(pageText(view)).not.toContain(FLASHCARDS_PREVIEW_CARDS[0].backText);
+  });
+
   it('hides the answer until the visitor asks for it', () => {
     const view = mount(<FlashcardLivePreview />);
     const first = FLASHCARDS_PREVIEW_CARDS[0];
