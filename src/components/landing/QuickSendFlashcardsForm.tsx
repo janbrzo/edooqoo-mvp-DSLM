@@ -22,10 +22,12 @@ interface QuickSendFlashcardsFormProps {
   onReset?: () => void;
   /** A set generated earlier on this page, so reopening the form keeps its link. */
   initialSet?: PublicFlashcardSet | null;
+  /** Compact inline presentation for the homepage preview; the default page form stays unchanged. */
+  compact?: boolean;
 }
 
 /** Lets a teacher without an account turn lesson vocabulary into a shareable flashcard set. */
-export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = null }: QuickSendFlashcardsFormProps) {
+export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = null, compact = false }: QuickSendFlashcardsFormProps) {
   const [words, setWords] = useState('');
   const [generating, setGenerating] = useState(false);
   const [set, setSet] = useState<PublicFlashcardSet | null>(initialSet);
@@ -96,7 +98,7 @@ export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = nul
           <Label htmlFor="quick-flashcards-words">Words or phrases from your lesson</Label>
           <Textarea
             id="quick-flashcards-words"
-            rows={4}
+            rows={compact ? 2 : 4}
             maxLength={1200}
             value={words}
             onChange={(event) => setWords(event.target.value)}
@@ -113,19 +115,20 @@ export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = nul
           {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
           {generating ? 'Writing definitions and examples' : 'Generate flashcard set'}
         </Button>
-        <p className="text-xs leading-5 text-muted-foreground">No account needed. You get a study link to share with your student.</p>
+        {!compact && <p className="text-xs leading-5 text-muted-foreground">No account needed. You get a study link to share with your student.</p>}
       </div>
     );
   }
 
   const cardCount = set.cards.length;
+  const SendContainer = compact ? 'details' : 'div';
   const whatsappMessage = encodeURIComponent(
     `Hi${studentName.trim() ? ` ${studentName.trim()}` : ''}, here are your flashcards with vocabulary from our lesson: ${set.setUrl}`,
   );
 
   return (
     <div className="space-y-4">
-      <div role="status" className="space-y-3 rounded-3xl border border-success/30 bg-success/10 p-5">
+      <div role="status" className={`space-y-3 rounded-3xl border border-success/30 bg-success/10 ${compact ? 'p-3' : 'p-5'}`}>
         <div className="flex items-start gap-3">
           <CheckCircle2 className="h-6 w-6 shrink-0 text-success" />
           <div className="space-y-1">
@@ -139,7 +142,7 @@ export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = nul
             </p>
           </div>
         </div>
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div className={`flex flex-col gap-2 ${compact ? '' : 'sm:flex-row'}`}>
           <Input readOnly value={set.setUrl} aria-label="Flashcards link" onFocus={(event) => event.target.select()} className="text-xs" />
           <Button variant="outline" className="shrink-0 rounded-full" onClick={() => { void copyLink(set.setUrl); }}>
             <Clipboard className="h-4 w-4" />Copy link
@@ -151,7 +154,7 @@ export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = nul
           </Button>
         </div>
         <Button variant="ghost" size="sm" className="rounded-full" onClick={editWords}>
-          <Pencil className="h-4 w-4" />Change the words
+          <Pencil className="h-4 w-4" />{compact ? 'Reset to example' : 'Change the words'}
         </Button>
       </div>
 
@@ -166,8 +169,12 @@ export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = nul
           </p>
         </div>
       ) : (
-        <div className="space-y-3">
-          <p className="text-sm font-semibold text-foreground">Send to student</p>
+        <SendContainer className="space-y-3">
+          {compact ? (
+            <summary className="cursor-pointer rounded-lg py-2 text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Send to student</summary>
+          ) : (
+            <p className="text-sm font-semibold text-foreground">Send to student</p>
+          )}
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label htmlFor="quick-flashcards-student-name">Student's first name</Label>
@@ -192,7 +199,7 @@ export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = nul
             {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}Send to student
           </Button>
           <p className="text-xs leading-5 text-muted-foreground">The link is valid for 30 days. We use your email only to send you this link.</p>
-        </div>
+        </SendContainer>
       )}
     </div>
   );

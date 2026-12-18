@@ -28,10 +28,10 @@ const generatedSet = {
 };
 
 vi.mock('../QuickSendFlashcardsForm', () => ({
-  QuickSendFlashcardsForm: ({ onGenerated, onReset, initialSet }: { onGenerated: (set: unknown) => void; onReset: () => void; initialSet: { setUrl: string } | null }) => (
-    <div>
+  QuickSendFlashcardsForm: ({ onGenerated, onReset, initialSet, compact }: { onGenerated: (set: unknown) => void; onReset: () => void; initialSet: { setUrl: string } | null; compact?: boolean }) => (
+    <div data-testid="inline-flashcard-generator" data-compact={compact}>
       <button type="button" onClick={() => onGenerated(generatedSet)}>Generate flashcard set</button>
-      <button type="button" onClick={() => onReset()}>Change the words</button>
+      <button type="button" onClick={() => onReset()}>Reset to example</button>
       <span>{initialSet ? `kept ${initialSet.setUrl}` : 'no set yet'}</span>
     </div>
   ),
@@ -158,13 +158,15 @@ describe('landing product proof actions', () => {
   it('replaces the example cards with the generated set and restores them when the words are changed', () => {
     const { view } = mount();
     clickButton(view, 'Flashcards');
-    clickButton(view, 'Use your own words');
+    expect(view.root.findByProps({ 'data-testid': 'inline-flashcard-generator' }).props['data-compact']).toBe(true);
+    expect(view.root.findAllByProps({ role: 'dialog' })).toHaveLength(0);
     expect(allText(view)).toContain('no set yet');
     clickButton(view, 'Generate flashcard set');
     expect(allText(view)).toContain('sign off on');
     expect(allText(view)).toContain('Round 1 · Card 1 of 1');
-    expect(allText(view)).toContain('Share or change your set');
-    clickButton(view, 'Change the words');
+    expect(allText(view)).toContain(`kept ${generatedSet.setUrl}`);
+    expect(view.root.findAllByProps({ role: 'dialog' })).toHaveLength(0);
+    clickButton(view, 'Reset to example');
     expect(allText(view)).toContain('Round 1 · Card 1 of 4');
     expect(allText(view)).not.toContain('sign off on');
   });

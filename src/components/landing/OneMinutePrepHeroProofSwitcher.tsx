@@ -14,7 +14,6 @@ import {
   MessagesSquare,
   Mic,
   Play,
-  Sparkles,
   UserRound,
   Volume2,
 } from 'lucide-react';
@@ -24,7 +23,6 @@ import TeacherFilmPlayer from '@/components/landing/TeacherFilmPlayer';
 import PlacementLiveTestEmbed from '@/components/placement/PlacementLiveTestEmbed';
 import FlashcardLivePreview from '@/components/features/FlashcardLivePreview';
 import { QuickSendFlashcardsForm } from '@/components/landing/QuickSendFlashcardsForm';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import type { PublicFlashcardSet } from '@/lib/flashcards/publicFlashcardsApi';
 
 const EXAMPLE_WORKSHEET_TOPIC = 'Cross-Cultural Negotiations in Tech';
@@ -115,10 +113,13 @@ const HomeworkPreview = () => (
 
 const FlashcardsPreview = () => {
   const [generated, setGenerated] = useState<PublicFlashcardSet | null>(null);
-  const [generatorOpen, setGeneratorOpen] = useState(false);
 
   return (
     <div className={previewBodyClass}>
+      <div className="mb-4 max-h-[240px] shrink-0 overflow-y-auto border-b border-border pb-4">
+        <h2 className="mb-2 text-sm font-semibold text-foreground">Use your own words</h2>
+        <QuickSendFlashcardsForm compact initialSet={generated} onGenerated={setGenerated} onReset={() => setGenerated(null)} />
+      </div>
       <FlashcardLivePreview
         variant="embedded"
         className="min-h-0 flex-1 bg-transparent p-0 md:p-0"
@@ -127,23 +128,11 @@ const FlashcardsPreview = () => {
         title={generated ? 'Vocabulary from your lesson' : undefined}
         notice={generated ? 'Practice preview. Ratings here are not saved.' : undefined}
       />
-      <div className="mt-4 grid gap-2 sm:grid-cols-2">
-        <Button className="h-auto min-h-11 whitespace-normal rounded-full px-4 py-2.5" onClick={() => setGeneratorOpen(true)}>
-          <Sparkles className="h-4 w-4" />{generated ? 'Share or change your set' : 'Use your own words'}
-        </Button>
-        <Button asChild variant="outline" className="h-auto min-h-11 whitespace-normal rounded-full px-4 py-2.5">
+      <div className="mt-4">
+        <Button asChild variant="outline" className="h-auto min-h-11 w-full whitespace-normal rounded-full px-4 py-2.5">
           <Link to="/features/flashcards">Explore Smart Flashcards<ArrowRight className="h-4 w-4" /></Link>
         </Button>
       </div>
-      <Dialog open={generatorOpen} onOpenChange={setGeneratorOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
-          <DialogHeader>
-            <DialogTitle>Flashcards from your lesson words</DialogTitle>
-            <DialogDescription>Paste the vocabulary, get a study link and send it to your student. No account needed.</DialogDescription>
-          </DialogHeader>
-          <QuickSendFlashcardsForm initialSet={generated} onGenerated={setGenerated} onReset={() => setGenerated(null)} />
-        </DialogContent>
-      </Dialog>
     </div>
   );
 };

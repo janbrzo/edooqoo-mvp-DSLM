@@ -74,6 +74,23 @@ afterEach(() => {
 });
 
 describe('QuickSendFlashcardsForm', () => {
+  it('generates and copies inline in compact mode, then restores the example without losing the entered words', async () => {
+    const onGenerated = vi.fn();
+    const onReset = vi.fn();
+    const view = mount(<QuickSendFlashcardsForm compact onGenerated={onGenerated} onReset={onReset} />);
+    expect(field(view, 'quick-flashcards-words').props.rows).toBe(2);
+    await generateFrom(view, 'trade-off; follow up on');
+    expect(onGenerated).toHaveBeenCalledWith(generatedSet);
+    expect(writeText).toHaveBeenCalledWith(setUrl);
+    expect(linkField(view).props.value).toBe(setUrl);
+    expect(textOf(view.root)).toContain('Link copied.');
+    expect(view.root.findByType('details').props.open).toBeUndefined();
+    expect(textOf(view.root.findByType('summary'))).toBe('Send to student');
+    await press(view, 'Reset to example');
+    expect(onReset).toHaveBeenCalledTimes(1);
+    expect(field(view, 'quick-flashcards-words').props.value).toBe('trade-off; follow up on');
+  });
+
   it('does not call the generator without a word', async () => {
     const view = mount(<QuickSendFlashcardsForm />);
     await press(view, 'Generate flashcard set');
