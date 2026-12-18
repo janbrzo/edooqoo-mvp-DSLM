@@ -63,6 +63,8 @@ describe('/flashcards no-account generator page', () => {
     expect(bridge(view)).toHaveLength(0);
     expect(form.props?.initialSet).toBeNull();
     expect(view.root.findAllByType('h1')).toHaveLength(1);
+    expect(view.root.findAllByType('h2').map(textOf)).toContain('Use your own words');
+    expect(view.root.findAllByProps({ role: 'dialog' })).toHaveLength(0);
   });
 
   it('replaces the example with the generated set and restores it when the words are changed', () => {

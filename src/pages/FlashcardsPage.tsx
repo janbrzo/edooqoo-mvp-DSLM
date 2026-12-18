@@ -47,7 +47,7 @@ const FlashcardsPage: React.FC = () => {
 
               <div className="rounded-3xl border border-primary/20 bg-card p-5 shadow-md sm:p-6">
                 <div className="mb-4 flex items-center justify-between gap-2">
-                  <h2 className="text-base font-semibold text-foreground">Make a flashcard set for your student</h2>
+                  <h2 className="text-base font-semibold text-foreground">Use your own words</h2>
                   <span className="shrink-0 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">Free · 30-day link</span>
                 </div>
                 <QuickSendFlashcardsForm initialSet={generated} onGenerated={setGenerated} onReset={() => setGenerated(null)} />

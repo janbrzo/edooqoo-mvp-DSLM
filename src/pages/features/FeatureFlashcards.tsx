@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import FeaturePageLayout from '@/components/features/FeaturePageLayout';
 import FlashcardLivePreview from '@/components/features/FlashcardLivePreview';
+import { QuickSendFlashcardsForm } from '@/components/landing/QuickSendFlashcardsForm';
+import type { PublicFlashcardSet } from '@/lib/flashcards/publicFlashcardsApi';
 import { Button } from '@/components/ui/button';
 import FeatureBenefits from '@/components/features/FeatureBenefits';
 import FlashcardAccountWorkflowSteps from '@/components/features/FlashcardAccountWorkflowSteps';
@@ -53,6 +55,7 @@ const faqItems = [
 
 const FeatureFlashcards: React.FC = () => {
   const location = useLocation();
+  const [generated, setGenerated] = useState<PublicFlashcardSet | null>(null);
   return (
   <FeaturePageLayout
     title={FEATURE_FLASHCARDS_SEO.title}
@@ -100,8 +103,19 @@ const FeatureFlashcards: React.FC = () => {
             ))}
           </ul>
         </div>
-        <div className="min-w-0 lg:col-span-6">
-          <FlashcardLivePreview />
+        <div className="min-w-0 rounded-3xl border border-border bg-card p-5 shadow-sm md:p-6 lg:col-span-6">
+          <div className="mb-4 max-h-[240px] overflow-y-auto border-b border-border pb-4">
+            <h2 className="mb-2 text-sm font-semibold text-foreground">Use your own words</h2>
+            <QuickSendFlashcardsForm compact initialSet={generated} onGenerated={setGenerated} onReset={() => setGenerated(null)} />
+          </div>
+          <FlashcardLivePreview
+            variant="embedded"
+            className="min-h-0 p-0 md:p-0"
+            cards={generated?.cards}
+            label={generated ? 'Your flashcard set' : undefined}
+            title={generated ? 'Vocabulary from your lesson' : undefined}
+            notice={generated ? 'Practice preview. Ratings here are not saved.' : undefined}
+          />
         </div>
       </div>
     </section>
