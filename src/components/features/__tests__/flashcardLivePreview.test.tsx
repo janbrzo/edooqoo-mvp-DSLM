@@ -71,6 +71,16 @@ describe('Flashcard live preview', () => {
     expect(pageText(view)).toContain(FLASHCARDS_PREVIEW_CARDS[0].backText);
     expect(pageText(view)).toContain('Round 1 · Card 1 of 4');
     expect(view.root.findAllByProps({ 'aria-label': 'Click card to show answer' })).toHaveLength(0);
+    const revealedCard = view.root.findByProps({ 'aria-label': 'Click card to hide answer' });
+    expect(revealedCard.props.role).toBe('button');
+    expect(revealedCard.props.tabIndex).toBe(0);
+    expect(revealedCard.props['aria-pressed']).toBe(true);
+    act(() => revealedCard.props.onClick());
+    expect(pageText(view)).not.toContain(FLASHCARDS_PREVIEW_CARDS[0].backText);
+    expect(pageText(view)).toContain('Round 1 · Card 1 of 4');
+    expect(view.root.findByProps({ 'aria-label': 'Click card to show answer' }).props['aria-pressed']).toBe(false);
+    expect(localStorage.length).toBe(0);
+    press(view, 'Show answer');
     expect(localStorage.length).toBe(0);
     press(view, 'I Know This');
     expect(pageText(view)).toContain('Round 1 · Card 2 of 4');
@@ -82,6 +92,20 @@ describe('Flashcard live preview', () => {
     const preventDefault = vi.fn();
     act(() => view.root.findByProps({ 'aria-label': 'Click card to show answer' }).props.onKeyDown({ key, preventDefault }));
     expect(preventDefault).toHaveBeenCalledOnce();
+    expect(pageText(view)).toContain(FLASHCARDS_PREVIEW_CARDS[0].backText);
+    expect(pageText(view)).toContain('Round 1 · Card 1 of 4');
+    act(() => view.root.findByProps({ 'aria-label': 'Click card to hide answer' }).props.onKeyDown({ key, preventDefault }));
+    expect(preventDefault).toHaveBeenCalledTimes(2);
+    expect(pageText(view)).not.toContain(FLASHCARDS_PREVIEW_CARDS[0].backText);
+    expect(pageText(view)).toContain('Round 1 · Card 1 of 4');
+    expect(localStorage.length).toBe(0);
+  });
+
+  it('does not repeatedly flip the card while an activation key is held down', () => {
+    const view = mount(<FlashcardLivePreview />);
+    const preventDefault = vi.fn();
+    act(() => view.root.findByProps({ 'aria-label': 'Click card to show answer' }).props.onKeyDown({ key: 'Enter', preventDefault }));
+    act(() => view.root.findByProps({ 'aria-label': 'Click card to hide answer' }).props.onKeyDown({ key: 'Enter', repeat: true, preventDefault }));
     expect(pageText(view)).toContain(FLASHCARDS_PREVIEW_CARDS[0].backText);
     expect(pageText(view)).toContain('Round 1 · Card 1 of 4');
   });

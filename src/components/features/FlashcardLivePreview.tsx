@@ -128,19 +128,20 @@ const FlashcardLivePreview: React.FC<FlashcardLivePreviewProps> = ({
       {card ? (
         <div className="mt-5 flex flex-1 flex-col">
           <div
-            role={revealed ? undefined : 'button'}
-            tabIndex={revealed ? undefined : 0}
-            aria-label={revealed ? undefined : 'Click card to show answer'}
-            onClick={() => setRevealed(true)}
+            role="button"
+            tabIndex={0}
+            aria-label={revealed ? 'Click card to hide answer' : 'Click card to show answer'}
+            aria-pressed={revealed}
+            onClick={() => setRevealed(current => !current)}
             onKeyDown={event => {
-              if (!revealed && (event.key === 'Enter' || event.key === ' ')) {
+              if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
-                setRevealed(true);
+                if (!event.repeat) setRevealed(current => !current);
               }
             }}
             className={cn(
               'flex flex-1 flex-col items-center justify-center rounded-2xl border border-border bg-background p-6 text-center',
-              !revealed && 'cursor-pointer transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+              'cursor-pointer transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
             )}
           >
             <p className="mb-3 text-xs text-muted-foreground">
@@ -149,7 +150,7 @@ const FlashcardLivePreview: React.FC<FlashcardLivePreviewProps> = ({
             </p>
             <p className="break-words text-2xl font-bold text-foreground md:text-3xl">{card.frontText}</p>
             {card.frontExample && <p className="mt-3 text-sm italic text-muted-foreground">"{card.frontExample}"</p>}
-            {!revealed && <p className="mt-4 text-xs text-muted-foreground">Click the card to show the answer</p>}
+            <p className="mt-4 text-xs text-muted-foreground">{revealed ? 'Click the card to hide the answer' : 'Click the card to show the answer'}</p>
             {revealed && (
               <p data-testid="flashcard-preview-answer" className="mt-5 border-t border-border pt-5 text-base font-medium text-foreground">
                 {card.backText}
