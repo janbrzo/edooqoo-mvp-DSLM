@@ -17,6 +17,14 @@ vi.mock('@/lib/flashcards/publicFlashcardsApi', async () => {
   };
 });
 
+vi.mock('@/components/ui/dialog', () => ({
+  Dialog: ({ children, open }: React.PropsWithChildren<{ open: boolean }>) => (open ? <div role="dialog">{children}</div> : null),
+  DialogContent: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
+  DialogHeader: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
+  DialogTitle: ({ children }: React.PropsWithChildren) => <h2>{children}</h2>,
+  DialogDescription: ({ children }: React.PropsWithChildren) => <p>{children}</p>,
+}));
+
 const setUrl = 'https://edooqoo.com/flashcards/shared/token_abcdefghijklmnopqrstu';
 const generatedSet = {
   token: 'token_abcdefghijklmnopqrstu',
@@ -54,6 +62,12 @@ const press = async (view: ReactTestRenderer, label: string) => {
 };
 const linkField = (view: ReactTestRenderer) =>
   view.root.findAll(item => item.type === 'input' && item.props['aria-label'] === 'Flashcards link')[0];
+const dialogs = (view: ReactTestRenderer) => view.root.findAll(item => item.type === 'div' && item.props.role === 'dialog');
+const submitEmail = async (view: ReactTestRenderer) => {
+  const preventDefault = vi.fn();
+  await act(async () => { view.root.findByType('form').props.onSubmit({ preventDefault }); });
+  expect(preventDefault).toHaveBeenCalled();
+};
 const generateFrom = async (view: ReactTestRenderer, words: string) => {
   type(view, 'quick-flashcards-words', words);
   await press(view, 'Generate flashcard set');
@@ -84,9 +98,12 @@ describe('QuickSendFlashcardsForm', () => {
     expect(writeText).toHaveBeenCalledWith(setUrl);
     expect(linkField(view).props.value).toBe(setUrl);
     expect(textOf(view.root)).toContain('Link copied.');
-    expect(view.root.findAll(item => item.type === 'input' && item.props.id === 'quick-flashcards-student-name')).toHaveLength(0);
+    expect(dialogs(view)).toHaveLength(0);
     await press(view, 'Send by email');
+    expect(dialogs(view)).toHaveLength(1);
+    expect(textOf(dialogs(view)[0])).toContain('Send flashcards by email');
     expect(field(view, 'quick-flashcards-student-name').props.value).toBe('');
+    expect(api.send).not.toHaveBeenCalled();
     await press(view, 'Reset to example');
     expect(onReset).toHaveBeenCalledTimes(1);
     expect(field(view, 'quick-flashcards-words').props.value).toBe('trade-off; follow up on');
@@ -112,7 +129,8 @@ describe('QuickSendFlashcardsForm', () => {
     expect(writeText).toHaveBeenCalledWith(setUrl);
     expect(toast.success).toHaveBeenCalledWith('Flashcards link copied.');
     expect(textOf(view.root)).toContain('Your 2 flashcards are ready. Link copied.');
-    expect(textOf(view.root)).toContain('Send to student');
+    expect(textOf(view.root)).toContain('Send by email');
+    expect(dialogs(view)).toHaveLength(0);
   });
 
   it('keeps the link visible when the browser blocks the clipboard', async () => {
@@ -162,31 +180,50 @@ describe('QuickSendFlashcardsForm', () => {
   it('requires a student name and a valid teacher email before sending', async () => {
     const view = mount(<QuickSendFlashcardsForm />);
     await generateFrom(view, 'deadline');
+    await press(view, 'Send by email');
 
-    await press(view, 'Send to student');
+    await submitEmail(view);
     expect(toast.error).toHaveBeenCalledWith("Enter your student's first name.");
     type(view, 'quick-flashcards-student-name', 'Marta');
     type(view, 'quick-flashcards-student-email', 'not-an-email');
-    await press(view, 'Send to student');
+    await submitEmail(view);
     expect(toast.error).toHaveBeenCalledWith("Check the student's email or leave it empty.");
     type(view, 'quick-flashcards-student-email', '');
-    await press(view, 'Send to student');
+    await submitEmail(view);
     expect(toast.error).toHaveBeenCalledWith('Enter your email so you keep a copy of the link.');
     expect(api.send).not.toHaveBeenCalled();
+    expect(dialogs(view)).toHaveLength(1);
   });
 
   it('sends the generated set to the student and confirms it', async () => {
     const view = mount(<QuickSendFlashcardsForm />);
     await generateFrom(view, 'deadline');
+    await press(view, 'Send by email');
     type(view, 'quick-flashcards-student-name', ' Marta ');
     type(view, 'quick-flashcards-student-email', 'marta@example.com');
     type(view, 'quick-flashcards-teacher-email', 'anna@example.com');
-    await press(view, 'Send to student');
+    await submitEmail(view);
 
     expect(api.send).toHaveBeenCalledWith({ token: generatedSet.token, studentName: 'Marta', studentEmail: 'marta@example.com', teacherEmail: 'anna@example.com', teacherName: '' });
     expect(textOf(view.root)).toContain('Flashcards sent to Marta.');
     expect(textOf(view.root)).toContain('A copy of the link is in your inbox at anna@example.com.');
     expect(linkField(view).props.value).toBe(setUrl);
+    expect(dialogs(view)).toHaveLength(0);
+  });
+
+  it('keeps the email window open with the entered details when sending fails', async () => {
+    api.send.mockRejectedValue(new Error('This set has already been sent 3 times.'));
+    const view = mount(<QuickSendFlashcardsForm compact />);
+    await generateFrom(view, 'deadline');
+    await press(view, 'Send by email');
+    type(view, 'quick-flashcards-student-name', 'Marta');
+    type(view, 'quick-flashcards-teacher-email', 'anna@example.com');
+    await submitEmail(view);
+
+    expect(toast.error).toHaveBeenCalledWith('This set has already been sent 3 times.');
+    expect(dialogs(view)).toHaveLength(1);
+    expect(field(view, 'quick-flashcards-student-name').props.value).toBe('Marta');
+    expect(textOf(view.root)).not.toContain('Flashcards sent to');
   });
 
   it('returns to the words and tells the page to restore its example', async () => {

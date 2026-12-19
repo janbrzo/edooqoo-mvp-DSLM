@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, CheckCircle2, Clipboard, Loader2, Mail, MessageCircle, Pencil, Send, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -37,7 +38,7 @@ export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = nul
   const [teacherEmail, setTeacherEmail] = useState('');
   const [teacherName, setTeacherName] = useState('');
   const [sending, setSending] = useState(false);
-  const [showSendForm, setShowSendForm] = useState(!compact);
+  const [emailDialogOpen, setEmailDialogOpen] = useState(false);
   const [sent, setSent] = useState<{ studentSent: boolean; teacherConfirmed: boolean } | null>(null);
 
   const parsed = parseFlashcardTerms(words);
@@ -73,7 +74,7 @@ export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = nul
     setSet(null);
     setSent(null);
     setCopied(false);
-    setShowSendForm(!compact);
+    setEmailDialogOpen(false);
     onReset?.();
   };
 
@@ -86,6 +87,7 @@ export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = nul
     try {
       const response = await sendPublicFlashcardSet({ token: set.token, studentName: studentName.trim(), studentEmail: studentEmail.trim(), teacherEmail: teacherEmail.trim(), teacherName: teacherName.trim() });
       setSent({ studentSent: response.studentSent, teacherConfirmed: response.teacherConfirmed });
+      setEmailDialogOpen(false);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Could not send the flashcard set.');
     } finally {
@@ -150,7 +152,7 @@ export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = nul
           </Button>
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <Button variant="outline" className="h-auto min-h-11 rounded-full px-3 whitespace-normal" disabled={Boolean(sent)} onClick={() => setShowSendForm(true)}>
+          <Button variant="outline" className="h-auto min-h-11 rounded-full px-3 whitespace-normal" disabled={Boolean(sent)} onClick={() => setEmailDialogOpen(true)}>
             <Mail aria-hidden="true" className="h-4 w-4 shrink-0" />Send by email
           </Button>
           <Button asChild variant="outline" className="h-auto min-h-11 rounded-full px-3 whitespace-normal">
@@ -164,8 +166,8 @@ export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = nul
         </Button>
       </div>
 
-      {sent ? (
-        <div role="status" className="flex items-start gap-3 rounded-3xl border border-border bg-card p-5">
+      {sent && (
+        <div role="status" className={`flex items-start gap-3 rounded-3xl border border-border bg-card ${compact ? 'p-3' : 'p-5'}`}>
           <CheckCircle2 className="h-6 w-6 shrink-0 text-success" />
           <p className="text-sm leading-6 text-muted-foreground">
             <span className="font-semibold text-foreground">
@@ -174,35 +176,44 @@ export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = nul
             {sent.teacherConfirmed ? `A copy of the link is in your inbox at ${teacherEmail.trim()}.` : 'Keep the link above, the copy to your inbox could not be sent.'}
           </p>
         </div>
-      ) : showSendForm && (
-        <div className="space-y-3">
-          <p className="text-sm font-semibold text-foreground">Send to student</p>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label htmlFor="quick-flashcards-student-name">Student's first name</Label>
-              <Input id="quick-flashcards-student-name" maxLength={80} value={studentName} onChange={(event) => setStudentName(event.target.value)} placeholder="Marta" />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="quick-flashcards-student-email">Student's email (optional)</Label>
-              <Input id="quick-flashcards-student-email" type="email" value={studentEmail} onChange={(event) => setStudentEmail(event.target.value)} placeholder="student@example.com" />
-            </div>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label htmlFor="quick-flashcards-teacher-name">Your name (shown to the student)</Label>
-              <Input id="quick-flashcards-teacher-name" maxLength={80} autoComplete="name" value={teacherName} onChange={(event) => setTeacherName(event.target.value)} placeholder="Anna" />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="quick-flashcards-teacher-email">Your email (a copy of the link arrives here)</Label>
-              <Input id="quick-flashcards-teacher-email" type="email" autoComplete="email" value={teacherEmail} onChange={(event) => setTeacherEmail(event.target.value)} placeholder="you@example.com" />
-            </div>
-          </div>
-          <Button size="lg" className="h-auto min-h-11 w-full rounded-full" onClick={() => { void send(); }} disabled={sending}>
-            {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}Send to student
-          </Button>
-          <p className="text-xs leading-5 text-muted-foreground">The link is valid for 30 days. We use your email only to send you this link.</p>
-        </div>
       )}
+
+      <Dialog open={emailDialogOpen} onOpenChange={(open) => { if (!sending) setEmailDialogOpen(open); }}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>Send flashcards by email</DialogTitle>
+            <DialogDescription>
+              {cardCount === 1 ? 'Your student gets the study link for this flashcard' : `Your student gets the study link for these ${cardCount} flashcards`} and needs no account. You keep a copy of the link.
+            </DialogDescription>
+          </DialogHeader>
+          <form noValidate className="space-y-3" onSubmit={(event) => { event.preventDefault(); void send(); }}>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <Label htmlFor="quick-flashcards-student-name">Student's first name</Label>
+                <Input id="quick-flashcards-student-name" maxLength={80} value={studentName} onChange={(event) => setStudentName(event.target.value)} placeholder="Marta" />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="quick-flashcards-student-email">Student's email (optional)</Label>
+                <Input id="quick-flashcards-student-email" type="email" value={studentEmail} onChange={(event) => setStudentEmail(event.target.value)} placeholder="student@example.com" />
+              </div>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <Label htmlFor="quick-flashcards-teacher-name">Your name (shown to the student)</Label>
+                <Input id="quick-flashcards-teacher-name" maxLength={80} autoComplete="name" value={teacherName} onChange={(event) => setTeacherName(event.target.value)} placeholder="Anna" />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="quick-flashcards-teacher-email">Your email (a copy of the link arrives here)</Label>
+                <Input id="quick-flashcards-teacher-email" type="email" autoComplete="email" value={teacherEmail} onChange={(event) => setTeacherEmail(event.target.value)} placeholder="you@example.com" />
+              </div>
+            </div>
+            <Button type="submit" size="lg" className="h-auto min-h-11 w-full rounded-full" disabled={sending}>
+              {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}Send to student
+            </Button>
+            <p className="text-xs leading-5 text-muted-foreground">The link is valid for 30 days. We use your email only to send you this link.</p>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
