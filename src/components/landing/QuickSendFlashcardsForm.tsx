@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2, Clipboard, Loader2, MessageCircle, Pencil, Send, Sparkles } from 'lucide-react';
+import { Check, CheckCircle2, Clipboard, Loader2, Mail, MessageCircle, Pencil, Send, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -37,6 +37,7 @@ export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = nul
   const [teacherEmail, setTeacherEmail] = useState('');
   const [teacherName, setTeacherName] = useState('');
   const [sending, setSending] = useState(false);
+  const [showSendForm, setShowSendForm] = useState(!compact);
   const [sent, setSent] = useState<{ studentSent: boolean; teacherConfirmed: boolean } | null>(null);
 
   const parsed = parseFlashcardTerms(words);
@@ -72,6 +73,7 @@ export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = nul
     setSet(null);
     setSent(null);
     setCopied(false);
+    setShowSendForm(!compact);
     onReset?.();
   };
 
@@ -121,7 +123,6 @@ export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = nul
   }
 
   const cardCount = set.cards.length;
-  const SendContainer = compact ? 'details' : 'div';
   const whatsappMessage = encodeURIComponent(
     `Hi${studentName.trim() ? ` ${studentName.trim()}` : ''}, here are your flashcards with vocabulary from our lesson: ${set.setUrl}`,
   );
@@ -142,12 +143,17 @@ export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = nul
             </p>
           </div>
         </div>
-        <div className={`flex flex-col gap-2 ${compact ? '' : 'sm:flex-row'}`}>
-          <Input readOnly value={set.setUrl} aria-label="Flashcards link" onFocus={(event) => event.target.select()} className="text-xs" />
-          <Button variant="outline" className="shrink-0 rounded-full" onClick={() => { void copyLink(set.setUrl); }}>
-            <Clipboard className="h-4 w-4" />Copy link
+        <div className="flex min-w-0 items-center gap-2">
+          <Input readOnly value={set.setUrl} aria-label="Flashcards link" onFocus={(event) => event.target.select()} className="min-w-0 flex-1 text-xs" />
+          <Button variant="outline" size="icon" aria-label="Copy link" title={copied ? 'Link copied' : 'Copy link'} className="h-11 w-11 shrink-0 rounded-full" onClick={() => { void copyLink(set.setUrl); }}>
+            {copied ? <Check aria-hidden="true" className="h-4 w-4 text-success" /> : <Clipboard aria-hidden="true" className="h-4 w-4" />}
           </Button>
-          <Button asChild variant="outline" className="shrink-0 rounded-full">
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <Button variant="outline" className="h-auto min-h-11 rounded-full px-3 whitespace-normal" disabled={Boolean(sent)} onClick={() => setShowSendForm(true)}>
+            <Mail aria-hidden="true" className="h-4 w-4 shrink-0" />Send by email
+          </Button>
+          <Button asChild variant="outline" className="h-auto min-h-11 rounded-full px-3 whitespace-normal">
             <a href={`https://wa.me/?text=${whatsappMessage}`} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="h-4 w-4" />WhatsApp
             </a>
@@ -168,13 +174,9 @@ export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = nul
             {sent.teacherConfirmed ? `A copy of the link is in your inbox at ${teacherEmail.trim()}.` : 'Keep the link above, the copy to your inbox could not be sent.'}
           </p>
         </div>
-      ) : (
-        <SendContainer className="space-y-3">
-          {compact ? (
-            <summary className="cursor-pointer rounded-lg py-2 text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Send to student</summary>
-          ) : (
-            <p className="text-sm font-semibold text-foreground">Send to student</p>
-          )}
+      ) : showSendForm && (
+        <div className="space-y-3">
+          <p className="text-sm font-semibold text-foreground">Send to student</p>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label htmlFor="quick-flashcards-student-name">Student's first name</Label>
@@ -199,7 +201,7 @@ export function QuickSendFlashcardsForm({ onGenerated, onReset, initialSet = nul
             {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}Send to student
           </Button>
           <p className="text-xs leading-5 text-muted-foreground">The link is valid for 30 days. We use your email only to send you this link.</p>
-        </SendContainer>
+        </div>
       )}
     </div>
   );

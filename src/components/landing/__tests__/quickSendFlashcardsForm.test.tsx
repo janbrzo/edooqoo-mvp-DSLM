@@ -84,8 +84,9 @@ describe('QuickSendFlashcardsForm', () => {
     expect(writeText).toHaveBeenCalledWith(setUrl);
     expect(linkField(view).props.value).toBe(setUrl);
     expect(textOf(view.root)).toContain('Link copied.');
-    expect(view.root.findByType('details').props.open).toBeUndefined();
-    expect(textOf(view.root.findByType('summary'))).toBe('Send to student');
+    expect(view.root.findAll(item => item.type === 'input' && item.props.id === 'quick-flashcards-student-name')).toHaveLength(0);
+    await press(view, 'Send by email');
+    expect(field(view, 'quick-flashcards-student-name').props.value).toBe('');
     await press(view, 'Reset to example');
     expect(onReset).toHaveBeenCalledTimes(1);
     expect(field(view, 'quick-flashcards-words').props.value).toBe('trade-off; follow up on');
@@ -122,6 +123,21 @@ describe('QuickSendFlashcardsForm', () => {
     expect(linkField(view).props.value).toBe(setUrl);
     expect(toast.error).toHaveBeenCalledWith('Select the link and copy it manually.');
     expect(textOf(view.root)).not.toContain('Link copied.');
+  });
+
+  it('copies the same study link through the icon after automatic copying fails', async () => {
+    writeText.mockRejectedValueOnce(new Error('denied'));
+    const view = mount(<QuickSendFlashcardsForm compact />);
+    await generateFrom(view, 'deadline');
+    const copyButton = () => view.root.findAll(item => item.type === 'button' && item.props['aria-label'] === 'Copy link')[0];
+    expect(copyButton().props.title).toBe('Copy link');
+    await act(async () => { copyButton().props.onClick(); });
+    expect(writeText).toHaveBeenCalledTimes(2);
+    expect(writeText).toHaveBeenLastCalledWith(setUrl);
+    expect(copyButton().props.title).toBe('Link copied');
+    expect(textOf(view.root)).toContain('Link copied.');
+    expect(linkField(view).props.value).toBe(setUrl);
+    expect(api.send).not.toHaveBeenCalled();
   });
 
   it('shows the service message and stays on the words when generation fails', async () => {
